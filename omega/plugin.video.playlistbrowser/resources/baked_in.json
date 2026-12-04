@@ -1,8 +1,8 @@
 [
   {
     "name": "Doms List",
-    "m3u": "https://s.id/d9Kod",
-    "epg": "https://s.id/d9sEPG",
+    "m3u": "https://spoo.me/D9M3U8",
+    "epg": "https://spoo.me/D9EPG",
     "icon": "",
     "fanart": "",
     "source_id": 110
@@ -10,7 +10,7 @@
   {
     "name": "Buddy Chew",
     "m3u": "https://raw.githubusercontent.com/tutw/platinsport-m3u-updater/refs/heads/main/lista_scraper_acestream_api.m3u",
-    "epg": "https://s.id/d9sEPG",
+    "epg": "https://spoo.me/D9EPG",
     "icon": "",
     "fanart": "",
     "source_id": 125
