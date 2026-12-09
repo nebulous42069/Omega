@@ -1089,7 +1089,7 @@ All changes on GitHub: https://github.com/aitschti/plugin.video.sc19
 				<icon>icon.png</icon>
 		</assets>
     </extension>
-</addon><addon id="script.cu.lrclyrics" name="CU LRC Lyrics" version="6.7.6.4" provider-name="Taxigps, ronie">
+</addon><addon id="script.cu.lrclyrics" name="CU LRC Lyrics" version="7.0" provider-name="Taxigps, ronie">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="script.module.beautifulsoup4" version="4.8.2+matrix.1" />
