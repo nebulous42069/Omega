@@ -482,15 +482,12 @@ class Wizard(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         choosing = self.stage == 'source'
-        visible = {100, 101, 301} if choosing else {750, 300, 301, 400, 401, 600, 601, 602, 603, 303 if self.mode == 'debrid' else 305}
-        if not choosing and self.mode == 'debrid':
-            visible.discard(300)
+        visible = {100, 101, 301} if choosing else {750, 301, 303, 400, 401, 600, 601, 602, 603}
         show_step(self, visible)
         self.getControl(10).setLabel('DiggzFlix Setup')
         self.getControl(11).setLabel('Step 1 - Choose your links' if choosing else 'Step 2 - Choose %s add-ons' % self.mode.upper())
         self.getControl(12).setLabel('Do you have a paid Debrid account, or would you like to use Free links?' if choosing else 'Select any add-ons below. Scroll for more. Your existing repositories will be used.')
         self.getControl(301).setLabel('Exit' if choosing else 'Back')
-        self.getControl(300).setWidth(580)
         if choosing:
             self.getControl(301).controlUp(self.getControl(100))
             self.getControl(301).controlDown(self.getControl(100))
@@ -499,19 +496,17 @@ class Wizard(xbmcgui.WindowXMLDialog):
         else:
             listing = self.getControl(750)
             self.update_addon_list(0)
-            next_button = self.getControl(303 if self.mode == 'debrid' else 305)
-            if self.mode == 'free':
-                next_button.setLabel('Playback Preferences')
-            self.getControl(301).controlRight(next_button)
-            if self.mode == 'debrid':
-                next_button.setPosition(990, 830)
-                next_button.setWidth(750)
-                next_button.controlLeft(self.getControl(301))
-                next_button.controlRight(self.getControl(301))
-                self.getControl(301).controlLeft(next_button)
-                listing.controlDown(next_button)
+            back = self.getControl(301)
+            next_button = self.getControl(303)
+            next_button.setPosition(990, 830)
+            next_button.setWidth(750)
+            next_button.controlLeft(back)
+            next_button.controlRight(back)
+            back.controlLeft(next_button)
+            back.controlRight(next_button)
+            listing.controlDown(next_button)
             listing.controlRight(next_button)
-            for cid in (300, 301, 303 if self.mode == 'debrid' else 305):
+            for cid in (301, 303):
                 self.getControl(cid).controlUp(listing)
                 self.getControl(cid).controlDown(listing)
             for cid in (600, 601):
@@ -538,13 +533,9 @@ class Wizard(xbmcgui.WindowXMLDialog):
 
     def refresh(self):
         count = len(pending_addons(self.catalog[self.mode], self.choices[self.mode]))
-        if self.mode == 'debrid':
-            self.getControl(303).setLabel('Install (%d) Addons/Next' % count)
-            # Zero pending installs means the selected add-ons are already installed.
-            self.getControl(303).setEnabled(True)
-        else:
-            self.getControl(300).setLabel('Install (%d) add-ons' % count)
-            self.getControl(300).setEnabled(count > 0)
+        next_button = self.getControl(303)
+        next_button.setLabel('Install (%d) Addons/Next' % count)
+        next_button.setEnabled(True)
 
     def onClick(self, cid):
         if cid in (600, 601) and self.stage == 'addons':
@@ -570,14 +561,11 @@ class Wizard(xbmcgui.WindowXMLDialog):
                 selected.append(entry['id'])
             self.getControl(750).getListItem(index).setProperty('checked', 'true' if entry['id'] in selected else 'false')
             self.refresh()
-        elif cid == 305 and self.mode == 'free':
-            self.result = 'playback'
-            self.close()
-        elif cid == 303 and self.stage == 'addons' and self.mode == 'debrid':
+        elif cid == 303 and self.stage == 'addons':
             self.result = 'install'
             self.close()
-        elif cid in (300, 301):
-            self.result = 'install' if cid == 300 else ('back' if self.stage != 'source' else 'exit')
+        elif cid == 301:
+            self.result = 'back' if self.stage != 'source' else 'exit'
             self.close()
 
     def onAction(self, action):
@@ -1407,8 +1395,6 @@ def run(flavor_only=False):
                 stage = {'tracking': 'flavor',
                          'flavor': 'authorize' if mode == 'debrid' else 'playback',
                          'authorize': 'playback', 'playback': 'addons', 'addons': 'source'}.get(stage, 'source')
-            elif result == 'playback':
-                stage = 'playback'
             elif result == 'playback_continue':
                 if playback_available and not apply_playback_presets(playback_presets, monitor):
                     continue
