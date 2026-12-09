@@ -46,17 +46,17 @@
                 <orientation>vertical</orientation>
                 <pagecontrol>60</pagecontrol>
                 <usecontrolcoords>true</usecontrolcoords>
-                       <control type="button" id="8001" description="Movie Lists Items">
+                       <control type="button" id="8001" description="Movie Categories Hub">
                             <include>Dialog_Standard_ListButton</include>
-                            <label>$LOCALIZE[31586]</label> <!-- Movie Lists Hub Items -->
+                            <label>$LOCALIZE[31887]</label>
                             <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/hub-movie-categories.jpg)</onfocus>
-            		     <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1102)</onclick>
+            		     <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1102)</onclick>
                         </control>
                         <control type="button" id="8002" description="Movie Aura Hub Items">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31587]</label> <!-- Movie Aura Hub Items -->
                             <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/hub-movie-aura.jpg)</onfocus>
-			    <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=aurahubmovies)</onclick> 
+			    <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,aurahubmovies)</onclick> 
                         </control>
                         <control type="radiobutton" id="80021" description="Movie Aura Hub Items">
                             <include>Dialog_Standard_ListButton</include>
@@ -68,15 +68,39 @@
                         </control>
                         <control type="button" id="8003" description="Movie Netflix Hub Items">
                             <include>Dialog_Standard_ListButton</include>
-                            <label>$LOCALIZE[31589]</label> <!-- Movie Netflix Hub Items -->
+                            <label>Movie Netflix 1 Hub Items</label>
                             <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/hub-movie-netflix.jpg)</onfocus>
-			    <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=netflixhubmovies)</onclick>
+			    <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,netflixhubmovies)</onclick>
+                        </control>
+                        <control type="button" id="8102" description="Movie Netflix Hub Items">
+                            <include>Dialog_Standard_ListButton</include>
+                            <label>Movie Netflix 2 Hub Items</label>
+                            <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/hub-movie-netflix.jpg)</onfocus>
+			    <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,netflixhubmovies2)</onclick>
+                        </control>
+                        <control type="button" id="8103" description="Movie Netflix Hub Items">
+                            <include>Dialog_Standard_ListButton</include>
+                            <label>Movie Netflix 3 Hub Items</label>
+                            <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/hub-movie-netflix.jpg)</onfocus>
+			    <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,netflixhubmovies3)</onclick>
+                        </control>
+                        <control type="button" id="8104" description="Movie Netflix Hub Items">
+                            <include>Dialog_Standard_ListButton</include>
+                            <label>Movie Netflix 4 Hub Items</label>
+                            <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/hub-movie-netflix.jpg)</onfocus>
+			    <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,netflixhubmovies4)</onclick>
+                        </control>
+                        <control type="button" id="8105" description="Movie Netflix Hub Items">
+                            <include>Dialog_Standard_ListButton</include>
+                            <label>Movie Netflix 5 Hub Items</label>
+                            <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/hub-movie-netflix.jpg)</onfocus>
+			    <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,netflixhubmovies5)</onclick>
                         </control>
                         <control type="button" id="8004" description="Movie Genre Hub Items">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31590]</label> <!-- Movie Genre Hub Items -->
                             <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/hub-movie-genres.jpg)</onfocus>
-			    <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1108)</onclick>
+			    <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1108)</onclick>
                         </control>
            </control>
         </control>

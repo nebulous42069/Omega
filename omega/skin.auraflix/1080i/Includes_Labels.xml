@@ -301,7 +301,7 @@
     </variable>
 
     <variable name="osdcast">
-	<value condition="!String.IsEmpty(VideoPlayer.Label) + String.IsEmpty(VideoPlayer.DBID) + VideoPlayer.Content(movies)">$INFO[VideoPlayer.Label]</value>
+	<value condition="!String.IsEmpty(VideoPlayer.Title) + String.IsEmpty(VideoPlayer.DBID) + VideoPlayer.Content(movies)">$INFO[VideoPlayer.Title]</value>
 	<value condition="!String.IsEmpty(VideoPlayer.Title) + String.IsEmpty(VideoPlayer.DBID) + VideoPlayer.Content(movies)">$INFO[VideoPlayer.Title]</value>
 	<value condition="String.IsEmpty(VideoPlayer.DBID) + [VideoPlayer.Content(tvshows) | VideoPlayer.Content(episodes)]">$INFO[VideoPlayer.TvShowTitle]</value>
     </variable>
@@ -944,29 +944,41 @@
     </variable>
 
     <variable name="moviefullspotlightpath">
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Skin.String(spotlightmovies.label),Spotlight Movies)">$INFO[Control.GetLabel(34450)]</value>
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlightmovies.path))">$INFO[Skin.String(spotlightmovies.path)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) + String.IsEqual(Window(Home).Property(AuraFlix.MenuSpotlight.Label),Spotlight Movies)">$INFO[Control.GetLabel(34450)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath))">$INFO[Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Skin.String(spotlightmovies.label),Spotlight Movies)">$INFO[Control.GetLabel(34450)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlightmovies.path))">$INFO[Skin.String(spotlightmovies.path)]</value>
     </variable>
     <variable name="tvshowfullspotlightpath">
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Skin.String(spotlighttvshows.label),Spotlight TV)">$INFO[Control.GetLabel(34449)]</value>
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlighttvshows.path))">$INFO[Skin.String(spotlighttvshows.path)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath)) + String.IsEqual(Window(Home).Property(AuraFlix.MenuSpotlight.Label),Spotlight TV)">$INFO[Control.GetLabel(34449)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))">$INFO[Window(Home).Property(AuraFlix.MenuSpotlight.TVPath)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Skin.String(spotlighttvshows.label),Spotlight TV)">$INFO[Control.GetLabel(34449)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlighttvshows.path))">$INFO[Skin.String(spotlighttvshows.path)]</value>
     </variable>
     <variable name="moviemultispotlightpath">
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Skin.String(spotlightmovies.label),Spotlight Movies)">$INFO[Control.GetLabel(34450)]</value>
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlightmovies.path))">$INFO[Skin.String(spotlightmovies.path)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) + String.IsEqual(Window(Home).Property(AuraFlix.MenuSpotlight.Label),Spotlight Movies)">$INFO[Control.GetLabel(34450)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath))">$INFO[Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Skin.String(spotlightmovies.label),Spotlight Movies)">$INFO[Control.GetLabel(34450)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlightmovies.path))">$INFO[Skin.String(spotlightmovies.path)]</value>
     </variable>
     <variable name="tvshowmultispotlightpath">
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Skin.String(spotlighttvshows.label),Spotlight TV)">$INFO[Control.GetLabel(34449)]</value>
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlighttvshows.path))">$INFO[Skin.String(spotlighttvshows.path)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath)) + String.IsEqual(Window(Home).Property(AuraFlix.MenuSpotlight.Label),Spotlight TV)">$INFO[Control.GetLabel(34449)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))">$INFO[Window(Home).Property(AuraFlix.MenuSpotlight.TVPath)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Skin.String(spotlighttvshows.label),Spotlight TV)">$INFO[Control.GetLabel(34449)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlighttvshows.path))">$INFO[Skin.String(spotlighttvshows.path)]</value>
     </variable>
 
     <variable name="moviespotlightpath">
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Skin.String(spotlightmovies.label),Spotlight Movies)">$INFO[Control.GetLabel(34450)]</value>
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlightmovies.path))">$INFO[Skin.String(spotlightmovies.path)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) + String.IsEqual(Window(Home).Property(AuraFlix.MenuSpotlight.Label),Spotlight Movies)">$INFO[Control.GetLabel(34450)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath))">$INFO[Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlightmovies.path)) + String.IsEqual(Skin.String(spotlightmovies.label),Spotlight Movies)">$INFO[Control.GetLabel(34450)]</value>
+     <value condition="[Window.IsActive(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlightmovies.path))">$INFO[Skin.String(spotlightmovies.path)]</value>
     </variable>
     <variable name="tvshowspotlightpath">
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Skin.String(spotlighttvshows.label),Spotlight TV)">$INFO[Control.GetLabel(34449)]</value>
-     <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlighttvshows.path))">$INFO[Skin.String(spotlighttvshows.path)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath)) + String.IsEqual(Window(Home).Property(AuraFlix.MenuSpotlight.Label),Spotlight TV)">$INFO[Control.GetLabel(34449)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))">$INFO[Window(Home).Property(AuraFlix.MenuSpotlight.TVPath)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlighttvshows.path)) + String.IsEqual(Skin.String(spotlighttvshows.label),Spotlight TV)">$INFO[Control.GetLabel(34449)]</value>
+     <value condition="[Window.IsVisible(Home) | !String.IsEmpty(Window(Home).Property(AuraFlix.SpotlightTrailerRequest))] + ![!String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.MoviePath)) | !String.IsEmpty(Window(Home).Property(AuraFlix.MenuSpotlight.TVPath))] + !String.IsEmpty(Skin.String(spotlighttvshows.path))">$INFO[Skin.String(spotlighttvshows.path)]</value>
     </variable> 
 
     <!-- Spotlight Info @cartmandos -->
@@ -1080,18 +1092,18 @@
     </variable>
 
     <variable name="netflix_menu_style_selected">
-    <value condition="!Skin.HasSetting(DisableMenuVertIcon)">$LOCALIZE[31449]</value>
-    <value condition="Skin.HasSetting(DisableMenuVertFull)">$LOCALIZE[31450]</value>
-    <value condition="Skin.HasSetting(DisableMenuHor)">$LOCALIZE[31451]</value>
-    <value condition="Skin.HasSetting(DisableMenuVertLabel)">$LOCALIZE[31471]</value>
-    <value condition="Skin.HasSetting(DisableMenuVertLabelOnly)">$LOCALIZE[31479]</value>
+    <value condition="false">$LOCALIZE[31449]</value>
+    <value condition="false">$LOCALIZE[31450]</value>
+    <value condition="true">$LOCALIZE[31451]</value>
+    <value condition="false">$LOCALIZE[31471]</value>
+    <value condition="false">$LOCALIZE[31479]</value>
     </variable>
 
     <variable name="netflix_home_style_selected">
-    <value condition="!Skin.HasSetting(DisableAuraHomeLayout)">$LOCALIZE[31447]</value>
-    <value condition="Skin.HasSetting(DisableNetflixHomeDefault)">$LOCALIZE[31441]</value>
-    <value condition="Skin.HasSetting(DisableNetflixHomeAlt)">$LOCALIZE[31438]</value>
-    <value condition="Skin.HasSetting(DisableNetflixHomeMixed)">$LOCALIZE[31440]</value>
+    <value condition="false">$LOCALIZE[31447]</value>
+    <value condition="true">$LOCALIZE[31441]</value>
+    <value condition="false">$LOCALIZE[31438]</value>
+    <value condition="false">$LOCALIZE[31440]</value>
     </variable>
     <variable name="cast_list">
         <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.Cast))">$INFO[Window(Home).Property(TMDBHelper.ListItem.Cast)]</value>
@@ -1202,7 +1214,7 @@
     </variable>
 
     <variable name="Label_OSD_InfoLine">
-        <value condition="[!String.IsEmpty(VideoPlayer.EpgEventTitle) | !String.IsEmpty(VideoPlayer.EpisodeName)] + VideoPlayer.Content(livetv)">$INFO[VideoPlayer.EpisodeName,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.EpgEventTitle,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.Year,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.MPAA,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.Genre,  |  [COLOR=main_fg_100],[/COLOR]] | $INFO[Player.FinishTime,[COLOR=main_fg_70]  $LOCALIZE[31106] ,[/COLOR]]</value>
+        <value condition="[!String.IsEmpty(VideoPlayer.Title) | !String.IsEmpty(VideoPlayer.EpisodeName)] + VideoPlayer.Content(livetv)">$INFO[VideoPlayer.EpisodeName,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.Title,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.Year,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.MPAA,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.Genre,  |  [COLOR=main_fg_100],[/COLOR]] | $INFO[Player.FinishTime,[COLOR=main_fg_70]  $LOCALIZE[31106] ,[/COLOR]]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Season) + !String.IsEmpty(VideoPlayer.Episode)">$INFO[VideoPlayer.TvShowTitle,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.Season,  |  [COLOR=main_fg_100]S,[/COLOR]]$INFO[VideoPlayer.Episode,[COLOR=main_fg_100]E,[/COLOR]]$INFO[VideoPlayer.Premiered,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.MPAA,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.Genre,  |  [COLOR=main_fg_100],[/COLOR]] | $INFO[Player.FinishTime,[COLOR=main_fg_70]  $LOCALIZE[31106] ,[/COLOR]]</value>
         <value>$INFO[VideoPlayer.TvShowTitle,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.Year,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.MPAA,  |  [COLOR=main_fg_100],[/COLOR]]$INFO[VideoPlayer.Genre,  |  [COLOR=main_fg_100],[/COLOR]] | $INFO[Player.FinishTime,[COLOR=main_fg_70]  $LOCALIZE[31106] ,[/COLOR]]</value>
     </variable>
@@ -1214,27 +1226,32 @@
 
     <variable name="Label_Metacritic">
         <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.MetaCritic_Rating))">$INFO[Window(Home).Property(TMDBHelper.ListItem.MetaCritic_Rating),,%]</value>
-        <value condition="Integer.IsGreater(ListItem.Ratings(metacritic),0)">$INFO[ListItem.Ratings(metacritic)]</value>
+        <value condition="Integer.IsGreater(ListItem.Rating(metacritic),0)">$INFO[ListItem.Rating(metacritic)]</value>
     </variable>
 
     <variable name="Label_TMDB">
         <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.TMDb_Rating))">$INFO[Window(Home).Property(TMDBHelper.ListItem.TMDb_Rating)]</value>
-        <value condition="Integer.IsGreater(ListItem.Ratings(themoviedb),0)">$INFO[ListItem.Ratings(themoviedb)]</value>
+        <value condition="Integer.IsGreater(ListItem.Rating(themoviedb),0)">$INFO[ListItem.Rating(themoviedb)]</value>
     </variable>
 
     <variable name="Label_RottenTomatoesCritics">
         <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.RottenTomatoes_Rating))">$INFO[Window(Home).Property(TMDBHelper.ListItem.RottenTomatoes_Rating),,%]</value>
-        <value condition="Integer.IsGreater(ListItem.Ratings(tomatometerallcritics),0)">$INFO[ListItem.Ratings(tomatometerallcritics)]</value>
+        <value condition="Integer.IsGreater(ListItem.Rating(tomatometerallcritics),0)">$INFO[ListItem.Rating(tomatometerallcritics)]</value>
     </variable>
 
     <variable name="Label_RottenTomatoesUserMeter">
         <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.RottenTomatoes_UserMeter))">$INFO[Window(Home).Property(TMDBHelper.ListItem.RottenTomatoes_UserMeter),,%]</value>
-        <value condition="Integer.IsGreater(ListItem.Ratings(tomatometerallaudience),0)">$INFO[ListItem.Ratings(tomatometerallaudience)]</value>
+        <value condition="Integer.IsGreater(ListItem.Rating(tomatometerallaudience),0)">$INFO[ListItem.Rating(tomatometerallaudience)]</value>
     </variable>
     
+    <variable name="WidgetItemLimit">
+        <value condition="String.IsEmpty(Skin.String(HomeWidgetItemLimit))">$NUMBER[10]</value>
+        <value condition="String.IsEqual(Skin.String(HomeWidgetItemLimit),10) | String.IsEqual(Skin.String(HomeWidgetItemLimit),25) | String.IsEqual(Skin.String(HomeWidgetItemLimit),50)">$INFO[Skin.String(HomeWidgetItemLimit)]</value>
+        <value>$NUMBER[0]</value>
+    </variable>
     <variable name="Label_WidgetItemLimit">
-        <value condition="!String.IsEmpty(Skin.String(HomeWidgetItemLimit))">$INFO[Skin.String(HomeWidgetItemLimit)]</value>
-        <value>$NUMBER[10]</value>
+        <value condition="![String.IsEmpty(Skin.String(HomeWidgetItemLimit)) | String.IsEqual(Skin.String(HomeWidgetItemLimit),10) | String.IsEqual(Skin.String(HomeWidgetItemLimit),25) | String.IsEqual(Skin.String(HomeWidgetItemLimit),50)]">$LOCALIZE[21428]</value>
+        <value>$VAR[WidgetItemLimit]</value>
     </variable>
 
     <variable name="Label_OverlayColor">
@@ -1386,7 +1403,7 @@
 
     <variable name="Label_Header_Content">
         <value condition="Container.Scrolling + [String.IsEqual(Container.SortMethod,$LOCALIZE[551]) | String.IsEqual(Container.SortMethod,$LOCALIZE[556]) | String.IsEqual(Container.SortMethod,$LOCALIZE[557]) | String.IsEqual(Container.SortMethod,$LOCALIZE[558])] + !Container.Content(seasons) + [Control.IsEnabled(3) | Control.IsEnabled(4)]">$INFO[ListItem.SortLetter,$LOCALIZE[31392]: ,]</value>
-        <value condition="Window.IsVisible(script-script.extendedinfo-VideoList.xml)">$LOCALIZE[31086]</value>
+        <value condition="$EXP[DiggzPortalVideoListVisible]">$LOCALIZE[31086]</value>
         <value condition="Window.IsVisible(script-NextAired-TVGuide2.xml) | Window.IsVisible(script-NextAired-TVGuide.xml)">$LOCALIZE[31220]</value>
         <value condition="Window.IsVisible(script-nextup-notification-PostPlayInfo.xml) + Control.HasFocus(201)">$INFO[Control.GetLabel(201)]</value>
         <value condition="Window.IsVisible(script-nextup-notification-PostPlayInfo.xml) + Control.HasFocus(202)">$INFO[Control.GetLabel(202)]</value>
@@ -1396,7 +1413,7 @@
         <value condition="Window.IsVisible(MyPVRRecordings.xml)">$LOCALIZE[31165]</value>
         <value condition="Window.IsVisible(MyPVRTimers.xml)">$LOCALIZE[31166]</value>
         <value condition="Window.IsVisible(MyPVRSearch.xml)">$LOCALIZE[137]</value>
-        <value condition="Window.IsVisible(Weather) | [Window.IsVisible(Home) + String.IsEqual(Container(300).ListItem.Property(widget),Weather) + Control.HasFocus(9966)]">$INFO[Window(Weather).Property(Location),$LOCALIZE[31007] ,]</value>
+        <value condition="Window.IsVisible(Weather) | [Window.IsVisible(Home) + String.IsEqual(Container(17002).ListItem.Property(widget),Weather) + Control.HasFocus(9966)]">$INFO[Window(Weather).Property(Location),$LOCALIZE[31007] ,]</value>
         <value condition="Window.IsVisible(SettingsCategory.xml)">$VAR[Label_Settings_Header]</value>
         <value condition="Window.IsVisible(SettingsProfile.xml)">$VAR[Label_Settings_Header]</value>
         <value condition="Window.IsVisible(SkinSettings.xml)">$VAR[Label_Settings_Header]</value>
@@ -1405,7 +1422,7 @@
         <value condition="Window.IsVisible(FileManager.xml)">$LOCALIZE[7]</value>
         <value condition="Window.IsVisible(MyPlaylist.xml)">$LOCALIZE[13350]$INFO[ListItem.TvShowTitle, / ,]</value>
 
-        <value condition="[Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)]">$LOCALIZE[19033]</value>
+        <value condition="[Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml) | $EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible]]">$LOCALIZE[19033]</value>
         <value condition="Window.IsVisible(script-globalsearch-main.xml)">$LOCALIZE[283]...</value>
 
         <value condition="String.Contains(Container.FolderPath,videodb://recentlyaddedmovies/)">$LOCALIZE[20386]</value>
@@ -1498,7 +1515,7 @@
 
 
    <variable name="infoline_duration">
-	<value condition="String.Contains(ListItem.FolderPath,plugin://plugin.video.youtube) + String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Duration]</value>
+	<value condition="[String.Contains(ListItem.FolderPath,plugin://plugin.video.youtube) | String.Contains(ListItem.FolderPath,plugin://tmdbm.trailers)] + String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Duration]</value>
 	<value condition="!String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Duration(h),,$LOCALIZE[31036]] $INFO[ListItem.Duration(mm),,$LOCALIZE[31020]]</value> <!-- DURATION(hours) h DURATION(minutes) m -->
 	<value condition="!String.IsEmpty(Window(Home).Property(SkinHelper.ListItem.Duration))">$INFO[Window(Home).Property(SkinHelper.ListItem.Duration.Hours),,$LOCALIZE[31036]] $INFO[Window(Home).Property(SkinHelper.ListItem.Duration.Minutes),,$LOCALIZE[31020]]</value> <!-- DURATION(hours) h DURATION(minutes) m -->
    </variable>
@@ -1566,8 +1583,8 @@
     </variable>
 
     <variable name="Label_Title">
-        <value condition="Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml)">$INFO[Window.Property(label)]</value>
-        <value condition="Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)">$INFO[Window.Property(label)]</value>
+        <value condition="$EXP[DiggzPortalDialogVideoInfoVisible]">$INFO[Window.Property(label)]</value>
+        <value condition="$EXP[DiggzPortalDialogInfoVisible]">$INFO[Window.Property(label)]</value>
         <value condition="[Window.IsVisible(MyPVRChannels.xml) | Window.IsVisible(MyPVRSearch.xml) | Window.IsVisible(MyPVRRecordings.xml) | Window.IsVisible(MyPVRTimers.xml)] + !String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
         <value condition="Container.Content(artists) | Container.Content(albums) | Container.Content(songs)">$INFO[ListItem.Artist]</value>
         <value condition="Container.Content(episodes)">$INFO[ListItem.Season,,x]$INFO[ListItem.Episode,,. ]$INFO[ListItem.Title]</value>
@@ -1576,8 +1593,8 @@
     </variable>
 
     <variable name="Label_InfoLine">
-        <value condition="Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)">$INFO[Window.Property(AlsoKnownAs),[COLOR=main_fg_100],[/COLOR]]</value>
-        <value condition="Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml)">$INFO[Window.Property(year),[COLOR=main_fg_100],[/COLOR]]$INFO[Window.Property(mpaa),  |  [COLOR=main_fg_100],[/COLOR]]$INFO[Window.Property(duration),  |  [COLOR=main_fg_100], $LOCALIZE[31102][/COLOR]]$INFO[Window.Property(rating),  |  [COLOR=main_fg_100],[/COLOR]]</value>
+        <value condition="$EXP[DiggzPortalDialogInfoVisible]">$INFO[Window.Property(AlsoKnownAs),[COLOR=main_fg_100],[/COLOR]]</value>
+        <value condition="$EXP[DiggzPortalDialogVideoInfoVisible]">$INFO[Window.Property(year),[COLOR=main_fg_100],[/COLOR]]$INFO[Window.Property(mpaa),  |  [COLOR=main_fg_100],[/COLOR]]$INFO[Window.Property(duration),  |  [COLOR=main_fg_100], $LOCALIZE[31102][/COLOR]]$INFO[Window.Property(rating),  |  [COLOR=main_fg_100],[/COLOR]]</value>
 
         <value condition="Container.Content(movies)">$INFO[ListItem.Year,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_MPAA,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_Duration,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_EndTime,[COLOR=main_fg_100]$LOCALIZE[31106] ,[/COLOR]  |  ]$VAR[Label_Rating,[COLOR=main_fg_100],[/COLOR]]</value>
         <value condition="Container.Content(episodes)">$INFO[ListItem.TvShowTitle,[COLOR=main_fg_100],[/COLOR]  |  ]$INFO[ListItem.Premiered,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_MPAA,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_Duration,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_EndTime,[COLOR=main_fg_100]$LOCALIZE[31106] ,[/COLOR]  |  ]$VAR[Label_Rating,[COLOR=main_fg_100],[/COLOR]]</value>
@@ -1596,7 +1613,7 @@
     </variable>
 
     <variable name="Label_ShowCase_InfoLine">
-        <value condition="Window.IsVisible(script-script.extendedinfo-VideoList.xml)">$INFO[ListItem.MPAA,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_Premiered,[COLOR=main_fg_100],[/COLOR]]</value>
+        <value condition="$EXP[DiggzPortalVideoListVisible]">$INFO[ListItem.MPAA,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_Premiered,[COLOR=main_fg_100],[/COLOR]]</value>
         <value condition="ListItem.IsCollection">$INFO[Window(Home).Property(TMDBHelper.ListItem.Year),[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_Duration,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_Sets_Count,[COLOR=main_fg_100],[/COLOR]]</value>
         <value condition="[Container.Content(seasons) | Container.Content(tvshows)] + [!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(ListItem.Duration) | !String.IsEmpty(ListItem.Premiered)] + !String.IsEmpty(ListItem.Property(TotalEpisodes))">$INFO[ListItem.MPAA,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_Premiered,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_Duration,[COLOR=main_fg_100],[/COLOR]  |  ]$INFO[ListItem.Property(WatchedEpisodes),[COLOR=main_fg_100]$LOCALIZE[16102] , $LOCALIZE[20163] [/COLOR]]$INFO[ListItem.Property(TotalEpisodes),[COLOR=main_fg_100],[/COLOR]]</value>
         <value condition="Container.Content(seasons) + Control.IsVisible(502) + [!String.IsEmpty(ListItem.MPAA) | !String.IsEmpty(ListItem.Duration) | !String.IsEmpty(ListItem.Premiered)]">$INFO[ListItem.MPAA,[COLOR=main_fg_100],[/COLOR]  |  ]$VAR[Label_Premiered,[COLOR=main_fg_100],[/COLOR]]</value>
@@ -1614,88 +1631,88 @@
         <value>Default</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget1_Aspect">
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),genres.xml)">$LOCALIZE[135]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),studios.xsp)">$LOCALIZE[20388]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget1),Directors.xsp)">$LOCALIZE[31399]</value>
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.Widget1))">$INFO[Container(211).ListItem.Property(WidgetAspect.Widget1)]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.2),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.2),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.2),genres.xml)">$LOCALIZE[135]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.2),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.2),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),studios.xsp)">$LOCALIZE[20388]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.2),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.2),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.2),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.2),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.2),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.2),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.2),Directors.xsp)">$LOCALIZE[31399]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.2))">$INFO[Container(211).ListItem.Property(WidgetAspect.2)]</value>
         <value>Default</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget2_Aspect">
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),genres.xml)">$LOCALIZE[135]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),studios.xsp)">$LOCALIZE[20388]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget2),Directors.xsp)">$LOCALIZE[31399]</value>
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.Widget2))">$INFO[Container(211).ListItem.Property(WidgetAspect.Widget2)]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.3),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.3),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.3),genres.xml)">$LOCALIZE[135]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.3),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.3),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),studios.xsp)">$LOCALIZE[20388]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.3),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.3),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.3),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.3),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.3),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.3),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.3),Directors.xsp)">$LOCALIZE[31399]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.3))">$INFO[Container(211).ListItem.Property(WidgetAspect.3)]</value>
         <value>Default</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget3_Aspect">
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),genres.xml)">$LOCALIZE[135]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),studios.xsp)">$LOCALIZE[20388]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget3),Directors.xsp)">$LOCALIZE[31399]</value>
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.Widget3))">$INFO[Container(211).ListItem.Property(WidgetAspect.Widget3)]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.4),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.4),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.4),genres.xml)">$LOCALIZE[135]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.4),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.4),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),studios.xsp)">$LOCALIZE[20388]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.4),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.4),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.4),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.4),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.4),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.4),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.4),Directors.xsp)">$LOCALIZE[31399]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.4))">$INFO[Container(211).ListItem.Property(WidgetAspect.4)]</value>
         <value>Default</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget4_Aspect">
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),genres.xml)">$LOCALIZE[135]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),studios.xsp)">$LOCALIZE[20388]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget4),Directors.xsp)">$LOCALIZE[31399]</value>
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.Widget4))">$INFO[Container(211).ListItem.Property(WidgetAspect.Widget4)]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.5),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.5),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.5),genres.xml)">$LOCALIZE[135]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.5),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.5),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),studios.xsp)">$LOCALIZE[20388]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.5),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.5),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.5),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.5),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.5),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.5),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.5),Directors.xsp)">$LOCALIZE[31399]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.5))">$INFO[Container(211).ListItem.Property(WidgetAspect.5)]</value>
         <value>Default</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget5_Aspect">
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),genres.xml)">$LOCALIZE[135]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),studios.xsp)">$LOCALIZE[20388]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget5),Directors.xsp)">$LOCALIZE[31399]</value>
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.Widget5))">$INFO[Container(211).ListItem.Property(WidgetAspect.Widget5)]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.6),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.6),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.6),genres.xml)">$LOCALIZE[135]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.6),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.6),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),studios.xsp)">$LOCALIZE[20388]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.6),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.6),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.6),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.6),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.6),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.6),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.6),Directors.xsp)">$LOCALIZE[31399]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.6))">$INFO[Container(211).ListItem.Property(WidgetAspect.6)]</value>
     <value>Default</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget6_Aspect">
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),genres.xml)">$LOCALIZE[135]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),studios.xsp)">$LOCALIZE[20388]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget6),Directors.xsp)">$LOCALIZE[31399]</value>
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.Widget6))">$INFO[Container(211).ListItem.Property(WidgetAspect.Widget6)]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.7),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.7),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.7),genres.xml)">$LOCALIZE[135]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.7),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.7),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),studios.xsp)">$LOCALIZE[20388]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.7),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.7),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.7),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.7),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.7),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.7),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.7),Directors.xsp)">$LOCALIZE[31399]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.7))">$INFO[Container(211).ListItem.Property(WidgetAspect.7)]</value>
         <value>Default</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget7_Aspect">
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),genres.xml)">$LOCALIZE[135]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),studios.xsp)">$LOCALIZE[20388]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget7),Directors.xsp)">$LOCALIZE[31399]</value>
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.Widget7))">$INFO[Container(211).ListItem.Property(WidgetAspect.Widget7)]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.8),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.8),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.8),genres.xml)">$LOCALIZE[135]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.8),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.8),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),studios.xsp)">$LOCALIZE[20388]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.8),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.8),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.8),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.8),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.8),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.8),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.8),Directors.xsp)">$LOCALIZE[31399]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.8))">$INFO[Container(211).ListItem.Property(WidgetAspect.8)]</value>
         <value>Default</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget8_Aspect">
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),genres.xml)">$LOCALIZE[135]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),studios.xsp)">$LOCALIZE[20388]</value>
-        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.Widget8),Directors.xsp)">$LOCALIZE[31399]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.9),tvGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.9),Genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),genres.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),movieGenres) | String.Contains(Container(211).ListItem.Property(widgetPath.9),genres.xml)">$LOCALIZE[135]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.9),studios.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.9),Studios.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),studios.xsp)">$LOCALIZE[20388]</value>
+        <value condition="String.Contains(Container(211).ListItem.Property(widgetPath.9),years.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.9),country.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.9),tags.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.9),directors.xml) | String.Contains(Container(211).ListItem.Property(widgetPath.9),special://videoplaylists/) | String.Contains(Container(211).ListItem.Property(widgetPath.9),years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),directors.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),Years.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),Countries.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),Tags.xsp) | String.Contains(Container(211).ListItem.Property(widgetPath.9),Directors.xsp)">$LOCALIZE[31399]</value>
         <value condition="!String.IsEmpty(Container(211).ListItem.Property(WidgetAspect.Widget8))">$INFO[Container(211).ListItem.Property(WidgetAspect.Widget8)]</value>
         <value>Default</value>
     </variable>
 
     <variable name="Label_SkinShortcuts_Widget0">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetName))">$INFO[Container(211).ListItem.Property(widgetName)]$VAR[Label_SkinShortcuts_Widget0_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(WidgetSort),  |  ,]$INFO[Container(211).ListItem.Property(WidgetDirection),  |  ,]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLabel))">$INFO[Container(211).ListItem.Property(widgetLabel)]$VAR[Label_SkinShortcuts_Widget0_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(widgetSortby),  |  ,]$INFO[Container(211).ListItem.Property(widgetSortorder),  |  ,]</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget1">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetName.Widget1))">$INFO[Container(211).ListItem.Property(widgetName.Widget1)]$VAR[Label_SkinShortcuts_Widget1_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(WidgetSort.Widget1),  |  ,]$INFO[Container(211).ListItem.Property(WidgetDirection.Widget1),  |  ,]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLabel.2))">$INFO[Container(211).ListItem.Property(widgetLabel.2)]$VAR[Label_SkinShortcuts_Widget1_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(widgetSortby.2),  |  ,]$INFO[Container(211).ListItem.Property(widgetSortorder.2),  |  ,]</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget2">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetName.Widget2))">$INFO[Container(211).ListItem.Property(widgetName.Widget2)]$VAR[Label_SkinShortcuts_Widget2_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(WidgetSort.Widget2),  |  ,]$INFO[Container(211).ListItem.Property(WidgetDirection.Widget2),  |  ,]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLabel.3))">$INFO[Container(211).ListItem.Property(widgetLabel.3)]$VAR[Label_SkinShortcuts_Widget2_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(widgetSortby.3),  |  ,]$INFO[Container(211).ListItem.Property(widgetSortorder.3),  |  ,]</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget3">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetName.Widget3))">$INFO[Container(211).ListItem.Property(widgetName.Widget3)]$VAR[Label_SkinShortcuts_Widget3_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(WidgetSort.Widget3),  |  ,]$INFO[Container(211).ListItem.Property(WidgetDirection.Widget3),  |  ,]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLabel.4))">$INFO[Container(211).ListItem.Property(widgetLabel.4)]$VAR[Label_SkinShortcuts_Widget3_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(widgetSortby.4),  |  ,]$INFO[Container(211).ListItem.Property(widgetSortorder.4),  |  ,]</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget4">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetName.Widget4))">$INFO[Container(211).ListItem.Property(widgetName.Widget4)]$VAR[Label_SkinShortcuts_Widget4_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(WidgetSort.Widget4),  |  ,]$INFO[Container(211).ListItem.Property(WidgetDirection.Widget4),  |  ,]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLabel.5))">$INFO[Container(211).ListItem.Property(widgetLabel.5)]$VAR[Label_SkinShortcuts_Widget4_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(widgetSortby.5),  |  ,]$INFO[Container(211).ListItem.Property(widgetSortorder.5),  |  ,]</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget5">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetName.Widget5))">$INFO[Container(211).ListItem.Property(widgetName.Widget5)]$VAR[Label_SkinShortcuts_Widget5_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(WidgetSort.Widget5),  |  ,]$INFO[Container(211).ListItem.Property(WidgetDirection.Widget5),  |  ,]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLabel.6))">$INFO[Container(211).ListItem.Property(widgetLabel.6)]$VAR[Label_SkinShortcuts_Widget5_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(widgetSortby.6),  |  ,]$INFO[Container(211).ListItem.Property(widgetSortorder.6),  |  ,]</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget6">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetName.Widget6))">$INFO[Container(211).ListItem.Property(widgetName.Widget6)]$VAR[Label_SkinShortcuts_Widget6_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(WidgetSort.Widget6),  |  ,]$INFO[Container(211).ListItem.Property(WidgetDirection.Widget6),  |  ,]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLabel.7))">$INFO[Container(211).ListItem.Property(widgetLabel.7)]$VAR[Label_SkinShortcuts_Widget6_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(widgetSortby.7),  |  ,]$INFO[Container(211).ListItem.Property(widgetSortorder.7),  |  ,]</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget7">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetName.Widget7))">$INFO[Container(211).ListItem.Property(widgetName.Widget7)]$VAR[Label_SkinShortcuts_Widget7_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(WidgetSort.Widget7),  |  ,]$INFO[Container(211).ListItem.Property(WidgetDirection.Widget7),  |  ,]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLabel.8))">$INFO[Container(211).ListItem.Property(widgetLabel.8)]$VAR[Label_SkinShortcuts_Widget7_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(widgetSortby.8),  |  ,]$INFO[Container(211).ListItem.Property(widgetSortorder.8),  |  ,]</value>
     </variable>
     <variable name="Label_SkinShortcuts_Widget8">
-        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetName.Widget8))">$INFO[Container(211).ListItem.Property(widgetName.Widget8)]$VAR[Label_SkinShortcuts_Widget8_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(WidgetSort.Widget8),  |  ,]$INFO[Container(211).ListItem.Property(WidgetDirection.Widget8),  |  ,]</value>
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(widgetLabel.Widget8))">$INFO[Container(211).ListItem.Property(widgetLabel.Widget8)]$VAR[Label_SkinShortcuts_Widget8_Aspect,  |  ,]$INFO[Container(211).ListItem.Property(widgetSortby.Widget8),  |  ,]$INFO[Container(211).ListItem.Property(widgetSortorder.Widget8),  |  ,]</value>
     </variable>
 
     <variable name="Label_EndTime">
@@ -1712,7 +1729,7 @@
     </variable>
 
     <variable name="Label_Genre_showcase">
-        <value condition="String.Contains(ListItem.FolderPath,plugin://plugin.video.youtube)">$INFO[ListItem.Artist]</value>
+        <value condition="[String.Contains(ListItem.FolderPath,plugin://plugin.video.youtube) | String.Contains(ListItem.FolderPath,plugin://tmdbm.trailers)]">$INFO[ListItem.Artist]</value>
         <value condition="String.Contains(ListItem.FolderPath,pvr:)">$INFO[ListItem.Label]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Title)">S$INFO[ListItem.Season]: E$INFO[ListItem.Episode] - $INFO[ListItem.Title]</value>
         <value condition="!String.IsEmpty(ListItem.Genre)">$INFO[ListItem.Genre]</value>
@@ -1737,7 +1754,7 @@
     </variable>
 
     <variable name="Label_OverlayTitle">
-        <value condition="Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)">$INFO[Window.Property(label)]</value>
+        <value condition="$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible]">$INFO[Window.Property(label)]</value>
         <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
         <value condition="!String.IsEmpty(ListItem.Label)">$INFO[ListItem.Label]</value>
         <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.Title))">$INFO[Window(Home).Property(TMDBHelper.ListItem.Title)]</value>
@@ -1746,8 +1763,8 @@
     </variable>
 
     <variable name="Label_OverlayPlot">
-        <value condition="Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml)">$INFO[Window.Property(plot)]</value>
-        <value condition="Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)">$INFO[Window.Property(biography)]</value>
+        <value condition="$EXP[DiggzPortalDialogVideoInfoVisible]">$INFO[Window.Property(plot)]</value>
+        <value condition="$EXP[DiggzPortalDialogInfoVisible]">$INFO[Window.Property(biography)]</value>
         <value condition="!String.IsEmpty(ListItem.AddonDescription) | !String.IsEmpty(ListItem.AddonDisclaimer) | !String.IsEmpty(ListItem.AddonNews)">$INFO[ListItem.AddonDisclaimer,[B]$LOCALIZE[24052][/B][CR],[CR][CR]]$INFO[ListItem.AddonDescription,[B]$LOCALIZE[21821][/B][CR],[CR][CR]]$INFO[ListItem.AddonNews,[B]$LOCALIZE[31303][/B][CR],[CR][CR]]</value>
         <value condition="Window.IsVisible(Home) + [!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.AddonDescription)) | !String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.AddonDisclaimer)) | !String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.AddonNews))]">$INFO[Window(Home).Property(TMDBHelper.ListItem.AddonDisclaimer),[B]$LOCALIZE[24052][/B][CR],[CR][CR]]$INFO[Window(Home).Property(TMDBHelper.ListItem.AddonDescription),[B]$LOCALIZE[21821][/B][CR],[CR][CR]]$INFO[Window(Home).Property(TMDBHelper.ListItem.AddonNews),[B]$LOCALIZE[31303][/B][CR],[CR][CR]]</value>
         <value>[COLOR=white]$VAR[Label_Netflix_Tagline][CR][/COLOR]$INFO[ListItem.Artist,[B],[/B][CR]]$VAR[Label_Plot]</value>
@@ -1864,7 +1881,7 @@
         <value condition="Player.Rewinding4x">RW 4x</value>
         <value condition="Player.Rewinding2x">RW 2x</value>
         <value condition="Player.Rewinding">RW</value>
-        <value condition="[Player.Seeking | Player.DisplayAfterSeek] + !String.IsEmpty(Player.SeekOffset)">$LOCALIZE[773]$INFO[Player.SeekOffset, ,]</value>
+        <value condition="[Player.Seeking | Player.HasPerformedSeek(3)] + !String.IsEmpty(Player.SeekOffset)">$LOCALIZE[773]$INFO[Player.SeekOffset, ,]</value>
         <value condition="Player.Seeking + String.IsEmpty(Player.SeekOffset)">$LOCALIZE[773]$INFO[Player.SeekStepSize, ,]</value>
         <value condition="Player.Caching">$LOCALIZE[439] $INFO[Player.CacheLevel,,%]</value>
         <value condition="Player.Paused">$LOCALIZE[112]</value>
@@ -1897,5 +1914,21 @@
         <value condition="Control.HasFocus(9262)">$LOCALIZE[31065]</value>
         <value condition="Control.HasFocus(9263)">$LOCALIZE[31066]</value>
         <value condition="Control.HasFocus(9264)">$LOCALIZE[31067]</value>
+    </variable>
+    <variable name="AuraflixHomeShortcutLabel">
+        <value condition="!String.IsEmpty(ListItem.Label) + !String.IsEqual(ListItem.Label,$LOCALIZE[10005]) + !String.IsEqual(ListItem.Label,$LOCALIZE[10006]) + !String.IsEqual(ListItem.Label,Not Available) + !String.IsEqual(ListItem.Label,N/A)">$INFO[ListItem.Label]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(auraflixDefaultLabel))">$INFO[ListItem.Property(auraflixDefaultLabel)]</value>
+        <value>$INFO[ListItem.Label]</value>
+    </variable>
+    <variable name="AuraflixPlaylistBackgroundPath">
+        <value condition="String.IsEqual(Container(17002).ListItem.Property(backgroundType),playlist)">$INFO[Container(17002).ListItem.Property(backgroundPath)]</value>
+    </variable>
+    <variable name="AuraflixShortcutBackgroundValue">
+        <value condition="!String.IsEmpty(Container(211).ListItem.Property(backgroundLabel))">$INFO[Container(211).ListItem.Property(backgroundLabel)]</value>
+        <value>$INFO[Container(211).ListItem.Property(backgroundPath)]</value>
+    </variable>
+    <variable name="AuraFlixWidgetTrailerDelay">
+        <value condition="!String.IsEmpty(Skin.String(AuraFlix.WidgetTrailerDelay))">$INFO[Skin.String(AuraFlix.WidgetTrailerDelay)] s</value>
+        <value>5 s</value>
     </variable>
 </includes>

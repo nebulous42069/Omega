@@ -28,7 +28,7 @@
           <effect type="slide" end="0,-20" time="60" tween="sine" />
           <effect type="slide" end="0,20" time="180" tween="sine" delay="80" />
         </animation>
-        <visible>!Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) + !Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)</visible>
+        <visible>!$EXP[DiggzPortalDialogVideoInfoVisible] + !$EXP[DiggzPortalDialogInfoVisible]</visible>
         <control type="grouplist" id="9000">
 	  <scrolltime>500</scrolltime>
           <top>90</top>
@@ -52,7 +52,7 @@
 	      </control>
             <control type="button" id="9570">
               <include>Defs_Hidden_Button</include>
-              <onfocus condition="!Skin.HasSetting(ForceExtendedInfo)">SetFocus(300,0)</onfocus>
+              <onfocus condition="![Skin.HasSetting(ForceExtendedInfo) + System.AddonIsEnabled(script.diggzportal)]">SetFocus(300,0)</onfocus>
               <onup>SetFocus(300,0)</onup>
               <ondown>SetFocus(300,0)</ondown>
             </control>
@@ -325,6 +325,9 @@
                 <ondown>9501</ondown>
                 <orientation>horizontal</orientation>
                 <animation effect="fade" start="100" end="0" time="0" condition="Container(50).IsUpdating">Conditional</animation>
+                <include content="Defs_TMDBPersonClick">
+                  <param name="item" value="Container(50).ListItem" />
+                </include>
                 <include content="View_Actor_Layout">
                   <param name="id" value="50" />
                   <param name="altfocus" value="Control.HasFocus(9950)" />
@@ -333,45 +336,13 @@
               <include content="Dialog_VideoInfo_BusyIndicator">
                 <param name="id" value="50" />
               </include>
-              <include content="Object_VideoInfo_CastList" condition="String.IsEmpty(ListItem.DBID) + String.IsEqual(ListItem.DBTYPE,movie)">
+              <include content="Object_VideoInfo_CastList" condition="String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + System.AddonIsEnabled(plugin.video.themoviedb.helper)">
                 <param name="onup" value="9570" />
                 <param name="id" value="9550" />
                 <param name="ondown" value="9501" />
                 <param name="label" value="$LOCALIZE[206]" />
-                <param name="content" value="plugin://plugin.video.themoviedb.helper/?info=cast&amp;$VAR[Info_Param_TMDB_Type]&amp;$VAR[Info_Param_IMDB_or_QUERY]" />
-                <param name="infolabel" value="true" />
-                <param name="pad" value="0" />
-                <param name="top" value="0" />
-                <param name="circlewidget" value="!Skin.HasSetting(DisableVideoInfoRound)" />
-              </include>
-              <include content="Object_VideoInfo_CastList" condition="String.IsEmpty(ListItem.DBID) + String.IsEqual(ListItem.DBTYPE,tvshow)">
-                <param name="onup" value="9570" />
-                <param name="id" value="9550" />
-                <param name="ondown" value="9501" />
-                <param name="label" value="$LOCALIZE[206]" />
-                <param name="content" value="plugin://plugin.video.themoviedb.helper/?info=cast&amp;$VAR[Info_Param_TMDB_Type]&amp;$VAR[Info_Param_IMDB_or_QUERY]" />
-                <param name="infolabel" value="true" />
-                <param name="pad" value="0" />
-                <param name="top" value="0" />
-                <param name="circlewidget" value="!Skin.HasSetting(DisableVideoInfoRound)" />
-              </include>
-              <include content="Object_VideoInfo_CastList" condition="String.IsEmpty(ListItem.DBID) + String.IsEqual(ListItem.DBTYPE,season)">
-                <param name="onup" value="9570" />
-                <param name="id" value="9550" />
-                <param name="ondown" value="9501" />
-                <param name="label" value="$LOCALIZE[206]" />
-                <param name="content" value="plugin://plugin.video.themoviedb.helper/?info=cast&amp;$VAR[Info_Param_TMDB_Type]&amp;$VAR[Info_Param_IMDB_or_QUERY]" />
-                <param name="infolabel" value="true" />
-                <param name="pad" value="0" />
-                <param name="top" value="0" />
-                <param name="circlewidget" value="!Skin.HasSetting(DisableVideoInfoRound)" />
-              </include>
-              <include content="Object_VideoInfo_CastList" condition="String.IsEmpty(ListItem.DBID) + String.IsEqual(ListItem.DBTYPE,episode)">
-                <param name="onup" value="9570" />
-                <param name="id" value="9550" />
-                <param name="ondown" value="9501" />
-                <param name="label" value="$LOCALIZE[206]" />
-                <param name="content" value="plugin://plugin.video.themoviedb.helper/?info=cast&amp;$VAR[Info_Param_TMDB_Type]&amp;$VAR[Info_Param_IMDB_or_QUERY]" />
+                <param name="content" value="$VAR[Info_Cast]" />
+                <param name="personclick" value="true" />
                 <param name="infolabel" value="true" />
                 <param name="pad" value="0" />
                 <param name="top" value="0" />
@@ -396,8 +367,8 @@
             <param name="label" value="$INFO[ListItem.Director,$LOCALIZE[31016] ,]" />
             <param name="content" value="$VAR[Info_FromDirector]" />
             <param name="infolabel" value="false" />
-            <param name="include_onclick" value="true" />
-            <param name="onclick" value="RunScript(script.extendedinfo,info=extendedinfo,$VAR[ExtendedInfo_Movie_ID_Param],dbid=$INFO[ListItem.DBID],$VAR[ExtendedInfo_Movie_IMDB_Param],name=$INFO[ListItem.Label],year=$INFO[ListItem.Year])" />
+            <param name="include_onclick" value="System.AddonIsEnabled(script.diggzportal)" />
+            <param name="onclick" value="RunScript(script.diggzportal,info=diggzportal,$VAR[ExtendedInfo_Movie_ID_Param],$VAR[ExtendedInfo_Movie_IMDB_Param],&quot;name=$INFO[ListItem.Label]&quot;,year=$INFO[ListItem.Year])" />
             <param name="visible" value="!Skin.HasSetting(VideoInfo.DirectorMovies)" />
           </include>
           <!-- Next Up Episodes 9501 -->
@@ -432,8 +403,8 @@
             <param name="label" value="$INFO[ListItem.Title,$LOCALIZE[31350],]" />
             <param name="content" value="$VAR[Info_Similar]" />
             <param name="infolabel" value="false" />
-            <param name="include_onclick" value="true" />
-            <param name="onclick" value="RunScript(script.extendedinfo,info=extendedinfo,$VAR[ExtendedInfo_Movie_ID_Param],dbid=$INFO[ListItem.DBID],$VAR[ExtendedInfo_Movie_IMDB_Param],name=$INFO[ListItem.Label],year=$INFO[ListItem.Year])" />
+            <param name="include_onclick" value="System.AddonIsEnabled(script.diggzportal)" />
+            <param name="onclick" value="RunScript(script.diggzportal,info=diggzportal,$VAR[ExtendedInfo_Movie_ID_Param],$VAR[ExtendedInfo_Movie_IMDB_Param],&quot;name=$INFO[ListItem.Label]&quot;,year=$INFO[ListItem.Year])" />
             <param name="visible" value="!Skin.HasSetting(VideoInfo.SimilarMovies)" />
           </include>
           <!-- Similar TvShows 9503 -->
@@ -444,8 +415,8 @@
             <param name="label" value="$INFO[ListItem.Title,$LOCALIZE[31350],]" />
             <param name="content" value="$VAR[Info_Similar]" />
             <param name="infolabel" value="false" />
-            <param name="include_onclick" value="true" />
-            <param name="onclick" value="RunScript(script.extendedinfo,info=extendedtvinfo,$VAR[ExtendedInfo_TV_ID_Param],dbid=$INFO[ListItem.DBID],$VAR[ExtendedInfo_TV_TVDB_Param],$VAR[ExtendedInfo_TV_IMDB_Param],name=$INFO[ListItem.Label],year=$INFO[ListItem.Year])" />
+            <param name="include_onclick" value="System.AddonIsEnabled(script.diggzportal)" />
+            <param name="onclick" value="RunScript(script.diggzportal,info=diggzportaltvinfo,$VAR[ExtendedInfo_TV_ID_Param],$VAR[ExtendedInfo_TV_TVDB_Param],$VAR[ExtendedInfo_TV_IMDB_Param],&quot;name=$INFO[ListItem.Label]&quot;,year=$INFO[ListItem.Year])" />
             <param name="visible" value="!Skin.HasSetting(VideoInfo.SimilarTvShows)" />
           </include>
           <!-- Studio Movies 9503 -->
@@ -456,8 +427,8 @@
             <param name="label" value="$INFO[ListItem.Studio,$LOCALIZE[31025] ,]" />
             <param name="content" value="$VAR[Info_FromStudio]" />
             <param name="infolabel" value="false" />
-            <param name="include_onclick" value="true" />
-            <param name="onclick" value="RunScript(script.extendedinfo,info=extendedinfo,$VAR[ExtendedInfo_Movie_ID_Param],dbid=$INFO[ListItem.DBID],$VAR[ExtendedInfo_Movie_IMDB_Param],name=$INFO[ListItem.Label],year=$INFO[ListItem.Year])" />
+            <param name="include_onclick" value="System.AddonIsEnabled(script.diggzportal)" />
+            <param name="onclick" value="RunScript(script.diggzportal,info=diggzportal,$VAR[ExtendedInfo_Movie_ID_Param],$VAR[ExtendedInfo_Movie_IMDB_Param],&quot;name=$INFO[ListItem.Label]&quot;,year=$INFO[ListItem.Year])" />
             <param name="visible" value="!Skin.HasSetting(VideoInfo.StudioMovies)" />
           </include>
           <include content="Object_VideoInfo_CastList" condition="String.IsEqual(ListItem.DBType,tvshow)">
@@ -467,8 +438,8 @@
             <param name="label" value="$INFO[ListItem.Studio,$LOCALIZE[31025] ,]" />
             <param name="content" value="$VAR[Info_FromStudio]" />
             <param name="infolabel" value="false" />
-            <param name="include_onclick" value="true" />
-            <param name="onclick" value="RunScript(script.extendedinfo,info=extendedinfo,$VAR[ExtendedInfo_Movie_ID_Param],dbid=$INFO[ListItem.DBID],$VAR[ExtendedInfo_Movie_IMDB_Param],name=$INFO[ListItem.Label],year=$INFO[ListItem.Year])" />
+            <param name="include_onclick" value="System.AddonIsEnabled(script.diggzportal)" />
+            <param name="onclick" value="RunScript(script.diggzportal,info=diggzportal,$VAR[ExtendedInfo_Movie_ID_Param],$VAR[ExtendedInfo_Movie_IMDB_Param],&quot;name=$INFO[ListItem.Label]&quot;,year=$INFO[ListItem.Year])" />
             <param name="visible" value="!Skin.HasSetting(VideoInfo.StudioMovies)" />
           </include>
           <!-- Images -->
@@ -625,7 +596,8 @@
               </include>
               <include content="Object_VideoInfo_InfoSection">
                 <param name="label" value="$LOCALIZE[31289]" />
-                <param name="label2" value="$VAR[localized_awards]" />
+                <param name="label2" value="Window(Home).Property(TMDbHelper.ListItem.Awards)" />
+                <param name="displayLabel2" value="$VAR[localized_awards]" />
               </include>
             </control>
           </control>
@@ -668,7 +640,7 @@
     </control>
     <control type="group">
       <include content="Object_PlotOverlay">
-        <param name="visible" value="!Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) + !Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)" />
+        <param name="visible" value="!$EXP[DiggzPortalDialogVideoInfoVisible] + !$EXP[DiggzPortalDialogInfoVisible]" />
       </include>
     </control>
     <control type="group">
@@ -820,9 +792,10 @@
     <control type="button" id="9005">
       <label>$LOCALIZE[29915]</label>
       <include>Defs_Hidden_Button</include>
-      <onclick condition="String.IsEqual(ListItem.DbType,movie)">RunScript(script.extendedinfo,info=extendedinfo,$VAR[ExtendedInfo_Movie_ID_Param],dbid=$INFO[ListItem.DBID],$VAR[ExtendedInfo_Movie_IMDB_Param],name=$INFO[ListItem.Title],year=$INFO[ListItem.Year])</onclick>
-      <onclick condition="String.IsEqual(ListItem.DbType,tvshow) | String.IsEqual(ListItem.DbType,episode)">RunScript(script.extendedinfo,info=extendedtvinfo,$VAR[ExtendedInfo_TV_ID_Param],dbid=$INFO[ListItem.DBID],$VAR[ExtendedInfo_TV_TVDB_Param],$VAR[ExtendedInfo_TV_IMDB_Param],name=$INFO[ListItem.TvShowTitle],year=$INFO[ListItem.Year])</onclick>
-      <visible>System.hasAddon(script.extendedinfo) + [String.IsEqual(ListItem.DbType,movie) | String.IsEqual(ListItem.DbType,tvshow) | String.IsEqual(ListItem.DbType,episode)]</visible>
+      <onclick condition="String.IsEqual(ListItem.DbType,movie)">RunScript(script.diggzportal,info=diggzportal,$VAR[ExtendedInfo_Movie_ID_Param],$VAR[ExtendedInfo_Movie_IMDB_Param],&quot;name=$INFO[ListItem.Title]&quot;,year=$INFO[ListItem.Year])</onclick>
+      <onclick condition="String.IsEqual(ListItem.DbType,tvshow)">RunScript(script.diggzportal,info=diggzportaltvinfo,$VAR[ExtendedInfo_TV_ID_Param],$VAR[ExtendedInfo_TV_TVDB_Param],$VAR[ExtendedInfo_TV_IMDB_Param],&quot;name=$INFO[ListItem.Title]&quot;,year=$INFO[ListItem.Year])</onclick>
+      <onclick condition="String.IsEqual(ListItem.DBType,episode)">RunScript(script.diggzportal,info=diggzportalepisodeinfo,&quot;tvshow=$INFO[ListItem.TvShowTitle]&quot;,season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
+      <visible>System.AddonIsEnabled(script.diggzportal) + [String.IsEqual(ListItem.DbType,movie) | String.IsEqual(ListItem.DbType,tvshow) | String.IsEqual(ListItem.DbType,episode)]</visible>
       <onclick>SetFocus(300)</onclick>
     </control>
     <control type="button" id="9006">
@@ -955,7 +928,9 @@
             <width>458</width>
             <label>$LOCALIZE[31178]</label>
             <onclick>SetFocus(9950)</onclick>
-            <onclick>RunScript(plugin.video.themoviedb.helper,add_query=$INFO[Container(50).ListItem.Label],type=person,call_auto=1190,prevent_del,delay=0.35)</onclick>
+            <include content="Defs_TMDBPersonClick">
+              <param name="item" value="Container(50).ListItem" />
+            </include>
             <include>Defs_Context_Button</include>
           </control>
         </control>
@@ -1449,7 +1424,7 @@
             <radiowidth>25</radiowidth>
             <radioheight>28</radioheight>
             <radioposx>13</radioposx>
-            <visible>String.IsEmpty(Window(home).Property(TrailerPlaying)) + !Skin.HasSetting(VideoInfoButton.MoreEps) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.Property(DBTYPE),tvshow) | String.IsEqual(Window(Home).Property(ListItem.DBTYPE,tvshow)) | String.IsEqual(Window(Home).Property(ListItem.Property(DBTYPE)),tvshow)]</visible>
+            <visible>String.IsEmpty(Window(home).Property(TrailerPlaying)) + !Skin.HasSetting(VideoInfoButton.MoreEps) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.Property(DBTYPE),tvshow) | String.IsEqual(Window(Home).Property(ListItem.DBTYPE),tvshow) | String.IsEqual(Window(Home).Property(ListItem.Property(DBTYPE)),tvshow)]</visible>
             <label>$LOCALIZE[31500]</label> <!-- Episodes -->
             <onclick>Skin.SetString(AddonContainer,false)</onclick>
             <onclick>close</onclick>
@@ -1547,12 +1522,12 @@
             <radiowidth>25</radiowidth>
             <radioheight>28</radioheight>
             <radioposx>8</radioposx>
-            <label>$LOCALIZE[31693]</label> <!-- Extended Info -->
-            <onclick condition="String.IsEqual(ListItem.DBType,movie)">RunScript(script.extendedinfo,info=extendedinfo,$VAR[ExtendedInfo_Movie_ID_Param],dbid=$INFO[ListItem.DBID],$VAR[ExtendedInfo_Movie_IMDB_Param],name=$INFO[ListItem.Title],year=$INFO[ListItem.Year])</onclick>
-            <onclick condition="String.IsEqual(ListItem.DBType,tvshow)">RunScript(script.extendedinfo,info=extendedtvinfo,$VAR[ExtendedInfo_TV_ID_Param],dbid=$INFO[ListItem.DBID],$VAR[ExtendedInfo_TV_TVDB_Param],$VAR[ExtendedInfo_TV_IMDB_Param],name=$INFO[ListItem.TvShowTitle],year=$INFO[ListItem.Year])</onclick>
-            <onclick condition="String.IsEqual(ListItem.DBType,season)">RunScript(script.extendedinfo,info=seasoninfo,tvshow=$INFO[ListItem.TvShowTitle],season=$INFO[ListItem.Season],silent=True)</onclick>
-            <onclick condition="String.IsEqual(ListItem.DBType,episode)">RunScript(script.extendedinfo,info=extendedepisodeinfo,dbid=$INFO[ListItem.DBID],tvshow=$INFO[ListItem.TvShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode],silent=True)</onclick>
-	    <visible>String.IsEmpty(Window(home).Property(TrailerPlaying)) + !Skin.HasSetting(VideoInfoButton.EIS)</visible>
+            <label>Diggz Portal</label>
+            <onclick condition="String.IsEqual(ListItem.DBType,movie)">RunScript(script.diggzportal,info=diggzportal,$VAR[ExtendedInfo_Movie_ID_Param],$VAR[ExtendedInfo_Movie_IMDB_Param],&quot;name=$INFO[ListItem.Title]&quot;,year=$INFO[ListItem.Year])</onclick>
+            <onclick condition="String.IsEqual(ListItem.DBType,tvshow)">RunScript(script.diggzportal,info=diggzportaltvinfo,$VAR[ExtendedInfo_TV_ID_Param],$VAR[ExtendedInfo_TV_TVDB_Param],$VAR[ExtendedInfo_TV_IMDB_Param],&quot;name=$INFO[ListItem.Title]&quot;,year=$INFO[ListItem.Year])</onclick>
+            <onclick condition="String.IsEqual(ListItem.DBType,season)">RunScript(script.diggzportal,info=diggzportalseasoninfo,&quot;tvshow=$INFO[ListItem.TvShowTitle]&quot;,season=$INFO[ListItem.Season])</onclick>
+            <onclick condition="String.IsEqual(ListItem.DBType,episode)">RunScript(script.diggzportal,info=diggzportalepisodeinfo,&quot;tvshow=$INFO[ListItem.TvShowTitle]&quot;,season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
+	    <visible>String.IsEmpty(Window(home).Property(TrailerPlaying)) + !Skin.HasSetting(VideoInfoButton.EIS) + System.AddonIsEnabled(script.diggzportal)</visible>
           </control>
           <!--Trakt Manager-->
           <control type="radiobutton" id="340">
@@ -1597,7 +1572,7 @@
 
       <control type="group">
         <include content="Object_PlotOverlay">
-          <param name="visible" value="!Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) + !Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)" />
+          <param name="visible" value="!$EXP[DiggzPortalDialogVideoInfoVisible] + !$EXP[DiggzPortalDialogInfoVisible]" />
         </include>
       </control>
     </control>
@@ -1700,8 +1675,8 @@
         <top>260</top>
         <left>260</left>
         <onback>9570</onback>
-        <include condition="Skin.HasSetting(DisableAuraHomeLayout)">widget_info_top_netflix</include>
-        <include condition="!Skin.HasSetting(DisableAuraHomeLayout)">widget_info_top_aura</include>
+        <include condition="true">widget_info_top_netflix</include>
+        <include condition="false">widget_info_top_aura</include>
         <width>1900</width>
         <height>900</height>
         <animation effect="fade" start="0" end="1000" time="400">Visible</animation>
@@ -1728,7 +1703,7 @@
           <param name="onclick2" value="$VAR[videoinfo_onclick_episode]" />
         </include>
 
-        <include condition="!Skin.HasSetting(VideoInfo.Disable) + System.HasAddon(plugin.video.themoviedb.helper)" content="Object_VideoInfo_CastList">
+        <include condition="!Skin.HasSetting(VideoInfo.Disable) + System.AddonIsEnabled(plugin.video.themoviedb.helper)" content="Object_VideoInfo_CastList">
           <param name="id" value="53001" />
           <param name="onleft" value="8999" />
           <param name="onup" value="8999" />
@@ -1742,7 +1717,7 @@
           <param name="top" value="0" />
           <param name="include_onclick" value="true" />
           <param name="onclick" value="SetProperty(BaseWindow,InfoDialog,Home)" />
-          <param name="onclick2" value="RunScript(plugin.video.themoviedb.helper,add_query=$INFO[Container(53001).ListItem.Label],type=person,call_auto=1190,prevent_del,delay=0.35)" />
+          <param name="personclick" value="true" />
           <param name="circlewidget" value="!Skin.HasSetting(DisableVideoInfoRound)" />
           <param name="visible" value="String.IsEqual(Container(8999).ListItem.Label,$LOCALIZE[31695])" /> <!-- Cast -->
         </include>
@@ -1777,7 +1752,8 @@
           <param name="orientation" value="vertical" />
           <param name="height" value="880" />
           <param name="width" value="1800" />
-          <param name="label" value="Similar" />
+          <param name="appendwidgetlabel" value="false" />
+          <param name="label" value="$LOCALIZE[31494]" />
           <param name="visible" value="String.IsEqual(Container(8999).ListItem.Label,$LOCALIZE[31494]) + !String.IsEmpty(ListItem.Label)" /> <!-- Similar -->
         </include>
         <include condition="!Skin.HasSetting(VideoInfo.Disable) + System.HasAddon(plugin.video.themoviedb.helper)" content="Widget_TMDB">
@@ -1845,6 +1821,7 @@
           <param name="orientation" value="vertical" />
           <param name="height" value="880" />
           <param name="width" value="1800" />
+          <param name="appendwidgetlabel" value="false" />
           <param name="label" value="$LOCALIZE[31495]" /> <!-- Recommended -->
           <param name="visible" value="String.IsEqual(Container(8999).ListItem.Label,$LOCALIZE[31495])" /> <!-- Recommended -->
         </include>
@@ -1997,22 +1974,22 @@
       <visible>ControlGroup(300).HasFocus | ControlGroup(4100).HasFocus</visible>
     </control>
     <control type="list" id="9999">
-         <onfocus condition="!Integer.IsEqual(Container(9999).NumItems,0) + !Container(9999).IsUpdating + !String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current)) + !String.Contains(Window(Home).Property(TMDbHelper.Path.Current),type=person)">Action(Info)</onfocus>
-         <onfocus condition="!Integer.IsEqual(Container(9999).NumItems,0) + !Container(9999).IsUpdating + !String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current)) + String.Contains(Window(Home).Property(TMDbHelper.Path.Current),type=person)">SetFocus(3100)</onfocus>
+         <onfocus condition="!Integer.IsEqual(Container(9999).NumItems,0) + !Container(9999).IsUpdating + !String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current)) + !$EXP[TMDBPersonPath]">Action(Info)</onfocus>
+         <onfocus condition="!Integer.IsEqual(Container(9999).NumItems,0) + !Container(9999).IsUpdating + !String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current)) + $EXP[TMDBPersonPath]">SetFocus(3100)</onfocus>
          <onfocus condition="[Integer.IsEqual(Container(9999).NumItems,0) | Container(9999).IsUpdating] + !String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current))">AlarmClock(doinfo,SetFocus(9999),00:01,silent)</onfocus>
-         <onfocus condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current))">Action(Close)</onfocus>
+         <onfocus condition="String.IsEmpty(Window(Home).Property(TMDbHelper.Path.Current))">SetFocus(3100)</onfocus>
       <itemlayout />
       <focusedlayout />
       <content limit="1" target="videos">$INFO[Window(Home).Property(TMDbHelper.Path.Current)]</content>
     </control>
     <control type="group">
-      <visible>[!String.Contains(Window(Home).Property(TMDbHelper.Path.Current),type=person) | Control.HasFocus(9999)] + !Window.IsVisible(DialogVideoInfo.xml)</visible>
+      <visible>[!$EXP[TMDBPersonPath] | Control.HasFocus(9999)] + !Window.IsVisible(DialogVideoInfo.xml)</visible>
       <visible>!Window.IsVisible(DialogVideoInfo.xml) + !Player.HasVideo</visible>
       <include>Dialog_Busy</include>
     </control>
     <!-- Person Info -->
     <control type="group">
-      <visible>String.Contains(Window(Home).Property(TMDbHelper.Path.Current),type=person)</visible>
+      <visible>$EXP[TMDBPersonItem]</visible>
       <top>120</top>
       <left>view_pad</left>
       <right>view_pad</right>
@@ -2042,12 +2019,12 @@
             <right>15</right>
             <height>1000</height>
             <!-- Poster -->
-            <include content="Object_BigPoster">
-              <param name="include" value="Animation_Left_Delay" />
-              <param name="defaulticonvisible" value="false" />
-              <param name="icon" value="$INFO[Container(9999).ListItemAbsolute(0).Art(poster)]" />
-              <param name="diffuse" value="diffuse/poster-big.png" />
-            </include>
+            <control type="image">
+              <width>480</width>
+              <height>720</height>
+              <aspectratio align="center" aligny="center">keep</aspectratio>
+              <texture background="true" fallback="DefaultActorSolid.png">$VAR[TMDB_Person_Portrait]</texture>
+            </control>
             <!-- Info -->
             <control type="group" id="300">
               <top>-15</top>

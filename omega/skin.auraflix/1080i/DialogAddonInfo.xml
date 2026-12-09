@@ -6,51 +6,87 @@
     <controls>
         
         <control type="list" id="300">
+            <left>60</left>
             <top>30</top>
-            <onup condition="!Skin.HasSetting(DisablePressingUp)">9601</onup>
-            <ondown>9601</ondown>
-            <include>Topbar_Menu_Layout</include>
+            <width>1800</width>
+            <height>58</height>
+            <orientation>horizontal</orientation>
+            <scrolltime tween="sine">180</scrolltime>
+            <itemlayout width="252" height="58">
+                <control type="image">
+                    <top>2</top>
+                    <right>10</right>
+                    <height>54</height>
+                    <texture border="25,0,25,0" colordiffuse="ff222f38">auraflix-home/vertical-menu-pill.png</texture>
+                </control>
+                <control type="image">
+                    <left>16</left>
+                    <centertop>29</centertop>
+                    <width>30</width>
+                    <height>30</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture colordiffuse="main_fg_100">$INFO[ListItem.Icon]</texture>
+                </control>
+                <control type="label">
+                    <left>56</left>
+                    <right>22</right>
+                    <height>58</height>
+                    <aligny>center</aligny>
+                    <font>font_tiny</font>
+                    <textcolor>main_fg_100</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <scroll>false</scroll>
+                </control>
+            </itemlayout>
+            <focusedlayout width="252" height="58">
+                <control type="image">
+                    <top>2</top>
+                    <right>10</right>
+                    <height>54</height>
+                    <texture border="25,0,25,0" colordiffuse="ff375665">auraflix-home/vertical-menu-pill.png</texture>
+                </control>
+                <control type="image">
+                    <left>16</left>
+                    <centertop>29</centertop>
+                    <width>30</width>
+                    <height>30</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture colordiffuse="main_fg_100">$INFO[ListItem.Icon]</texture>
+                </control>
+                <control type="label">
+                    <left>56</left>
+                    <right>22</right>
+                    <height>58</height>
+                    <aligny>center</aligny>
+                    <font>font_tiny_bold</font>
+                    <textcolor>main_fg_100</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <scroll>true</scroll>
+                </control>
+            </focusedlayout>
             <include>Items_AddonsInfo</include>
         </control>
-        <include>Topbar_Info</include>
 
         <control type="group">
             <visible allowhiddenfocus="true">!$EXP[Exp_HideFurniture]</visible>
             <include>Animation_FadeInOut</include>
             <control type="group">
                 <include>Animation_Right_Delay</include>
-                <include>Object_UpDownInfoArrows</include>
-                <control type="scrollbar" id="9560">
-                    <top>0</top>
-                    <right>0</right>
-                    <width>8</width>
-                    <bottom>0</bottom>
-                    <showonepage>false</showonepage>
-                    <orientation>vertical</orientation>
-                    <texturesliderbackground colordiffuse="main_fg_12">common/white.png</texturesliderbackground>
-                    <texturesliderbar colordiffuse="main_fg_30">common/white.png</texturesliderbar>
-                    <texturesliderbarfocus colordiffuse="$VAR[ColorHighlight]">common/white.png</texturesliderbarfocus>
-                    <animation effect="fade" start="100" end="33" time="400" condition="!Control.HasFocus(9560) + !Container.Scrolling">Conditional</animation>
-                    <include>Animation_FadeIn</include>
-                    <include>Animation_FadeOut</include>
-                </control>
-
                 <control type="grouplist" id="9000">
-                    <pagecontrol>9560</pagecontrol>
                     <top>90</top>
-                    <bottom>110</bottom>
+                    <bottom>60</bottom>
                     <itemgap>0</itemgap>
                     <usecontrolcoords>true</usecontrolcoords>
                     <orientation>vertical</orientation>
-                    <visible>!Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) + !Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)</visible>
+                    <visible>!$EXP[DiggzPortalDialogVideoInfoVisible] + !$EXP[DiggzPortalDialogInfoVisible]</visible>
                     <control type="group">
                         <top>30</top>
-                        <height>380</height>
+                        <height>338</height>
                         <left>view_pad</left>
                         <right>view_pad</right>
                         <control type="group">
-                            <width>360</width>
-                            <height>360</height>
+                            <width>300</width>
+                            <height>300</height>
                             <control type="group">
                                 <left>-10</left>
                                 <right>-10</right>
@@ -69,11 +105,11 @@
                             </control>
                         </control>
                         <control type="group">
-                            <left>390</left>
-                            <height>360</height>
+                            <left>330</left>
+                            <height>300</height>
                             <include content="Object_Info">
                                 <param name="id" value="50" />
-                                <param name="width" value="1654" />
+                                <param name="width" value="1470" />
                                 <param name="discart" value="true" />
                                 <param name="hdsd_flag" value="true" />
                                 <param name="visible" value="true" />
@@ -85,38 +121,13 @@
                     </control>
 
                     <control type="group">
-                        <top>-15</top>
-                        <height>480</height>
+                        <height>530</height>
                         <left>view_pad</left>
                         <right>view_pad</right>
-                        <control type="button" id="9503">
-                            <onup>300</onup>
-                            <ondown>SetFocus(300)</ondown>
-                            <texturefocus />
-                            <texturenofocus />
-                        </control>
-                        <!-- Info Label -->
                         <control type="grouplist">
-                            <top>20</top>
-                            <height>42</height>
+                            <top>12</top>
                             <left>0</left>
-                            <align>left</align>
-                            <itemgap>12</itemgap>
-                            <usecontrolcoords>true</usecontrolcoords>
-                            <orientation>horizontal</orientation>
-                            <include>Object_DownArrows</include>
-                            <control type="label">
-                                <font>font_small</font>
-                                <textcolor>main_fg_100</textcolor>
-                                <aligny>center</aligny>
-                                <width>auto</width>
-                                <height>100%</height>
-                                <label>$LOCALIZE[19033]</label>
-                            </control>
-                        </control>
-                        <control type="grouplist">
-                            <top>90</top>
-                            <right>390</right>
+                            <right>0</right>
                             <orientation>vertical</orientation>
                             <itemgap>10</itemgap>
                             <usecontrolcoords>true</usecontrolcoords>
@@ -136,7 +147,8 @@
                             <control type="textbox">
                                 <top>-42</top>
                                 <left>150</left>
-                                <height min="32">auto</height>
+                                <height min="32" max="96">auto</height>
+                                <autoscroll delay="5000" time="1500" repeat="5000">true</autoscroll>
                                 <align>left</align>
                                 <font>font_tiny</font>
                                 <textcolor>main_fg_70</textcolor>
@@ -155,7 +167,8 @@
                             <control type="textbox">
                                 <top>-42</top>
                                 <left>150</left>
-                                <height min="32">auto</height>
+                                <height min="32" max="330">auto</height>
+                                <autoscroll delay="5000" time="1500" repeat="5000">true</autoscroll>
                                 <align>left</align>
                                 <font>font_tiny</font>
                                 <textcolor>main_fg_70</textcolor>
@@ -202,7 +215,7 @@
         </control>
 
         <control type="group">
-            <visible>!Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) + !Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)</visible>
+            <visible>!$EXP[DiggzPortalDialogVideoInfoVisible] + !$EXP[DiggzPortalDialogInfoVisible]</visible>
             <include>Object_PlotOverlay</include>
         </control>
 

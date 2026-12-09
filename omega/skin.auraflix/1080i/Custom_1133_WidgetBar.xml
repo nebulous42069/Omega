@@ -44,8 +44,8 @@
                     <label>$LOCALIZE[31483]</label> <!-- Plot -->
                     <radioposx>730</radioposx>
                     <include>Dialog_Standard_ListButton</include>
-                            <visible>!Skin.HasSetting(DisableNetflixHome)</visible>
-                            <enable>!Skin.HasSetting(DisableNetflixHome)</enable>
+                            <visible>false</visible>
+                            <enable>false</enable>
                             <selected>Skin.HasSetting(DisableWidgetPlot)</selected>
                             <onclick>Skin.ToggleSetting(DisableWidgetPlot)</onclick>
                 </control>

@@ -1,0 +1,951 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<properties>
+    <buttons>
+        <button id="99140" property="keepHomePage" heading="Keep previous Home page"/>
+        <button id="99132" property="widget.spotlight" type="widget" heading="Choose Spotlight Widget"/>
+        <button id="9906" property="widgetSpotlighttype" heading="Spotlight Widget" showNone="false"/>
+        <button id="9908" property="widgethubselect" heading="Widget Hub" showNone="false"/>
+        <button id="9910" property="widgethubscrollselect" heading="First Autoscroll Hub" showNone="false"/>
+        <button id="9352" property="widgethubscrollselect2" heading="Autoscroll Hub 2" showNone="true"/>
+        <button id="9353" property="widgethubscrollselect3" heading="Autoscroll Hub 3" showNone="true"/>
+        <button id="9354" property="widgethubscrollselect4" heading="Autoscroll Hub 4" showNone="true"/>
+        <button id="9355" property="widgethubscrollselect5" heading="Autoscroll Hub 5" showNone="true"/>
+        <button id="99101" property="menulist" heading="Menu List" showNone="false"/>
+        <button id="99103" property="widgetmylistaspect" heading="Widget My List Aspect Ratio" showNone="false" showIcons="true"/>
+        <button id="99102" property="homeWidgetType" heading="Widget Type" showNone="false"/>
+        <button id="9911" property="widgetControl" heading="Widget Control"/>
+        <button id="9912" property="widgetShowcase" heading="Widget Showcase"/>
+        <button id="99105" property="widgetLandscapewidebg" heading="Widget Landscapewide BG"/>
+        <button id="9913" property="widgetspotlight" heading="Widget Spotlight"/>
+        <button id="99139" property="widgetnetflix" heading="Widget Netflix"/>
+        <button id="99131" property="widgetInfoSlide" heading="Widget Info Slide"/>
+        <button id="99121" property="widgetShowcasehide" heading="Widget Showcase Hide"/>
+        <button id="99104" property="widgetmylistposition" heading="Widget Control"/>
+        <button id="9901" property="widgetAspect" heading="Widget Aspect Ratio" showNone="false" showIcons="true"/>
+        <button id="9905" property="widgetHubAspect" heading="Widget Hub Aspect Ratio" showNone="false" showIcons="true"/>
+        <button id="9902" property="widgetTarget" heading="Widget Content Type"/>
+        <button id="9903" property="widgetSortby" heading="Widget Sort Method"/>
+        <button id="9904" property="widgetSortorder" heading="Widget Sort Direction"/>
+        <button id="310" property="background" type="background"/>
+        <button id="309" property="widget" type="widget" rename="true"/>
+        <button id="3091" property="widget.2" type="widget" rename="true"/>
+        <button id="9513" property="widgetAspect.2" showIcons="true"/>
+        <button id="9514" property="widgetSortby.2" showIcons="false"/>
+        <button id="9515" property="widgetSortorder.2" showIcons="false"/>
+        <button id="3092" property="widget.3" type="widget" rename="true"/>
+        <button id="9516" property="widgetAspect.3" showIcons="true"/>
+        <button id="9517" property="widgetSortby.3" showIcons="false"/>
+        <button id="9518" property="widgetSortorder.3" showIcons="false"/>
+        <button id="3093" property="widget.4" type="widget" rename="true"/>
+        <button id="9519" property="widgetAspect.4" showIcons="true"/>
+        <button id="9520" property="widgetSortby.4" showIcons="false"/>
+        <button id="9521" property="widgetSortorder.4" showIcons="false"/>
+        <button id="3094" property="widget.5" type="widget" rename="true"/>
+        <button id="9522" property="widgetAspect.5" showIcons="true"/>
+        <button id="9523" property="widgetSortby.5" showIcons="false"/>
+        <button id="9524" property="widgetSortorder.5" showIcons="false"/>
+        <button id="3095" property="widget.6" type="widget" rename="true"/>
+        <button id="9525" property="widgetAspect.6" showIcons="true"/>
+        <button id="9526" property="widgetSortby.6" showIcons="false"/>
+        <button id="9527" property="widgetSortorder.6" showIcons="false"/>
+        <button id="3096" property="widget.7" type="widget" rename="true"/>
+        <button id="9528" property="widgetAspect.7" showIcons="true"/>
+        <button id="9529" property="widgetSortby.7" showIcons="false"/>
+        <button id="9530" property="widgetSortorder.7" showIcons="false"/>
+        <button id="3097" property="widget.8" type="widget" rename="true"/>
+        <button id="9531" property="widgetAspect.8" showIcons="true"/>
+        <button id="9532" property="widgetSortby.8" showIcons="false"/>
+        <button id="9533" property="widgetSortorder.8" showIcons="false"/>
+        <button id="9501" property="widgetLabel" type="text"/>
+        <button id="9502" property="widgetSortby" type="options"/>
+        <button id="9503" property="widgetSortorder" type="options"/>
+        <button id="9536" property="widgetLabel.2" type="text"/>
+        <button id="9537" property="widgetLabel.3" type="text"/>
+        <button id="9538" property="widgetLabel.4" type="text"/>
+        <button id="9539" property="widgetLabel.5" type="text"/>
+        <button id="9540" property="widgetLabel.6" type="text"/>
+        <button id="9541" property="widgetLabel.7" type="text"/>
+        <button id="9542" property="widgetLabel.8" type="text"/>
+        <button id="4004" property="widget" type="widget" heading="Choose widget source"/>
+        <button id="9909" property="widgethubscroll"/>
+        <button id="4005" property="widgetPath" type="text" heading="Custom widget path"/>
+        <button id="9919" property="menuonleft"/>
+        <button id="99134" property="channelSpotlightArtwork" heading="Channels Spotlight Artwork" showNone="false"/>
+    </buttons>
+    <property name="channelSpotlightArtwork" type="options">
+        <options>
+            <option value="Fanart" label="Fanart"/>
+            <option value="Icon" label="Icon"/>
+        </options>
+    </property>
+    <property name="widgetSpotlighttype" type="options">
+        <options>
+            <option value="Movies" label="Movies"/>
+            <option value="TVShows" label="TVShows"/>
+            <option value="NextAiredTV" label="NextAiredTV"/>
+            <option value="LiveTV" label="LiveTV"/>
+            <option value="Channels" label="Channels"/>
+        </options>
+    </property>
+    <property name="widgethubselect" type="options">
+        <options>
+            <option value="MoviesLists1" label="MoviesLists1"/>
+            <option value="TVLists1" label="TVLists1"/>
+        </options>
+    </property>
+    <property name="widgethubscrollselect" type="options">
+        <options>
+            <option value="TVNetflixHub" label="TV Netflix Hub"/>
+            <option value="TV Netflix 2" label="TV Netflix 2"/>
+            <option value="TV Netflix 3" label="TV Netflix 3"/>
+            <option value="TV Netflix 4" label="TV Netflix 4"/>
+            <option value="TV Netflix 5" label="TV Netflix 5"/>
+            <option value="TVAuraHub" label="TV Aura Hub"/>
+            <option value="MovieNetflixHub" label="Movie Netflix Hub"/>
+            <option value="Movie Netflix 2" label="Movie Netflix 2"/>
+            <option value="Movie Netflix 3" label="Movie Netflix 3"/>
+            <option value="Movie Netflix 4" label="Movie Netflix 4"/>
+            <option value="Movie Netflix 5" label="Movie Netflix 5"/>
+            <option value="MovieAuraHub" label="Movie Aura Hub"/>
+            <option value="Movie Genres Hub" label="Movie Genres Hub"/>
+            <option value="TV Genres Hub" label="TV Genres Hub"/>
+            <option value="TV Networks Hub" label="TV Networks Hub"/>
+            <option value="Movie Categories Hub" label="Movie Categories Hub"/>
+            <option value="TV Categories Hub" label="TV Categories Hub"/>
+        </options>
+    </property>
+    <property name="widgethubscrollselect2" type="options">
+        <options>
+            <option value="TVNetflixHub" label="TV Netflix Hub"/>
+            <option value="TV Netflix 2" label="TV Netflix 2"/>
+            <option value="TV Netflix 3" label="TV Netflix 3"/>
+            <option value="TV Netflix 4" label="TV Netflix 4"/>
+            <option value="TV Netflix 5" label="TV Netflix 5"/>
+            <option value="TVAuraHub" label="TV Aura Hub"/>
+            <option value="MovieNetflixHub" label="Movie Netflix Hub"/>
+            <option value="Movie Netflix 2" label="Movie Netflix 2"/>
+            <option value="Movie Netflix 3" label="Movie Netflix 3"/>
+            <option value="Movie Netflix 4" label="Movie Netflix 4"/>
+            <option value="Movie Netflix 5" label="Movie Netflix 5"/>
+            <option value="MovieAuraHub" label="Movie Aura Hub"/>
+            <option value="Movie Genres Hub" label="Movie Genres Hub"/>
+            <option value="TV Genres Hub" label="TV Genres Hub"/>
+            <option value="TV Networks Hub" label="TV Networks Hub"/>
+            <option value="Movie Categories Hub" label="Movie Categories Hub"/>
+            <option value="TV Categories Hub" label="TV Categories Hub"/>
+        </options>
+    </property>
+    <property name="widgethubscrollselect3" type="options">
+        <options>
+            <option value="TVNetflixHub" label="TV Netflix Hub"/>
+            <option value="TV Netflix 2" label="TV Netflix 2"/>
+            <option value="TV Netflix 3" label="TV Netflix 3"/>
+            <option value="TV Netflix 4" label="TV Netflix 4"/>
+            <option value="TV Netflix 5" label="TV Netflix 5"/>
+            <option value="TVAuraHub" label="TV Aura Hub"/>
+            <option value="MovieNetflixHub" label="Movie Netflix Hub"/>
+            <option value="Movie Netflix 2" label="Movie Netflix 2"/>
+            <option value="Movie Netflix 3" label="Movie Netflix 3"/>
+            <option value="Movie Netflix 4" label="Movie Netflix 4"/>
+            <option value="Movie Netflix 5" label="Movie Netflix 5"/>
+            <option value="MovieAuraHub" label="Movie Aura Hub"/>
+            <option value="Movie Genres Hub" label="Movie Genres Hub"/>
+            <option value="TV Genres Hub" label="TV Genres Hub"/>
+            <option value="TV Networks Hub" label="TV Networks Hub"/>
+            <option value="Movie Categories Hub" label="Movie Categories Hub"/>
+            <option value="TV Categories Hub" label="TV Categories Hub"/>
+        </options>
+    </property>
+    <property name="widgethubscrollselect4" type="options">
+        <options>
+            <option value="TVNetflixHub" label="TV Netflix Hub"/>
+            <option value="TV Netflix 2" label="TV Netflix 2"/>
+            <option value="TV Netflix 3" label="TV Netflix 3"/>
+            <option value="TV Netflix 4" label="TV Netflix 4"/>
+            <option value="TV Netflix 5" label="TV Netflix 5"/>
+            <option value="TVAuraHub" label="TV Aura Hub"/>
+            <option value="MovieNetflixHub" label="Movie Netflix Hub"/>
+            <option value="Movie Netflix 2" label="Movie Netflix 2"/>
+            <option value="Movie Netflix 3" label="Movie Netflix 3"/>
+            <option value="Movie Netflix 4" label="Movie Netflix 4"/>
+            <option value="Movie Netflix 5" label="Movie Netflix 5"/>
+            <option value="MovieAuraHub" label="Movie Aura Hub"/>
+            <option value="Movie Genres Hub" label="Movie Genres Hub"/>
+            <option value="TV Genres Hub" label="TV Genres Hub"/>
+            <option value="TV Networks Hub" label="TV Networks Hub"/>
+            <option value="Movie Categories Hub" label="Movie Categories Hub"/>
+            <option value="TV Categories Hub" label="TV Categories Hub"/>
+        </options>
+    </property>
+    <property name="widgethubscrollselect5" type="options">
+        <options>
+            <option value="TVNetflixHub" label="TV Netflix Hub"/>
+            <option value="TV Netflix 2" label="TV Netflix 2"/>
+            <option value="TV Netflix 3" label="TV Netflix 3"/>
+            <option value="TV Netflix 4" label="TV Netflix 4"/>
+            <option value="TV Netflix 5" label="TV Netflix 5"/>
+            <option value="TVAuraHub" label="TV Aura Hub"/>
+            <option value="MovieNetflixHub" label="Movie Netflix Hub"/>
+            <option value="Movie Netflix 2" label="Movie Netflix 2"/>
+            <option value="Movie Netflix 3" label="Movie Netflix 3"/>
+            <option value="Movie Netflix 4" label="Movie Netflix 4"/>
+            <option value="Movie Netflix 5" label="Movie Netflix 5"/>
+            <option value="MovieAuraHub" label="Movie Aura Hub"/>
+            <option value="Movie Genres Hub" label="Movie Genres Hub"/>
+            <option value="TV Genres Hub" label="TV Genres Hub"/>
+            <option value="TV Networks Hub" label="TV Networks Hub"/>
+            <option value="Movie Categories Hub" label="Movie Categories Hub"/>
+            <option value="TV Categories Hub" label="TV Categories Hub"/>
+        </options>
+    </property>
+    <property name="menulist" type="options">
+        <options>
+            <option value="TV Menu" label="TV Menu"/>
+            <option value="Movie Menu" label="Movie Menu"/>
+        </options>
+    </property>
+    <property name="widgetmylistaspect" type="options">
+        <options>
+            <option value="Square" label="Square">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="SquareLabel" label="SquareLabel">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="Logo" label="Logo">
+                <icon>special://skin/extras/widgettype/widget-category.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+        </options>
+    </property>
+    <property name="homeWidgetType" type="options">
+        <options>
+            <option value="Default" label="Default"/>
+            <option value="Settings Widget" label="Settings Widget"/>
+            <option value="Weather Widget" label="Weather Widget"/>
+        </options>
+    </property>
+    <property name="widgetControl" type="toggle" value="true"/>
+    <property name="widgetShowcase" type="toggle" value="true"/>
+    <property name="widgetLandscapewidebg" type="toggle" value="true"/>
+    <property name="widgetspotlight" type="toggle" value="true"/>
+    <property name="keepHomePage" type="toggle" value="true"/>
+    <property name="widgetnetflix" type="toggle"/>
+    <property name="widgetInfoSlide" type="toggle" value="true"/>
+    <property name="widgetShowcasehide" type="toggle" value="true"/>
+    <property name="widgetmylistposition" type="toggle"/>
+    <property name="widgetAspect" type="options">
+        <options>
+            <option value="Channels Spotlight" label="Channels Spotlight" visible="String.EndsWith(Window.Property(menuname),.1)">
+                <icon>special://skin/extras/widgettype/widget-landscapewide.png</icon>
+            </option>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="Square" label="Square">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="Landscape" label="Landscape">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="LandscapeWide" label="LandscapeWide" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewide.png</icon>
+            </option>
+            <option value="LandscapePoster" label="LandscapePoster" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewideposter.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapePanel" label="LandscapePanel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapeDetails" label="LandscapeDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="PosterDetails" label="PosterDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-posterdetails.png</icon>
+            </option>
+            <option value="WidgetLive" label="WidgetLive">
+                <icon>special://skin/extras/widgettype/widget-widgetlive.png</icon>
+            </option>
+            <option value="Logo" label="Logo">
+                <icon>special://skin/extras/widgettype/widget-category.png</icon>
+            </option>
+            <option value="Genre" label="Genre">
+                <icon>special://skin/extras/widgettype/widget-genres.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/backgrounds/viewmodes/submenu-large.jpg</icon>
+            </option>
+            <option value="SquareLabel" label="SquareLabel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+        </options>
+    </property>
+    <property name="widgetHubAspect" type="options">
+        <options>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="LandscapePoster" label="LandscapePoster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="Landscape" label="Landscape">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapePanel" label="LandscapePanel">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/backgrounds/viewmodes/submenu-large.jpg</icon>
+            </option>
+        </options>
+    </property>
+    <property name="widgetTarget" type="options">
+        <options>
+            <option value="videos" label="videos"/>
+            <option value="music" label="music"/>
+            <option value="pictures" label="pictures"/>
+            <option value="programs" label="programs"/>
+        </options>
+    </property>
+    <property name="widgetSortby" type="options">
+        <options>
+            <option value="name" label="name"/>
+            <option value="random" label="random"/>
+            <option value="dateadded" label="dateadded"/>
+            <option value="lastplayed" label="lastplayed"/>
+            <option value="playcount" label="playcount"/>
+            <option value="year" label="year"/>
+            <option value="rating" label="rating"/>
+            <option value="userrating" label="userrating"/>
+            <option value="votes" label="votes"/>
+            <option value="genre" label="genre"/>
+            <option value="country" label="country"/>
+            <option value="studio" label="studio"/>
+            <option value="playlistorder" label="playlistorder"/>
+            <option value="episodenumber" label="episodenumber"/>
+            <option value="season" label="season"/>
+            <option value="numberofepisodes" label="numberofepisodes"/>
+            <option value="numberofwatchedepisodes" label="numberofwatchedepisodes"/>
+            <option value="tvshowstatus" label="tvshowstatus"/>
+            <option value="tvshowtitle" label="tvshowtitle"/>
+            <option value="file" label="file"/>
+            <option value="title" label="title"/>
+            <option value="tracknumber" label="tracknumber"/>
+            <option value="time" label="time"/>
+            <option value="artist" label="artist"/>
+            <option value="album" label="album"/>
+            <option value="lastupdated" label="lastupdated"/>
+            <option value="lastused" label="lastused"/>
+        </options>
+    </property>
+    <property name="widgetSortorder" type="options">
+        <options>
+            <option value="ascending" label="ascending"/>
+            <option value="descending" label="descending"/>
+        </options>
+    </property>
+    <property name="widgetAspect.2" type="options">
+        <options>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="Square" label="Square">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="Landscape" label="Landscape">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="LandscapeWide" label="LandscapeWide" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewide.png</icon>
+            </option>
+            <option value="LandscapePoster" label="LandscapePoster" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewideposter.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapePanel" label="LandscapePanel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapeDetails" label="LandscapeDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="PosterDetails" label="PosterDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-posterdetails.png</icon>
+            </option>
+            <option value="WidgetLive" label="WidgetLive">
+                <icon>special://skin/extras/widgettype/widget-widgetlive.png</icon>
+            </option>
+            <option value="Logo" label="Logo">
+                <icon>special://skin/extras/widgettype/widget-category.png</icon>
+            </option>
+            <option value="Genre" label="Genre">
+                <icon>special://skin/extras/widgettype/widget-genres.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/backgrounds/viewmodes/submenu-large.jpg</icon>
+            </option>
+            <option value="SquareLabel" label="SquareLabel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+        </options>
+    </property>
+    <property name="widgetSortby.2" type="options">
+        <options>
+            <option value="name" label="name"/>
+            <option value="random" label="random"/>
+            <option value="dateadded" label="dateadded"/>
+            <option value="lastplayed" label="lastplayed"/>
+            <option value="playcount" label="playcount"/>
+            <option value="year" label="year"/>
+            <option value="rating" label="rating"/>
+            <option value="userrating" label="userrating"/>
+            <option value="votes" label="votes"/>
+            <option value="genre" label="genre"/>
+            <option value="country" label="country"/>
+            <option value="studio" label="studio"/>
+            <option value="playlistorder" label="playlistorder"/>
+            <option value="episodenumber" label="episodenumber"/>
+            <option value="season" label="season"/>
+            <option value="numberofepisodes" label="numberofepisodes"/>
+            <option value="numberofwatchedepisodes" label="numberofwatchedepisodes"/>
+            <option value="tvshowstatus" label="tvshowstatus"/>
+            <option value="tvshowtitle" label="tvshowtitle"/>
+            <option value="file" label="file"/>
+            <option value="title" label="title"/>
+            <option value="tracknumber" label="tracknumber"/>
+            <option value="time" label="time"/>
+            <option value="artist" label="artist"/>
+            <option value="album" label="album"/>
+            <option value="lastupdated" label="lastupdated"/>
+            <option value="lastused" label="lastused"/>
+        </options>
+    </property>
+    <property name="widgetSortorder.2" type="options">
+        <options>
+            <option value="ascending" label="ascending"/>
+            <option value="descending" label="descending"/>
+        </options>
+    </property>
+    <property name="widgetAspect.3" type="options">
+        <options>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="Square" label="Square">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="Landscape" label="Landscape">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="LandscapeWide" label="LandscapeWide" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewide.png</icon>
+            </option>
+            <option value="LandscapePoster" label="LandscapePoster" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewideposter.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapePanel" label="LandscapePanel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapeDetails" label="LandscapeDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="PosterDetails" label="PosterDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-posterdetails.png</icon>
+            </option>
+            <option value="WidgetLive" label="WidgetLive">
+                <icon>special://skin/extras/widgettype/widget-widgetlive.png</icon>
+            </option>
+            <option value="Logo" label="Logo">
+                <icon>special://skin/extras/widgettype/widget-category.png</icon>
+            </option>
+            <option value="Genre" label="Genre">
+                <icon>special://skin/extras/widgettype/widget-genres.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/backgrounds/viewmodes/submenu-large.jpg</icon>
+            </option>
+            <option value="SquareLabel" label="SquareLabel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+        </options>
+    </property>
+    <property name="widgetSortby.3" type="options">
+        <options>
+            <option value="name" label="name"/>
+            <option value="random" label="random"/>
+            <option value="dateadded" label="dateadded"/>
+            <option value="lastplayed" label="lastplayed"/>
+            <option value="playcount" label="playcount"/>
+            <option value="year" label="year"/>
+            <option value="rating" label="rating"/>
+            <option value="userrating" label="userrating"/>
+            <option value="votes" label="votes"/>
+            <option value="genre" label="genre"/>
+            <option value="country" label="country"/>
+            <option value="studio" label="studio"/>
+            <option value="playlistorder" label="playlistorder"/>
+            <option value="episodenumber" label="episodenumber"/>
+            <option value="season" label="season"/>
+            <option value="numberofepisodes" label="numberofepisodes"/>
+            <option value="numberofwatchedepisodes" label="numberofwatchedepisodes"/>
+            <option value="tvshowstatus" label="tvshowstatus"/>
+            <option value="tvshowtitle" label="tvshowtitle"/>
+            <option value="file" label="file"/>
+            <option value="title" label="title"/>
+            <option value="tracknumber" label="tracknumber"/>
+            <option value="time" label="time"/>
+            <option value="artist" label="artist"/>
+            <option value="album" label="album"/>
+            <option value="lastupdated" label="lastupdated"/>
+            <option value="lastused" label="lastused"/>
+        </options>
+    </property>
+    <property name="widgetSortorder.3" type="options">
+        <options>
+            <option value="ascending" label="ascending"/>
+            <option value="descending" label="descending"/>
+        </options>
+    </property>
+    <property name="widgetAspect.4" type="options">
+        <options>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="Square" label="Square">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="Landscape" label="Landscape">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="LandscapeWide" label="LandscapeWide" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewide.png</icon>
+            </option>
+            <option value="LandscapePoster" label="LandscapePoster" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewideposter.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapePanel" label="LandscapePanel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapeDetails" label="LandscapeDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="PosterDetails" label="PosterDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-posterdetails.png</icon>
+            </option>
+            <option value="WidgetLive" label="WidgetLive">
+                <icon>special://skin/extras/widgettype/widget-widgetlive.png</icon>
+            </option>
+            <option value="Logo" label="Logo">
+                <icon>special://skin/extras/widgettype/widget-category.png</icon>
+            </option>
+            <option value="Genre" label="Genre">
+                <icon>special://skin/extras/widgettype/widget-genres.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/backgrounds/viewmodes/submenu-large.jpg</icon>
+            </option>
+            <option value="SquareLabel" label="SquareLabel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+        </options>
+    </property>
+    <property name="widgetSortby.4" type="options">
+        <options>
+            <option value="name" label="name"/>
+            <option value="random" label="random"/>
+            <option value="dateadded" label="dateadded"/>
+            <option value="lastplayed" label="lastplayed"/>
+            <option value="playcount" label="playcount"/>
+            <option value="year" label="year"/>
+            <option value="rating" label="rating"/>
+            <option value="userrating" label="userrating"/>
+            <option value="votes" label="votes"/>
+            <option value="genre" label="genre"/>
+            <option value="country" label="country"/>
+            <option value="studio" label="studio"/>
+            <option value="playlistorder" label="playlistorder"/>
+            <option value="episodenumber" label="episodenumber"/>
+            <option value="season" label="season"/>
+            <option value="numberofepisodes" label="numberofepisodes"/>
+            <option value="numberofwatchedepisodes" label="numberofwatchedepisodes"/>
+            <option value="tvshowstatus" label="tvshowstatus"/>
+            <option value="tvshowtitle" label="tvshowtitle"/>
+            <option value="file" label="file"/>
+            <option value="title" label="title"/>
+            <option value="tracknumber" label="tracknumber"/>
+            <option value="time" label="time"/>
+            <option value="artist" label="artist"/>
+            <option value="album" label="album"/>
+            <option value="lastupdated" label="lastupdated"/>
+            <option value="lastused" label="lastused"/>
+        </options>
+    </property>
+    <property name="widgetSortorder.4" type="options">
+        <options>
+            <option value="ascending" label="ascending"/>
+            <option value="descending" label="descending"/>
+        </options>
+    </property>
+    <property name="widgetAspect.5" type="options">
+        <options>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="Square" label="Square">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="Landscape" label="Landscape">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="LandscapeWide" label="LandscapeWide" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewide.png</icon>
+            </option>
+            <option value="LandscapePoster" label="LandscapePoster" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewideposter.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapePanel" label="LandscapePanel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapeDetails" label="LandscapeDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="PosterDetails" label="PosterDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-posterdetails.png</icon>
+            </option>
+            <option value="WidgetLive" label="WidgetLive">
+                <icon>special://skin/extras/widgettype/widget-widgetlive.png</icon>
+            </option>
+            <option value="Logo" label="Logo">
+                <icon>special://skin/extras/widgettype/widget-category.png</icon>
+            </option>
+            <option value="Genre" label="Genre">
+                <icon>special://skin/extras/widgettype/widget-genres.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/backgrounds/viewmodes/submenu-large.jpg</icon>
+            </option>
+            <option value="SquareLabel" label="SquareLabel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+        </options>
+    </property>
+    <property name="widgetSortby.5" type="options">
+        <options>
+            <option value="name" label="name"/>
+            <option value="random" label="random"/>
+            <option value="dateadded" label="dateadded"/>
+            <option value="lastplayed" label="lastplayed"/>
+            <option value="playcount" label="playcount"/>
+            <option value="year" label="year"/>
+            <option value="rating" label="rating"/>
+            <option value="userrating" label="userrating"/>
+            <option value="votes" label="votes"/>
+            <option value="genre" label="genre"/>
+            <option value="country" label="country"/>
+            <option value="studio" label="studio"/>
+            <option value="playlistorder" label="playlistorder"/>
+            <option value="episodenumber" label="episodenumber"/>
+            <option value="season" label="season"/>
+            <option value="numberofepisodes" label="numberofepisodes"/>
+            <option value="numberofwatchedepisodes" label="numberofwatchedepisodes"/>
+            <option value="tvshowstatus" label="tvshowstatus"/>
+            <option value="tvshowtitle" label="tvshowtitle"/>
+            <option value="file" label="file"/>
+            <option value="title" label="title"/>
+            <option value="tracknumber" label="tracknumber"/>
+            <option value="time" label="time"/>
+            <option value="artist" label="artist"/>
+            <option value="album" label="album"/>
+            <option value="lastupdated" label="lastupdated"/>
+            <option value="lastused" label="lastused"/>
+        </options>
+    </property>
+    <property name="widgetSortorder.5" type="options">
+        <options>
+            <option value="ascending" label="ascending"/>
+            <option value="descending" label="descending"/>
+        </options>
+    </property>
+    <property name="widgetAspect.6" type="options">
+        <options>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="Square" label="Square">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="Landscape" label="Landscape">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="LandscapeWide" label="LandscapeWide" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewide.png</icon>
+            </option>
+            <option value="LandscapePoster" label="LandscapePoster" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewideposter.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapePanel" label="LandscapePanel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapeDetails" label="LandscapeDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="PosterDetails" label="PosterDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-posterdetails.png</icon>
+            </option>
+            <option value="WidgetLive" label="WidgetLive">
+                <icon>special://skin/extras/widgettype/widget-widgetlive.png</icon>
+            </option>
+            <option value="Logo" label="Logo">
+                <icon>special://skin/extras/widgettype/widget-category.png</icon>
+            </option>
+            <option value="Genre" label="Genre">
+                <icon>special://skin/extras/widgettype/widget-genres.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/backgrounds/viewmodes/submenu-large.jpg</icon>
+            </option>
+            <option value="SquareLabel" label="SquareLabel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+        </options>
+    </property>
+    <property name="widgetSortby.6" type="options">
+        <options>
+            <option value="name" label="name"/>
+            <option value="random" label="random"/>
+            <option value="dateadded" label="dateadded"/>
+            <option value="lastplayed" label="lastplayed"/>
+            <option value="playcount" label="playcount"/>
+            <option value="year" label="year"/>
+            <option value="rating" label="rating"/>
+            <option value="userrating" label="userrating"/>
+            <option value="votes" label="votes"/>
+            <option value="genre" label="genre"/>
+            <option value="country" label="country"/>
+            <option value="studio" label="studio"/>
+            <option value="playlistorder" label="playlistorder"/>
+            <option value="episodenumber" label="episodenumber"/>
+            <option value="season" label="season"/>
+            <option value="numberofepisodes" label="numberofepisodes"/>
+            <option value="numberofwatchedepisodes" label="numberofwatchedepisodes"/>
+            <option value="tvshowstatus" label="tvshowstatus"/>
+            <option value="tvshowtitle" label="tvshowtitle"/>
+            <option value="file" label="file"/>
+            <option value="title" label="title"/>
+            <option value="tracknumber" label="tracknumber"/>
+            <option value="time" label="time"/>
+            <option value="artist" label="artist"/>
+            <option value="album" label="album"/>
+            <option value="lastupdated" label="lastupdated"/>
+            <option value="lastused" label="lastused"/>
+        </options>
+    </property>
+    <property name="widgetSortorder.6" type="options">
+        <options>
+            <option value="ascending" label="ascending"/>
+            <option value="descending" label="descending"/>
+        </options>
+    </property>
+    <property name="widgetAspect.7" type="options">
+        <options>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="Square" label="Square">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="Landscape" label="Landscape">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="LandscapeWide" label="LandscapeWide" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewide.png</icon>
+            </option>
+            <option value="LandscapePoster" label="LandscapePoster" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewideposter.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapePanel" label="LandscapePanel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapeDetails" label="LandscapeDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="PosterDetails" label="PosterDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-posterdetails.png</icon>
+            </option>
+            <option value="WidgetLive" label="WidgetLive">
+                <icon>special://skin/extras/widgettype/widget-widgetlive.png</icon>
+            </option>
+            <option value="Logo" label="Logo">
+                <icon>special://skin/extras/widgettype/widget-category.png</icon>
+            </option>
+            <option value="Genre" label="Genre">
+                <icon>special://skin/extras/widgettype/widget-genres.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/backgrounds/viewmodes/submenu-large.jpg</icon>
+            </option>
+            <option value="SquareLabel" label="SquareLabel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+        </options>
+    </property>
+    <property name="widgetSortby.7" type="options">
+        <options>
+            <option value="name" label="name"/>
+            <option value="random" label="random"/>
+            <option value="dateadded" label="dateadded"/>
+            <option value="lastplayed" label="lastplayed"/>
+            <option value="playcount" label="playcount"/>
+            <option value="year" label="year"/>
+            <option value="rating" label="rating"/>
+            <option value="userrating" label="userrating"/>
+            <option value="votes" label="votes"/>
+            <option value="genre" label="genre"/>
+            <option value="country" label="country"/>
+            <option value="studio" label="studio"/>
+            <option value="playlistorder" label="playlistorder"/>
+            <option value="episodenumber" label="episodenumber"/>
+            <option value="season" label="season"/>
+            <option value="numberofepisodes" label="numberofepisodes"/>
+            <option value="numberofwatchedepisodes" label="numberofwatchedepisodes"/>
+            <option value="tvshowstatus" label="tvshowstatus"/>
+            <option value="tvshowtitle" label="tvshowtitle"/>
+            <option value="file" label="file"/>
+            <option value="title" label="title"/>
+            <option value="tracknumber" label="tracknumber"/>
+            <option value="time" label="time"/>
+            <option value="artist" label="artist"/>
+            <option value="album" label="album"/>
+            <option value="lastupdated" label="lastupdated"/>
+            <option value="lastused" label="lastused"/>
+        </options>
+    </property>
+    <property name="widgetSortorder.7" type="options">
+        <options>
+            <option value="ascending" label="ascending"/>
+            <option value="descending" label="descending"/>
+        </options>
+    </property>
+    <property name="widgetAspect.8" type="options">
+        <options>
+            <option value="Poster" label="Poster">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+            <option value="Square" label="Square">
+                <icon>special://skin/extras/widgettype/widget-square.png</icon>
+            </option>
+            <option value="Landscape" label="Landscape">
+                <icon>special://skin/extras/widgettype/widget-landscape.png</icon>
+            </option>
+            <option value="LandscapeWide" label="LandscapeWide" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewide.png</icon>
+            </option>
+            <option value="LandscapePoster" label="LandscapePoster" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapewideposter.png</icon>
+            </option>
+            <option value="LandscapeSmall" label="LandscapeSmall" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapePanel" label="LandscapePanel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="LandscapeDetails" label="LandscapeDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-landscapenetflix.png</icon>
+            </option>
+            <option value="PosterDetails" label="PosterDetails" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-posterdetails.png</icon>
+            </option>
+            <option value="WidgetLive" label="WidgetLive">
+                <icon>special://skin/extras/widgettype/widget-widgetlive.png</icon>
+            </option>
+            <option value="Logo" label="Logo">
+                <icon>special://skin/extras/widgettype/widget-category.png</icon>
+            </option>
+            <option value="Genre" label="Genre">
+                <icon>special://skin/extras/widgettype/widget-genres.png</icon>
+            </option>
+            <option value="Submenu" label="Submenu">
+                <icon>special://skin/extras/backgrounds/viewmodes/submenu-large.jpg</icon>
+            </option>
+            <option value="SquareLabel" label="SquareLabel" visible="false | [true + !Skin.HasSetting(DisableNetflixLargeWidget)]">
+                <icon>special://skin/extras/widgettype/widget-poster.png</icon>
+            </option>
+        </options>
+    </property>
+    <property name="widgetSortby.8" type="options">
+        <options>
+            <option value="name" label="name"/>
+            <option value="random" label="random"/>
+            <option value="dateadded" label="dateadded"/>
+            <option value="lastplayed" label="lastplayed"/>
+            <option value="playcount" label="playcount"/>
+            <option value="year" label="year"/>
+            <option value="rating" label="rating"/>
+            <option value="userrating" label="userrating"/>
+            <option value="votes" label="votes"/>
+            <option value="genre" label="genre"/>
+            <option value="country" label="country"/>
+            <option value="studio" label="studio"/>
+            <option value="playlistorder" label="playlistorder"/>
+            <option value="episodenumber" label="episodenumber"/>
+            <option value="season" label="season"/>
+            <option value="numberofepisodes" label="numberofepisodes"/>
+            <option value="numberofwatchedepisodes" label="numberofwatchedepisodes"/>
+            <option value="tvshowstatus" label="tvshowstatus"/>
+            <option value="tvshowtitle" label="tvshowtitle"/>
+            <option value="file" label="file"/>
+            <option value="title" label="title"/>
+            <option value="tracknumber" label="tracknumber"/>
+            <option value="time" label="time"/>
+            <option value="artist" label="artist"/>
+            <option value="album" label="album"/>
+            <option value="lastupdated" label="lastupdated"/>
+            <option value="lastused" label="lastused"/>
+        </options>
+    </property>
+    <property name="widgetSortorder.8" type="options">
+        <options>
+            <option value="ascending" label="ascending"/>
+            <option value="descending" label="descending"/>
+        </options>
+    </property>
+    <property name="widgethubscroll" type="toggle" value="true"/>
+    <property name="menuonleft" type="toggle" value="true"/>
+    <fallbacks>
+        <fallback property="homeWidgetType">
+            <when condition="widgetType=Default">Default</when>
+            <when condition="widgetType=Settings Widget">Settings Widget</when>
+            <when condition="widgetType=Weather Widget">Weather Widget</when>
+        </fallback>
+    </fallbacks>
+</properties>

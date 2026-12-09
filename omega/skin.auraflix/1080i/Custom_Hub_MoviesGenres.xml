@@ -2,6 +2,8 @@
 <window type="window" id="4010">
   <onunload>ClearProperty(TMDBHelper.WidgetContainer,Home)</onunload>
   <defaultcontrol>505</defaultcontrol>
+  <onload condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),4010) + String.IsEqual(Window(Home).Property(AuraFlix.HubChain.RestoreWindow),4010)">RunScript(special://skin/resources/scripts/hub_chain.py,restore,4010)</onload>
+  <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
   <controls>
       <include>Animation_Right</include>
       <include>object_menuhub_includes</include>
@@ -19,6 +21,8 @@
       <visible>Control.HasFocus(505) | Control.HasFocus(401)</visible>
     </control>
     <control type="list" id="505">
+      <ondown condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),4010) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next)) + !Integer.IsGreater(Container(5055).NumItems,0)">RunScript(special://skin/resources/scripts/hub_chain.py,down,4010)</ondown>
+      <onup condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),4010)">RunScript(special://skin/resources/scripts/hub_chain.py,up,4010)</onup>
       <animation effect="slide" start="-400,0" end="0,0" time="400">Visible</animation>
       <visible allowhiddenfocus="true">!Control.HasFocus(401)</visible>
       <include>Animation_Right</include>
@@ -63,10 +67,12 @@
         </control>
       </focusedlayout>
       <content>
-        <include>skinshortcuts-group-x1108</include>
+        <include>skinshortcuts-x1108</include>
       </content>
     </control>
     <control type="grouplist" id="5055">
+      <ondown condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),4010) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next))">RunScript(special://skin/resources/scripts/hub_chain.py,down,4010)</ondown>
+      <onup condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),4010)">RunScript(special://skin/resources/scripts/hub_chain.py,up,4010)</onup>
       <include>Animation_Right</include>
       <animation effect="slide" end="-480,0" time="500" delay="100" condition="ControlGroup(5055).HasFocus">Conditional</animation>
       <left>480</left>
@@ -76,6 +82,8 @@
       <onback>505</onback>
       <orientation>vertical</orientation>
       <include>skinshortcuts-template-x1108</include>
-    </control>
+    
+      <onup condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),4010)]">5055</onup>
+      <ondown condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),4010) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next))]">5055</ondown></control>
   </controls>
 </window>

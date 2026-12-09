@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window type="window" id="3813">
+  <defaultcontrol always="true">5050</defaultcontrol>
+  <onunload>ClearProperty(TMDBHelper.WidgetContainer,Home)</onunload>
+  <onload condition="Control.IsVisible(300)">SetFocus(5055)</onload>
+  <onunload>ClearProperty(spothubscroll,home)</onunload>
+  <onload condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813) + String.IsEqual(Window(Home).Property(AuraFlix.HubChain.RestoreWindow),3813)">RunScript(special://skin/resources/scripts/hub_chain.py,restore,3813)</onload>
+  <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
+  <controls>
+     <include>Object_Home_Netflix</include>
+     <include condition="Skin.HasSetting(DisableMainMenuHubs) | Skin.HasSetting(DisableSubMenuVert)">object_menuhub_includes</include>
+
+    <control type="button" id="5051">
+      <ondown condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next))">RunScript(special://skin/resources/scripts/hub_chain.py,down,3813)</ondown>
+      <onup condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813)">RunScript(special://skin/resources/scripts/hub_chain.py,up,3813)</onup>
+        <onup condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813)] + [!String.IsEmpty(Window(Home).Property(AuraFlix.HubReturnRow))]">SetProperty(AuraFlix.HubReturnPending,true,Home)</onup>
+        <onup condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813)] + [!String.IsEmpty(Window(Home).Property(AuraFlix.HubReturnRow))]">ActivateWindow(Home)</onup>
+     <centerleft>50%</centerleft>
+     <centertop>50%</centertop>
+     <width>700</width>
+     <height>60</height>
+     <label>$LOCALIZE[31663]</label> <!-- Hub is Empty - Click to Add Items -->
+     <textcolor>white</textcolor>
+     <focusedcolor>White</focusedcolor>
+     <texturefocus colordiffuse="$VAR[ColorHighlight]" border="16">common/white.png</texturefocus>
+     <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,netflixhubtv4)</onclick>
+     <visible>!Integer.IsGreater(Container(5055).NumItems,0) + !Container(5055).IsUpdating</visible>
+    </control>
+    <control type="button" id="5050">
+     <onfocus condition="!Integer.IsGreater(Container(5055).NumItems,0) + !Container(5055).IsUpdating">SetFocus(5051)</onfocus>
+     <onfocus condition="Integer.IsGreater(Container(5055).NumItems,0) | [!Integer.IsGreater(Container(5055).NumItems,0) + Container(5055).IsUpdating]">SetFocus(5055)</onfocus>
+    </control> 
+   <control type="grouplist" id="5055">
+      <ondown condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next))">RunScript(special://skin/resources/scripts/hub_chain.py,down,3813)</ondown>
+      <onup condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813)">RunScript(special://skin/resources/scripts/hub_chain.py,up,3813)</onup>
+        <onup condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813)] + [!String.IsEmpty(Window(Home).Property(AuraFlix.HubReturnRow))]">SetProperty(AuraFlix.HubReturnPending,true,Home)</onup>
+        <onup condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813)] + [!String.IsEmpty(Window(Home).Property(AuraFlix.HubReturnRow))]">ActivateWindow(Home)</onup>
+        <onup condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813)] + [String.IsEmpty(Window(Home).Property(AuraFlix.HubReturnRow))]">5055</onup>
+     <animation effect="slide" end="270,0" time="500" condition="Control.HasFocus(400) | Control.HasFocus(505)">Conditional</animation>
+     <onleft condition="Skin.HasSetting(DisableSubMenuVert) + !Skin.HasSetting(DisableMainMenuHubs)">SetFocus(400,2)</onleft>
+     <onleft condition="Skin.HasSetting(DisableMainMenuHubs)">SetFocus(505,$INFO[Window(Home).Property(MainMenuPosition)])</onleft>
+     <scrolltime tween="linear">600</scrolltime>
+     <posy>580</posy>
+    <orientation>vertical</orientation>
+    <itemgap>0</itemgap>
+    <usecontrolcoords>true</usecontrolcoords>
+    <left>-40</left>
+    <movement>0</movement>
+    <include>skinshortcuts-template-netflixhubtv4</include>
+   
+      <ondown condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3813) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next))]">5055</ondown></control>
+   <include content="mainmenu_hub" condition="Skin.HasSetting(DisableMainMenuHubs)">
+      <param name="id" value="505" />
+   </include>
+    <include condition="Skin.HasSetting(DisableSubMenuVert)">Home_TVHubMenu_Layout</include>
+  </controls>
+</window>

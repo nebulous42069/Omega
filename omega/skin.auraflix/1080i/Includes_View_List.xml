@@ -18,6 +18,7 @@
                     <animation effect="slide" end="0,-90" condition="Integer.IsLess(Container(50).NumItems,6)+ Container(50).HasParent">Conditional</animation>
                     <animation effect="slide" end="0,-90" condition="Integer.IsLess(Container(50).NumItems,4)+ Container(50).HasParent">Conditional</animation>
                     <animation effect="slide" end="0,-90" condition="Integer.IsLess(Container(50).NumItems,2)+ Container(50).HasParent">Conditional</animation>
+                    <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_50]</visible>
                     <viewtype label="$LOCALIZE[535]">list</viewtype>
                     <include content="View_Forced">
                         <param name="string" value="$LOCALIZE[535]" />
@@ -50,6 +51,7 @@
                     <animation effect="slide" end="0,-90" condition="Integer.IsLess(Container(500).NumItems,2)+ Container(500).HasParent">Conditional</animation>
                     <visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons) | Container.Content(artists) | Container.Content(videos) | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
                     <include>View_NotTheseWindows</include>
+                    <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_500]</visible>
                     <viewtype label="$LOCALIZE[31298]">list</viewtype>
                     <include content="View_Forced">
                         <param name="string" value="$LOCALIZE[31298]" />
@@ -92,6 +94,7 @@
                     <movement>2</movement>
                     <visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons) | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
                     <include>View_NotTheseWindows</include>
+                    <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_501]</visible>
                     <viewtype label="$LOCALIZE[31164]">list</viewtype>
                     <include content="View_Forced">
                         <param name="string" value="$LOCALIZE[31164]" />
@@ -107,8 +110,8 @@
     <include name="View_List">
         <definition>
             <include>View_List_Default</include>
-            <include condition="!Skin.HasSetting(DisableViewMode.MediaInfo) + [Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyPrograms.xml)]">View_List_MediaInfo</include>            
-            <include condition="!Skin.HasSetting(DisableViewMode.InfoList) + [Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyPrograms.xml)]">View_List_PosterInfo</include>
+            <include condition="[!Skin.HasSetting(DisableViewMode.MediaInfo) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyPrograms.xml)]">View_List_MediaInfo</include>            
+            <include condition="[!Skin.HasSetting(DisableViewMode.InfoList) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyPrograms.xml)]">View_List_PosterInfo</include>
         </definition>
     </include>
 
@@ -304,7 +307,7 @@
                             <aligny>center</aligny>
                             <textcolor>main_fg_30</textcolor>
                             <font>font_tiny_bold_uppercase</font>
-                            <label>$INFO[ListItem.ChannelNumber,,. ]$INFO[ListItem.ChannelName,,]</label>
+                            <label>$INFO[ListItem.ChannelNumberLabel,,. ]$INFO[ListItem.ChannelName,,]</label>
                         </control>
                         <control type="label">
                             <left>400</left>
@@ -543,7 +546,7 @@
                                     <aligny>center</aligny>
                                     <textcolor>PosterFront</textcolor>
                                     <font>font_tiny_bold_uppercase</font>
-                                    <label>$INFO[ListItem.ChannelNumber,,. ]$INFO[ListItem.ChannelName,,]</label>
+                                    <label>$INFO[ListItem.ChannelNumberLabel,,. ]$INFO[ListItem.ChannelName,,]</label>
                                 </control>
                                 <control type="label">
                                     <left>400</left>

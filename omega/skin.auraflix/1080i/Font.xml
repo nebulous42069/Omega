@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Foundation -->
-<fonts>
-    <fontset id="Default" unicode="true">
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Foundation --><fonts>
+    <fontset id="Default">
         <font>
             <name>font_widgetslide_info_plot</name>
             <filename>SegoeUI.ttf</filename>
@@ -12,13 +11,6 @@
             <name>font_osd_lang</name>
             <filename>RobotoCondensed-Regular.ttf</filename>
             <size>10</size>
-        </font>
-        <font>
-            <name>font_heading_top</name>
-            <style>uppercase</style>
-            <filename>RobotoCondensed-Light.ttf</filename>
-            <size>26</size>
-            <aspect>0.9</aspect>
         </font>
         <font>
             <name>font_heading_top</name>
@@ -73,12 +65,6 @@
             <style>uppercase</style>
             <filename>RobotoCondensed-Regular.ttf</filename>
             <aspect>0.9</aspect>
-            <size>46</size>
-        </font>
-        <font>
-            <name>font_heading</name>
-            <style>uppercase</style>
-            <filename>RobotoCondensed-Spaced-Caps.ttf</filename>
             <size>46</size>
         </font>
         <!-- Standard Fonts -->
@@ -158,6 +144,11 @@
             <name>widget_trakt_title</name>
             <filename>Bold-new.ttf</filename>
             <size>26</size>
+        </font>
+	<font>
+            <name>font_spotlight_plot</name>
+            <filename>Bold-new.ttf</filename>
+            <size>29</size>
         </font>
 	<font>
             <name>widget_trakt_title2</name>
@@ -420,6 +411,13 @@
             <name>font_topbar</name>
             <filename>RobotoCondensed-Bold.ttf</filename>
             <size>40</size>
+            <aspect>0.9</aspect>
+            <style>bold</style>
+        </font>
+        <font>
+            <name>font_spotlight_tags</name>
+            <filename>RobotoCondensed-Bold.ttf</filename>
+            <size>32</size>
             <aspect>0.9</aspect>
             <style>bold</style>
         </font>
@@ -740,7 +738,7 @@
         </font>
     </fontset>
 
-    <fontset id="Arial" unicode="true">
+    <fontset id="Arial">
 
         <!-- Standard Fonts -->
         <font>
@@ -968,6 +966,15 @@
             <style>bold</style>
             <aspect>0.8</aspect>
             <size>40</size>
+            <aspect>0.9</aspect>
+            <style>bold</style>
+        </font>
+        <font>
+            <name>font_spotlight_tags</name>
+            <filename>Arial.ttf</filename>
+            <style>bold</style>
+            <aspect>0.8</aspect>
+            <size>32</size>
             <aspect>0.9</aspect>
             <style>bold</style>
         </font>

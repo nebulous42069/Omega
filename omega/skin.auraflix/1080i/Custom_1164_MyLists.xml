@@ -36,52 +36,52 @@
                        <control type="button" id="8001" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31652]</label> <!-- Configure Movie List -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1101)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1101)</onclick>
 			    <onright>SetFocus(8101)</onright>
                         </control>
                        <control type="button" id="8002" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31653]</label> <!-- Configure TV List -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1103)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1103)</onclick>
                             <onright>SetFocus(8102)</onright>
                         </control>
                        <control type="button" id="8003" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31654]</label> <!-- Configure My Lists 1 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1105)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1105)</onclick>
                             <onright>SetFocus(8103)</onright>
                         </control>
                        <control type="button" id="8004" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31655]</label> <!-- Configure My Lists 2 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1106)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1106)</onclick>
                             <onright>SetFocus(8104)</onright>
                         </control>
                        <control type="button" id="8005" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31656]</label> <!-- Configure My Lists 3 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1107)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1107)</onclick>
                             <onright>SetFocus(8105)</onright>
                         </control>
                        <control type="button" id="8006" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31657]</label> <!-- Configure Addons Lists 1 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1110)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1110)</onclick>
                         </control>
                        <control type="button" id="8007" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31658]</label> <!-- Configure Addons Lists 2 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1111)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1111)</onclick>
                         </control>
                        <control type="button" id="8008" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31659]</label> <!-- Configure LiveTV Lists 1 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1112)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1112)</onclick>
                         </control>
                        <control type="button" id="8009" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31660]</label> <!-- Configure LiveTV Lists 2 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1113)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1113)</onclick>
                         </control>
 
             </control>

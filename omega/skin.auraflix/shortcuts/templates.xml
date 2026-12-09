@@ -1,0 +1,2706 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<templates>
+    <template include="searchlist" menu="searchmenus">
+        <property name="searchPath" from="path"/>
+        <var name="path">
+            <value condition="action=DefaultSearch-Movies">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-TvShows">videodb://tvshows/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-Episodes">videodb://tvshows/titles/-1/-1/-1/-1/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-Genres">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-Year">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-Studio">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22studio%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-Country">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22country%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-Actor">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-Director">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-Albums">musicdb://albums/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-Artists">musicdb://artists/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</value>
+            <value condition="action=DefaultSearch-MusicVideos">videodb://musicvideos/titles/?xsp=%7b%22order%22%3a%7b%22direction%22%3a%22ascending%22%2c%22ignorefolders%22%3a0%2c%22method%22%3a%22sorttitle%22%7d%2c%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22title%22%2c%22operator%22%3a%22contains%22%2c%22value%22%3a%5b%22</value>
+            <value condition="action=DefaultSearch-MusicVideoArtists">videodb://musicvideos/titles/?xsp=%7b%22order%22%3a%7b%22direction%22%3a%22ascending%22%2c%22ignorefolders%22%3a0%2c%22method%22%3a%22sorttitle%22%7d%2c%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22artist%22%2c%22operator%22%3a%22contains%22%2c%22value%22%3a%5b%22</value>
+            <value condition="action=DefaultSearch-Youtube">plugin://tmdbm.trailers/?mode=search_results&amp;q=</value>
+            <value condition="action=DefaultSearch-Netflix">plugin://plugin.video.netflix/directory/search/search/</value>
+            <value condition="action=DefaultSearch-Addons">addons://search/</value>
+            <value condition="action=DefaultSearch-SpotifyArtists">plugin://plugin.audio.spotify/?action=search_artists&amp;artistid=</value>
+            <value condition="action=DefaultSearch-SpotifyAlbums">plugin://plugin.audio.spotify/?action=search_albums&amp;albumid=</value>
+            <value condition="action=DefaultSearch-SpotifySongs">plugin://plugin.audio.spotify/?action=search_albums&amp;songid=</value>
+            <value condition="action=DefaultSearch-SpotifyPlaylists">plugin://plugin.audio.spotify/?action=search_songs&amp;playlistid=</value>
+            <value condition="action=DefaultSearch-SpotifyPlaylists">plugin://plugin.audio.spotify/?action=search_playlists&amp;playlistid=</value>
+            <value condition="action=DefaultSearch-TMDBMovies">plugin://plugin.video.themoviedb.helper?info=search&amp;history=$VAR[AuraFlixSearchHistoryMode]&amp;type=movie&amp;query=</value>
+            <value condition="action=DefaultSearch-TMDBShows">plugin://plugin.video.themoviedb.helper?info=search&amp;history=$VAR[AuraFlixSearchHistoryMode]&amp;type=tv&amp;query=</value>
+            <value condition="action=DefaultSearch-TMDBPeople">plugin://plugin.video.themoviedb.helper?info=search&amp;type=person&amp;query=</value>
+            <value condition="action=DefaultSearch-Kaito">plugin://plugin.video.kaito/?action=search_results&amp;action_args=</value>
+            <value condition="action">$PROPERTY[action]</value>
+        </var>
+        <var name="path2">
+            <value condition="action=DefaultSearch-Movies">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+            <value condition="action=DefaultSearch-TvShows">%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value>
+            <value condition="action=DefaultSearch-Episodes">%22%5D%7D%5D%7D%2C%22type%22%3A%22episodes%22%7D</value>
+            <value condition="action=DefaultSearch-Genres">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+            <value condition="action=DefaultSearch-Year">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+            <value condition="action=DefaultSearch-Studio">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+            <value condition="action=DefaultSearch-Country">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+            <value condition="action=DefaultSearch-Actor">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+            <value condition="action=DefaultSearch-Director">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+            <value condition="action=DefaultSearch-Albums">%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</value>
+            <value condition="action=DefaultSearch-Artists">%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</value>
+            <value condition="action=DefaultSearch-MusicVideos">%22%5d%7d%5d%7d%2c%22type%22%3a%22musicvideos%22%7d</value>
+            <value condition="action=DefaultSearch-MusicVideoArtists">%22%5d%7d%5d%7d%2c%22type%22%3a%22musicvideos%22%7d</value>
+            <value condition="action=DefaultSearch-Netflix">/</value>
+        </var>
+        <var name="itemwidth">
+            <value condition="widgetAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value condition="action=DefaultSearch-Youtube">Landscape</value>
+            <value condition="action=DefaultSearch-Episodes">Landscape</value>
+            <value condition="action=DefaultSearch-TvShows">Landscape</value>
+            <value condition="action=DefaultSearch-TMDBShows">Landscape</value>
+            <value condition="action=DefaultSearch-Addons">Square</value>
+            <value condition="action=DefaultSearch-Albums">Square</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="action=DefaultSearch-Youtube">2</value>
+            <value condition="action=DefaultSearch-Episodes">2</value>
+            <value condition="action=DefaultSearch-TvShows">2</value>
+            <value condition="action=DefaultSearch-TMDBShows">2</value>
+            <value condition="widgetAspect=SquareLabel">4</value>
+            <value condition="widgetAspect=Icon">4</value>
+            <value condition="widgetAspect=PosterDetails">1</value>
+            <value condition="widgetAspect=Poster">5</value>
+            <value condition="widgetAspect=LandscapePoster">1</value>
+            <value condition="widgetAspect=Landscape">2</value>
+            <value condition="widgetAspect=LandscapeWide">1</value>
+            <value condition="widgetAspect=LandscapeSmall">3</value>
+            <value condition="widgetAspect=LandscapeDetails">1</value>
+            <value>5</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetName">$PROPERTY[label]</property>
+        <property name="widgetPath">$PROPERTY[action]</property>
+        <var name="aspectratio">
+            <value condition="widgetAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="target">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <var name="searchProviderVisible">
+            <value condition="action=DefaultSearch-Youtube">System.AddonIsEnabled(tmdbm.trailers)</value>
+            <value>true</value>
+        </var>
+        <property name="widgetSearch">true</property>
+        <property name="id">$PROPERTY[index]</property>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 5040]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[widgetSortby]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[path]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[path]"/>
+                <param name="path" value="$PROPERTY[path]"/>
+                <param name="path2" value="$PROPERTY[path2]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="search" value="$PROPERTY[widgetSearch]"/>
+                <param name="visible" value="Window.IsVisible(1138) + [$EXP[AuraFlixHasSearchQuery]] + $PROPERTY[searchProviderVisible]"/>
+            </include>
+        </controls>
+    </template>
+    <template include="aurahubtv" menu="aurahubtv">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetAspect=SquareLabel">4</value>
+            <value condition="widgetAspect=Icon">4</value>
+            <value condition="widgetAspect=PosterDetails">1</value>
+            <value condition="widgetAspect=Poster">1</value>
+            <value condition="widgetAspect=LandscapePoster">1</value>
+            <value condition="widgetAspect=Landscape">2</value>
+            <value condition="widgetAspect=LandscapeWide">1</value>
+            <value condition="widgetAspect=LandscapeSmall">3</value>
+            <value condition="widgetAspect=LandscapeDetails">1</value>
+            <value condition="widgetAspect=Logo">4</value>
+            <value condition="widgetAspect=Submenu">4</value>
+            <value>5</value>
+        </var>
+        <var name="widgetInfoSlide">
+            <value condition="widgetInfoSlide">$PROPERTY[widgetInfoSlide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetName">$PROPERTY[label]</property>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="aspectratio">
+            <value condition="widgetAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="target">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl23">
+            <value condition="(widgetControl=true + widgetShowcase=false + widgetInfoSlide=false)">list</value>
+            <value condition="widgetAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_AuraHub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6040]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetAspect=Submenu THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl23]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="InfoSlide" value="$IF[widgetInfoSlide=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_TVAura.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="aurahubmovies" menu="aurahubmovies">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetAspect=SquareLabel">4</value>
+            <value condition="widgetAspect=Icon">4</value>
+            <value condition="widgetAspect=PosterDetails">1</value>
+            <value condition="widgetAspect=Poster">1</value>
+            <value condition="widgetAspect=LandscapePoster">1</value>
+            <value condition="widgetAspect=Landscape">2</value>
+            <value condition="widgetAspect=LandscapePanel">2</value>
+            <value condition="widgetAspect=LandscapeWide">1</value>
+            <value condition="widgetAspect=LandscapeSmall">3</value>
+            <value condition="widgetAspect=LandscapeDetails">1</value>
+            <value condition="widgetAspect=Logo">4</value>
+            <value condition="widgetAspect=Submenu">4</value>
+            <value>5</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetInfoSlide">
+            <value condition="widgetInfoSlide">$PROPERTY[widgetInfoSlide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetName">$PROPERTY[label]</property>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="aspectratio">
+            <value condition="widgetAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="target">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl26">
+            <value condition="(widgetControl=true + widgetShowcase=false + widgetInfoSlide=false)">list</value>
+            <value condition="widgetAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_AuraHub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetAspect=Submenu THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="InfoSlide" value="$IF[widgetInfoSlide=true THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl26]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_MovieAura.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="x1101" menu="x1101">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetInfoSlide">
+            <value condition="widgetInfoSlide">$PROPERTY[widgetInfoSlide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="target">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl23">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="rowControl48">
+            <value condition="(widgetControl=true + widgetShowcase=false + widgetInfoSlide=false)">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include condition="Skin.HasSetting(EnableAuraMovie1)" content="Widget_AuraHub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetAspect=Submenu THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl23]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="true"/>
+            </include>
+            <include condition="!Skin.HasSetting(EnableAuraMovie1)" content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl48]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="x1102" menu="x1102">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl19">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl19]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="x1103" menu="x1103">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetInfoSlide">
+            <value condition="widgetInfoSlide">$PROPERTY[widgetInfoSlide]</value>
+            <value>false</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl23">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="rowControl48">
+            <value condition="(widgetControl=true + widgetShowcase=false + widgetInfoSlide=false)">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include condition="Skin.HasSetting(EnableAuraTV1)" content="Widget_AuraHub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetAspect=Submenu THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl23]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="true"/>
+            </include>
+            <include condition="!Skin.HasSetting(EnableAuraTV1)" content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl48]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="x1104" menu="x1104">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl19">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl19]"/>
+                <param name="orientation" value="$IF[widgetHubAspect=LandscapePanel THEN vertical ELSE horizontal]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="x1105" menu="x1105">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetInfoSlide">
+            <value condition="widgetInfoSlide">$PROPERTY[widgetInfoSlide]</value>
+            <value>false</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl23">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="rowControl48">
+            <value condition="(widgetControl=true + widgetShowcase=false + widgetInfoSlide=false)">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include condition="Skin.HasSetting(EnableAuraMy1)" content="Widget_AuraHub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetAspect=Submenu THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl23]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="true"/>
+            </include>
+            <include condition="!Skin.HasSetting(EnableAuraMy1)" content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl48]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="x1106" menu="x1106">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetInfoSlide">
+            <value condition="widgetInfoSlide">$PROPERTY[widgetInfoSlide]</value>
+            <value>false</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl23">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="rowControl48">
+            <value condition="(widgetControl=true + widgetShowcase=false + widgetInfoSlide=false)">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include condition="Skin.HasSetting(EnableAuraMy2)" content="Widget_AuraHub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetAspect=Submenu THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl23]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="true"/>
+            </include>
+            <include condition="!Skin.HasSetting(EnableAuraMy2)" content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl48]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="x1107" menu="x1107">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetInfoSlide">
+            <value condition="widgetInfoSlide">$PROPERTY[widgetInfoSlide]</value>
+            <value>false</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl23">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="rowControl48">
+            <value condition="(widgetControl=true + widgetShowcase=false + widgetInfoSlide=false)">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include condition="Skin.HasSetting(EnableAuraMy3)" content="Widget_AuraHub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetAspect=Submenu THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl23]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="true"/>
+            </include>
+            <include condition="!Skin.HasSetting(EnableAuraMy3)" content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl48]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="x1108" menu="x1108">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl19">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl19]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="x1109" menu="x1109">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl19">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl19]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubmovies" menu="netflixhubmovies">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_MovieNetflix.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubmovies2" menu="netflixhubmovies2">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_MovieNetflix2.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubmovies3" menu="netflixhubmovies3">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_MovieNetflix3.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubmovies4" menu="netflixhubmovies4">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_MovieNetflix4.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubmovies5" menu="netflixhubmovies5">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_MovieNetflix5.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubtv" menu="netflixhubtv">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl20">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl20]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_TVNetflix.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubtv2" menu="netflixhubtv2">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl20">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl20]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_TVNetflix2.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubtv3" menu="netflixhubtv3">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl20">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl20]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_TVNetflix3.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubtv4" menu="netflixhubtv4">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl20">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl20]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_TVNetflix4.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="netflixhubtv5" menu="netflixhubtv5">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl20">
+            <value condition="widgetControl=true">list</value>
+            <value condition="widgetHubAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget_Netflixhub">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetHubAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetHubAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetHubAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetHubAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetHubAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetHubAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetHubAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetHubAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetHubAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetHubAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetHubAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetHubAspect=Submenu THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl20]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="visible" value="Window.IsVisible(Custom_Hub_TVNetflix5.xml)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="hubtvnetworks" menu="hubtvnetworks">
+        <condition>widgetPath</condition>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="networkWidgetStyle">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="itemwidth">
+            <value condition="networkWidgetStyle=SquareLabel">item_square_width</value>
+            <value condition="networkWidgetStyle=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="networkWidgetStyle=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="networkWidgetStyle=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="networkWidgetStyle=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="networkWidgetStyle=Poster">5</value>
+            <value condition="networkWidgetStyle=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="networkWidgetStyle=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[networkWidgetStyle]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[networkWidgetStyle=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[networkWidgetStyle=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[networkWidgetStyle=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[networkWidgetStyle=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[networkWidgetStyle=LandscapeSmall THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[networkWidgetStyle=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[networkWidgetStyle=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[networkWidgetStyle=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[networkWidgetStyle=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[networkWidgetStyle=Genre THEN true ELSE false]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Container(505).HasFocus($PROPERTY[id])"/>
+            </include>
+        </controls>
+    </template>
+    <template include="pvrspot" menu="pvrspot">
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$MATH[90 + $PROPERTY[id]]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="$EXP[LiveTVSpotlight]"/>
+            </include>
+        </controls>
+    </template>
+    <template include="tvhubmenu" menu="tvhubmenu">
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$MATH[10 + $PROPERTY[id]]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Control.HasFocus(400)"/>
+            </include>
+        </controls>
+    </template>
+    <template include="moviehubmenu" menu="moviehubmenu">
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="itemwidth">
+            <value condition="widgetHubAspect=SquareLabel">item_square_width</value>
+            <value condition="widgetHubAspect=Landscape">item_landscape_width</value>
+            <value>item_poster_width</value>
+        </var>
+        <var name="diffuse">
+            <value condition="widgetHubAspect=SquareLabel">diffuse/square-wall.png</value>
+            <value condition="widgetHubAspect=Landscape">diffuse/landscape-wall.png</value>
+            <value>diffuse/poster-wall.png</value>
+        </var>
+        <var name="icon">
+            <value condition="widgetHubAspect=Landscape">$VAR[Image_Landscape]</value>
+            <value>$VAR[Image_Poster]</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetHubAspect=Poster">5</value>
+            <value condition="widgetHubAspect=LandscapePoster">2</value>
+            <value>2</value>
+        </var>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="aspectratio">
+            <value condition="widgetHubAspect=SquareLabel">keep</value>
+            <value>scale</value>
+        </var>
+        <property name="limit">$PROPERTY[widgetLimit]</property>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetSearch">false</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$MATH[10 + $PROPERTY[id]]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetHubAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="controltype" value="$IF[widgetControl=true THEN list ELSE fixedlist]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="visible" value="Control.HasFocus(401)"/>
+            </include>
+        </controls>
+    </template>
+    <template items="home-widgets" source="1" filter="widgetPath + !widgetPath=noop">
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetInfoSlide">
+            <value condition="widgetInfoSlide">$PROPERTY[widgetInfoSlide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <property name="widgetName">$PROPERTY[label]</property>
+        <property name="contentPath">$IF[widgetPath THEN $PROPERTY[widgetPath] ELSE $PROPERTY[path]]</property>
+        <var name="widgetMovement">
+            <value condition="widgetAspect=SquareLabel">4</value>
+            <value condition="widgetAspect=Square">4</value>
+            <value condition="widgetAspect=Icon">4</value>
+            <value condition="widgetAspect=PosterDetails">1</value>
+            <value condition="widgetAspect=Poster">5</value>
+            <value condition="widgetAspect=LandscapePoster">1</value>
+            <value condition="widgetAspect=Landscape">2</value>
+            <value condition="widgetAspect=LandscapeWide">1</value>
+            <value condition="widgetAspect=LandscapeSmall">3</value>
+            <value condition="widgetAspect=LandscapeDetails">1</value>
+            <value condition="widgetAspect=LandscapePanel">1</value>
+            <value condition="widgetAspect=Logo">4</value>
+            <value condition="widgetAspect=WidgetLive">3</value>
+            <value condition="widgetAspect=Submenu">4</value>
+            <value>5</value>
+        </var>
+        <property name="mainmenuid">$PARENT[index]</property>
+        <property name="id">$PROPERTY[index]</property>
+        <var name="rowControl25">
+            <value condition="(widgetControl=true + widgetShowcase=false + widgetInfoSlide=false)">list</value>
+            <value condition="widgetAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="!widgetSortby | widgetSortby=none">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="$IF[widgetAspect=Channels Spotlight THEN Channel_Spotlight_Row ELSE Widget]">
+                <param name="id" value="$PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]"/>
+                <param name="startupMenuId" value="$PROPERTY[mainmenuid]"/>
+                <param name="deferWidgetPath" value="$IF[mainmenuid=1 | id=1 | widgetPath=noop | widgetPath=x11 | (widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot;) THEN false ELSE true]"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="videos" value="$IF[widgetPath=plugin: THEN true ELSE false]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[contentPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[contentPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="channelSpotlightArtwork" value="$IF[channelSpotlightArtwork=Icon THEN true ELSE false]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetAspect=Submenu THEN true ELSE false]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl25]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="InfoSlide" value="false"/>
+                <param name="label" value="$PROPERTY[widgetName]"/>
+                <param name="visible" value="[Integer.IsGreater(Container($PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]).NumItems,0) | Container($PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]).IsUpdating | [Control.HasFocus($PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),$PROPERTY[mainmenuid]) | Skin.HasSetting(WidgetDetach)]"/>
+            </include>
+        </controls>
+    </template>
+    <template include="vertical-submenu" menu="mainmenu">
+        <controls>
+            <skinshortcuts insert="home-widgets"/>
+        </controls>
+    </template>
+    <template menu="mainmenu">
+        <output include="vertical-submenu" idPrefix="3801"/>
+        <output include="vertical-submenu" idPrefix="3802" suffix=".2"/>
+        <output include="vertical-submenu" idPrefix="3803" suffix=".3"/>
+        <output include="vertical-submenu" idPrefix="3804" suffix=".4"/>
+        <output include="vertical-submenu" idPrefix="3805" suffix=".5"/>
+        <output include="vertical-submenu" idPrefix="3806" suffix=".6"/>
+        <output include="vertical-submenu" idPrefix="3807" suffix=".7"/>
+        <output include="vertical-submenu" idPrefix="3808" suffix=".8"/>
+        <condition>widgetPath + !widgetPath=noop</condition>
+        <var name="widgetControl">
+            <value condition="widgetControl">$PROPERTY[widgetControl]</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="widgetInfoSlide">
+            <value condition="widgetInfoSlide">$PROPERTY[widgetInfoSlide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcase">
+            <value condition="widgetShowcase">$PROPERTY[widgetShowcase]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetLandscapewidebg">
+            <value condition="widgetLandscapewidebg">$PROPERTY[widgetLandscapewidebg]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetShowcasehide">
+            <value condition="widgetShowcasehide">$PROPERTY[widgetShowcasehide]</value>
+            <value>false</value>
+        </var>
+        <var name="widgetAspect">
+            <value condition="widgetAspect">$PROPERTY[widgetAspect]</value>
+            <value>Poster</value>
+        </var>
+        <var name="widgetHubAspect">
+            <value condition="widgetHubAspect">$PROPERTY[widgetHubAspect]</value>
+            <value>Landscape</value>
+        </var>
+        <var name="widgetTarget">
+            <value condition="widgetTarget">$PROPERTY[widgetTarget]</value>
+            <value>videos</value>
+        </var>
+        <var name="widgetMovement">
+            <value condition="widgetAspect=SquareLabel">4</value>
+            <value condition="widgetAspect=Square">4</value>
+            <value condition="widgetAspect=Icon">4</value>
+            <value condition="widgetAspect=PosterDetails">1</value>
+            <value condition="widgetAspect=Poster">5</value>
+            <value condition="widgetAspect=LandscapePoster">1</value>
+            <value condition="widgetAspect=Landscape">2</value>
+            <value condition="widgetAspect=LandscapeWide">1</value>
+            <value condition="widgetAspect=LandscapeSmall">3</value>
+            <value condition="widgetAspect=LandscapeDetails">1</value>
+            <value condition="widgetAspect=LandscapePanel">1</value>
+            <value condition="widgetAspect=Logo">4</value>
+            <value condition="widgetAspect=WidgetLive">3</value>
+            <value condition="widgetAspect=Submenu">4</value>
+            <value>5</value>
+        </var>
+        <var name="rowControl25">
+            <value condition="(widgetControl=true + widgetShowcase=false + widgetInfoSlide=false)">list</value>
+            <value condition="widgetAspect=LandscapePanel">panel</value>
+            <value>fixedlist</value>
+        </var>
+        <var name="directorySort">
+            <value condition="[!widgetSortby | widgetSortby=none] + [[widgetPath~plugin.video.themoviedb.helper + [widgetPath~sort_by=random | widgetPath~info=random_ | widgetPath~info=trakt_random_ | widgetPath~info=sync_becauseyouwatched | widgetPath~info=sync_becausemostwatched]] | [!widgetPath + [path~plugin.video.themoviedb.helper + [path~sort_by=random | path~info=random_ | path~info=trakt_random_ | path~info=sync_becauseyouwatched | path~info=sync_becausemostwatched]]]]">playlist</value>
+            <value>$PROPERTY[widgetSortby]</value>
+        </var>
+        <controls>
+            <include content="Widget">
+                <param name="id" value="$PROPERTY[index]$PROPERTY[idPrefix]"/>
+                <param name="startupMenuId" value="$PROPERTY[index]"/>
+                <param name="deferWidgetPath" value="false"/>
+                <param name="target" value="$PROPERTY[widgetTarget]"/>
+                <param name="videos" value="$IF[widgetPath=plugin: THEN true ELSE false]"/>
+                <param name="sortby" value="$PROPERTY[directorySort]"/>
+                <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
+                <param name="content" value="$PROPERTY[widgetPath]&amp;nextpage=True"/>
+                <param name="widgetContent" value="$PROPERTY[widgetPath]"/>
+                <param name="widgetAspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="aspect" value="$PROPERTY[widgetAspect]"/>
+                <param name="postercondition" value="$IF[widgetAspect=Poster THEN true ELSE false]"/>
+                <param name="landscapecondition" value="$IF[widgetAspect=Landscape THEN true ELSE false]"/>
+                <param name="landscapewidecondition" value="$IF[widgetAspect=LandscapeWide THEN true ELSE false]"/>
+                <param name="landscapewidepostercondition" value="$IF[widgetAspect=LandscapePoster THEN true ELSE false]"/>
+                <param name="landscapenetflixcondition" value="$IF[widgetAspect=LandscapeSmall THEN true ELSE false]"/>
+                <param name="landscapepanelcondition" value="$IF[widgetAspect=LandscapePanel THEN true ELSE false]"/>
+                <param name="landscapedetailscondition" value="$IF[widgetAspect=LandscapeDetails THEN true ELSE false]"/>
+                <param name="posterdetailscondition" value="$IF[widgetAspect=PosterDetails THEN true ELSE false]"/>
+                <param name="widgetlivecondition" value="$IF[widgetAspect=WidgetLive THEN true ELSE false]"/>
+                <param name="categorycondition" value="$IF[widgetAspect=Logo THEN true ELSE false]"/>
+                <param name="squarelabelcondition" value="$IF[widgetAspect=SquareLabel THEN true ELSE false]"/>
+                <param name="genrecondition" value="$IF[widgetAspect=Genre THEN true ELSE false]"/>
+                <param name="submenucondition" value="$IF[widgetAspect=Submenu THEN true ELSE false]"/>
+                <param name="squarecondition" value="$IF[widgetAspect=Square THEN true ELSE false]"/>
+                <param name="controltype" value="$PROPERTY[rowControl25]"/>
+                <param name="Showcase" value="$IF[widgetShowcase=true THEN true ELSE false]"/>
+                <param name="Showcasehide" value="$IF[widgetShowcasehide=true THEN true ELSE false]"/>
+                <param name="landscapewidebg" value="$IF[widgetLandscapewidebg=true THEN true ELSE false]"/>
+                <param name="mylist1" value="$IF[widgetPath=x11 THEN true ELSE false]"/>
+                <param name="movement" value="$PROPERTY[widgetMovement]"/>
+                <param name="InfoSlide" value="false"/>
+                <param name="label" value="$PROPERTY[widgetLabel]"/>
+                <param name="visible" value="[Integer.IsGreater(Container($PROPERTY[index]$PROPERTY[idPrefix]).NumItems,0) | Container($PROPERTY[index]$PROPERTY[idPrefix]).IsUpdating] + [String.IsEqual(Container(17002).ListItem.Property(id),$PROPERTY[index]) | Skin.HasSetting(WidgetDetach)]"/>
+            </include>
+        </controls>
+    </template>
+</templates>

@@ -1,5 +1,6 @@
 import xbmcgui
 
+import random
 import re
 import uuid
 
@@ -292,6 +293,7 @@ def show_path(
     titles=None,
     num=1,
     merged=False,
+    add_item=directory.add_menu_item,
 ):
     hide_watched = settings.get_setting_bool("widgets.hide_watched")
     show_next = settings.get_setting_int("widgets.show_next")
@@ -368,7 +370,7 @@ def show_path(
                 "target": "next",
             }
 
-            directory.add_menu_item(
+            add_item(
                 title=label,
                 params=update_params if paged_widgets and not merged else None,
                 path=file["file"] if not paged_widgets or merged else None,
@@ -402,7 +404,7 @@ def show_path(
                     info_type, filetype, file.get("id", -1)
                 )
 
-            directory.add_menu_item(
+            add_item(
                 title=file["label"],
                 path=file["file"] if not filepath else filepath,
                 info=file,
@@ -540,8 +542,6 @@ def path_menu(group_id, action, widget_id):
 
 
 def merged_path(group_id, widget_id):
-    _window = utils.get_active_window()
-
     group_def = manage.get_group_by_id(group_id)
     group_name = group_def.get("label", "")
     paths = group_def.get("paths", [])
@@ -550,7 +550,7 @@ def merged_path(group_id, widget_id):
         return True, group_name, None
 
     widget_def = manage.get_widget_by_id(widget_id, group_id)
-    if widget_def and _window != "dialog":
+    if widget_def:
         paths = widget_def["path"]
     elif not widget_def:
         idxs = manage.choose_paths(utils.get_string(30088), paths, 5)
@@ -563,16 +563,37 @@ def merged_path(group_id, widget_id):
                 paths = widget_def["path"]
 
     if widget_def:
-        titles = []
-        for idx, path in enumerate(paths):
-            # simple compatibility with pre-3.3.0 widgets
-            if isinstance(path, dict):
-                path = path.get("id", "")
-                paths[idx] = path
-                widget_def["path"] = paths
-                manage.save_path_details(widget_def)
+        selected_ids = [path.get("id") if isinstance(path, dict) else path for path in paths]
+        available_paths = {path["id"]: path for path in group_def["paths"]}
+        selected_paths = []
+        for path_id in selected_ids:
+            if path_id in available_paths:
+                selected_paths.append(available_paths[path_id])
+            else:
+                utils.log("Merged widget {}: source {} is missing from group {}".format(
+                    widget_id, path_id, group_id
+                ), "warning")
 
-            path_def = manage.get_path_by_id(path, group_id)
+        if not selected_paths:
+            directory.add_menu_item(title=30169, art=utils.get_art("alert"), isFolder=False)
+            return True, group_name, None
+
+        if selected_ids != paths:
+            widget_def["path"] = selected_ids
+            manage.save_path_details(widget_def)
+
+        titles = []
+        shuffle = settings.get_setting_bool("widgets.shuffle_merged")
+        items = []
+        next_items = []
+
+        def queue_item(**item):
+            if item["props"].get("specialsort") == "bottom":
+                next_items.append(item)
+            else:
+                items.append(item)
+
+        for idx, path_def in enumerate(selected_paths):
             titles, cat, type = show_path(
                 group_id,
                 path_def["label"],
@@ -580,9 +601,15 @@ def merged_path(group_id, widget_id):
                 path_def,
                 idx=idx,
                 titles=titles,
-                num=len(paths),
+                num=len(selected_paths),
                 merged=True,
+                add_item=queue_item if shuffle else directory.add_menu_item,
             )
+
+        if shuffle:
+            random.shuffle(items)
+            for item in items + next_items:
+                directory.add_menu_item(**item)
 
         return titles, cat, type
     else:

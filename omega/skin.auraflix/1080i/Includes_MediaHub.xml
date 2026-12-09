@@ -34,7 +34,7 @@
             <height>100%</height>
             <aspectratio aligny="center">scale</aspectratio>
 	    <fadetime>1500</fadetime>
-            <texture colordiffuse="PosterFront_70" background="true">$INFO[ListItem.Property(background)]</texture>
+            <texture colordiffuse="PosterFront_70" background="true">$INFO[ListItem.Property(backgroundPath)]</texture>
           </control>
           <control type="image">
             <width>100%</width>
@@ -88,7 +88,7 @@
               <height>100%</height>
               <aspectratio aligny="center">scale</aspectratio>
 	      <fadetime>1500</fadetime>
-              <texture colordiffuse="PosterFront_70" background="true">$INFO[Container(9967).ListItem.Property(background)]</texture>
+              <texture colordiffuse="PosterFront_70" background="true">$INFO[Container(9967).ListItem.Property(backgroundPath)]</texture>
             </control>
             <control type="image">
               <width>100%</width>
@@ -130,7 +130,7 @@
         </control>
       </focusedlayout>
       <content>
-        <include>skinshortcuts-group-x1103</include>
+        <include>skinshortcuts-x1103</include>
       </content>
     </control>
   </include>
@@ -160,7 +160,7 @@
             <width>100%</width>
             <height>100%</height>
             <aspectratio aligny="center">scale</aspectratio>
-            <texture colordiffuse="PosterFront_70" background="true">$INFO[ListItem.Property(background)]</texture>
+            <texture colordiffuse="PosterFront_70" background="true">$INFO[ListItem.Property(backgroundPath)]</texture>
           </control>
           <control type="image">
             <width>100%</width>
@@ -213,7 +213,7 @@
               <width>100%</width>
               <height>100%</height>
               <aspectratio aligny="center">scale</aspectratio>
-              <texture colordiffuse="PosterFront_70" background="true">$INFO[Container(9967).ListItem.Property(background)]</texture>
+              <texture colordiffuse="PosterFront_70" background="true">$INFO[Container(9967).ListItem.Property(backgroundPath)]</texture>
             </control>
             <control type="image">
               <width>100%</width>
@@ -255,7 +255,7 @@
         </control>
       </focusedlayout>
       <content>
-        <include>skinshortcuts-group-x1101</include>
+        <include>skinshortcuts-x1101</include>
       </content>
     </control>
   </include>
@@ -620,7 +620,7 @@
         <height>1080</height>
         <control type="image">
 	<fadetime>500</fadetime>
-         <texture>$INFO[ListItem.Property(background)]</texture>
+         <texture>$INFO[ListItem.Property(backgroundPath)]</texture>
         </control>
 	<include>Global_Overlay</include>
         <visible>Control.HasFocus(560) | Control.HasFocus(570)</visible>
@@ -904,7 +904,7 @@
     <param name="height" default="460" />
     <definition>
       <control type="label" id="$PARAM[id]3">
-        <animation effect="slide" end="-40,0" time="0" condition="Window.IsVisible(3810) | Window.IsVisible(3820)">Conditional</animation>
+        <animation effect="slide" end="-40,0" time="0" condition="$EXP[TVNetflixHubVisible] | $EXP[MovieNetflixHubVisible]">Conditional</animation>
         <top>10</top>
         <width>100%</width>
         <height>40</height>
@@ -931,7 +931,7 @@
         <visible>Skin.String($PARAM[skinsetting].label) + !Integer.IsGreater(Container($PARAM[id]).NumItems,0) + Container($PARAM[id]).IsUpdating</visible>
       </control>
       <control type="fixedlist" id="$PARAM[id]">
-        <animation effect="slide" end="-40,0" time="0" condition="Window.IsVisible(3810) | Window.IsVisible(3820)">Conditional</animation>
+        <animation effect="slide" end="-40,0" time="0" condition="$EXP[TVNetflixHubVisible] | $EXP[MovieNetflixHubVisible]">Conditional</animation>
         <onclick condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,movie) | Container.Content(movies) | Container.Content(tvshows)]">Action(Info)        </onclick>
         <movement>2</movement>
         <width>1980</width>
@@ -1225,7 +1225,7 @@
                             <width>99%</width>
                             <height>100%</height>
                             <aspectratio>scale</aspectratio>
-                            <texture colordiffuse="PosterFront_70" background="true">$INFO[ListItem.Property(background)]</texture>
+                            <texture colordiffuse="PosterFront_70" background="true">$INFO[ListItem.Property(backgroundPath)]</texture>
                         </control>
                         <control type="image">
                             <width>100%</width>
@@ -1273,7 +1273,7 @@
                             <width>99%</width>
                             <height>100%</height>
                             <aspectratio>scale</aspectratio>
-                            <texture colordiffuse="PosterFront_70" background="true">$INFO[Container(9967).ListItem.Property(background)]</texture>
+                            <texture colordiffuse="PosterFront_70" background="true">$INFO[Container(9967).ListItem.Property(backgroundPath)]</texture>
                         </control>
                         <control type="image">
                             <width>100%</width>
@@ -1318,7 +1318,7 @@
                 </focusedlayout>
 
                 <content>
-      <include>skinshortcuts-group-$PARAM[group]</include>
+      <include>skinshortcuts-$PARAM[group]</include>
                 </content>
 		</control>
       </control>

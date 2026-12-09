@@ -28,7 +28,9 @@
 	 <left>-10</left>
 	 <animation effect="slide" end="-40,0" time="0" condition="Skin.HasSetting(SettingsNew)">Conditional</animation>
          <include condition="Skin.HasSetting(SettingsNew)">Widget_Settings</include>
-         <include condition="!Skin.HasSetting(SettingsNew)">Widget_Settings_New</include>
+         <include condition="!Skin.HasSetting(SettingsNew)" content="Settings_CompactScreen">
+             <param name="top" value="0" />
+         </include>
         </control>
 
     </controls>

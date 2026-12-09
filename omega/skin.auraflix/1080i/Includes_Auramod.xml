@@ -1,5 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
 <includes>
+    <include name="AuraFlix_Spotlight_Card">
+        <param name="placementvisible" default="true" />
+        <param name="left" default="56" />
+        <param name="width" default="1808" />
+        <param name="rightarrow" default="1769" />
+        <param name="blend" default="auraflix-home/trailer-fanart-blend.png" />
+        <definition>
+        <control type="group">
+            <visible>$EXP[AuraFlixSpotlightCardVisible] + $PARAM[placementvisible]</visible>
+            <control type="group">
+                <left>$PARAM[left]</left>
+                <top>100</top>
+                <width>$PARAM[width]</width>
+                <height>510</height>
+                <control type="image">
+                    <aspectratio aligny="center">scale</aspectratio>
+                    <texture background="true">$VAR[AuraFlix_Spotlight_Backdrop]</texture>
+                </control>
+                <control type="videowindow">
+                    <right>0</right>
+                    <width>906.67</width>
+                    <height>510</height>
+                    <visible>$EXP[AuraFlixSpotlightTrailerActive]</visible>
+                </control>
+                <control type="image">
+                    <visible>$EXP[AuraFlixSpotlightTrailerActive]</visible>
+                    <right>0</right>
+                    <width>906.67</width>
+                    <height>510</height>
+                    <texture>auraflix-home/trailer-edge-shadow.png</texture>
+                </control>
+                <!-- Redraw aligned fanart over the trailer seam and fade into the video. -->
+                <control type="image">
+                    <visible>$EXP[AuraFlixSpotlightTrailerActive]</visible>
+                    <aspectratio aligny="center" scalediffuse="false">scale</aspectratio>
+                    <texture background="true" diffuse="$PARAM[blend]">$VAR[AuraFlix_Spotlight_Backdrop]</texture>
+                </control>
+                <control type="image">
+                    <texture>auraflix-home/spotlight-scrim.png</texture>
+                </control>
+                <control type="image">
+                    <texture border="30">auraflix-home/spotlight-corners.png</texture>
+                </control>
+                <control type="image">
+                    <texture border="30">auraflix-home/spotlight-edge.png</texture>
+                </control>
+                <include content="AuraFlix_Spotlight_Tags">
+                    <param name="row" value="1506" />
+                    <param name="active" value="$EXP[MovieSpotlight] + Integer.IsGreater(Container(1506).NumItems,0)" />
+                </include>
+                <include content="AuraFlix_Spotlight_Tags">
+                    <param name="row" value="1505" />
+                    <param name="active" value="$EXP[TVSpotlight] + Integer.IsGreater(Container(1505).NumItems,0)" />
+                </include>
+                <control type="image">
+                    <visible>[Control.IsVisible(5051) + Integer.IsGreater(Container(1505).NumItems,1) + Integer.IsGreater(Container(1505).CurrentItem,1)] | [Control.IsVisible(5061) + Integer.IsGreater(Container(1506).NumItems,1) + Integer.IsGreater(Container(1506).CurrentItem,1)]</visible>
+                    <left>5</left>
+                    <centertop>50%</centertop>
+                    <width>34</width>
+                    <height>58</height>
+                    <texture flipx="true">auraflix-home/spotlight-browse-arrow.png</texture>
+                </control>
+                <control type="image">
+                    <visible>[Control.IsVisible(5051) + !String.IsEmpty(Container(1505).ListItemNoWrap(1).Label)] | [Control.IsVisible(5061) + !String.IsEmpty(Container(1506).ListItemNoWrap(1).Label)]</visible>
+                    <left>$PARAM[rightarrow]</left>
+                    <centertop>50%</centertop>
+                    <width>34</width>
+                    <height>58</height>
+                    <texture>auraflix-home/spotlight-browse-arrow.png</texture>
+                </control>
+            </control>
+        </control>
+        </definition>
+    </include>
+
+    <include name="AuraFlix_Spotlight_Tags">
+        <definition>
+            <control type="group">
+                <left>444</left>
+                <bottom>34</bottom>
+                <width>540</width>
+                <height>60</height>
+                <visible>$PARAM[active] + !ControlGroup(330).HasFocus + [String.IsEqual(Container($PARAM[row]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[row]).ListItem.DBType,tvshow)]</visible>
+                <visible>[!String.IsEmpty(Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Text)) + String.IsEqual(Container($PARAM[row]).ListItem.DBType,Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Type)) + String.IsEqual(Container($PARAM[row]).ListItem.Title,Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Title)) + String.IsEqual(Container($PARAM[row]).ListItem.Year,Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Year)) + String.IsEqual(Container($PARAM[row]).ListItem.Property(tmdb_id),Window(Home).Property(AuraFlix.CardTags.$PARAM[row].ProviderId)) + String.IsEqual(Container($PARAM[row]).ListItem.UniqueID(tmdb),Window(Home).Property(AuraFlix.CardTags.$PARAM[row].LibraryId)) + String.IsEqual(Container($PARAM[row]).ListItem.FileNameAndPath,Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Path))]</visible>
+                <animation effect="fade" start="100" end="0" time="350" reversible="true" condition="String.IsEqual(Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Fading),true)">Conditional</animation>
+                <include content="AuraFlix_Spotlight_Tags_Label">
+                    <param name="text" value="$INFO[Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Text)]" />
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Text)) + String.IsEqual(Container($PARAM[row]).ListItem.DBType,Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Type)) + String.IsEqual(Container($PARAM[row]).ListItem.Title,Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Title)) + String.IsEqual(Container($PARAM[row]).ListItem.Year,Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Year)) + String.IsEqual(Container($PARAM[row]).ListItem.Property(tmdb_id),Window(Home).Property(AuraFlix.CardTags.$PARAM[row].ProviderId)) + String.IsEqual(Container($PARAM[row]).ListItem.UniqueID(tmdb),Window(Home).Property(AuraFlix.CardTags.$PARAM[row].LibraryId)) + String.IsEqual(Container($PARAM[row]).ListItem.FileNameAndPath,Window(Home).Property(AuraFlix.CardTags.$PARAM[row].Path))" />
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="AuraFlix_Spotlight_Tags_Label">
+        <definition>
+            <control type="group">
+                <visible>$PARAM[visible]</visible>
+                <include content="AuraFlix_Spotlight_Tags_Glyphs">
+                    <param name="text" value="$PARAM[text]" />
+                    <param name="left" value="14" />
+                    <param name="top" value="0" />
+                    <param name="color" value="black" />
+                </include>
+                <include content="AuraFlix_Spotlight_Tags_Glyphs">
+                    <param name="text" value="$PARAM[text]" />
+                    <param name="left" value="18" />
+                    <param name="top" value="0" />
+                    <param name="color" value="black" />
+                </include>
+                <include content="AuraFlix_Spotlight_Tags_Glyphs">
+                    <param name="text" value="$PARAM[text]" />
+                    <param name="left" value="16" />
+                    <param name="top" value="-2" />
+                    <param name="color" value="black" />
+                </include>
+                <include content="AuraFlix_Spotlight_Tags_Glyphs">
+                    <param name="text" value="$PARAM[text]" />
+                    <param name="left" value="16" />
+                    <param name="top" value="2" />
+                    <param name="color" value="black" />
+                </include>
+                <include content="AuraFlix_Spotlight_Tags_Glyphs">
+                    <param name="text" value="$PARAM[text]" />
+                    <param name="left" value="16" />
+                    <param name="top" value="0" />
+                    <param name="color" value="spotlight_text" />
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="AuraFlix_Spotlight_Tags_Glyphs">
+        <definition>
+            <control type="label">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>508</width>
+                <height>60</height>
+                <aligny>center</aligny>
+                <font>font_spotlight_tags</font>
+                <textcolor>$PARAM[color]</textcolor>
+                <shadowcolor>black</shadowcolor>
+                <scroll>false</scroll>
+                <label>• $PARAM[text]</label>
+            </control>
+        </definition>
+    </include>
+
+    <include name="AuraFlix_Vertical_Spotlight_Controls">
+        <control type="group">
+            <animation effect="slide" start="0,0" end="-296,0" time="0" condition="!$EXP[AuraFlixVerticalMenuOpen]">Conditional</animation>
+            <visible>!ControlGroup(330).HasFocus</visible>
+            <control type="group">
+                <left>245</left>
+                <top>50</top>
+                <include condition="[true | Skin.HasSetting(EnableTVFullSpotlight)]">Spotlight_Tvshows_Info</include>
+                <include condition="[true | Skin.HasSetting(EnableFullSpotlight)]">Spotlight_Movies_Info</include>
+            </control>
+            <control type="group">
+                <left>395</left>
+                <top>514</top>
+                <include condition="[true | Skin.HasSetting(EnableTVFullSpotlight)]">Spotlight_Tvshows_buttons</include>
+                <include condition="[true | Skin.HasSetting(EnableFullSpotlight)]">Spotlight_Movies_buttons</include>
+            </control>
+        </control>
+    </include>
+
+    <variable name="AuraFlix_Spotlight_Backdrop">
+        <value condition="$EXP[AuraFlixMovieSpotlightCard]">$VAR[Spotlight_Fanart_1506]</value>
+        <value condition="$EXP[AuraFlixTVSpotlightCard]">$VAR[Spotlight_Fanart_1505]</value>
+    </variable>
+
 
     <include name="Netflix_Trailer">
        <param name="top" default="0"/>
@@ -80,4 +252,309 @@
 
 
 
+    <include name="AuraFlix_WidgetTrailerPreview">
+      <include content="Netflix_Trailer">
+        <param name="top" value="0" />
+        <param name="right" value="0" />
+        <param name="height" value="730" />
+        <param name="width" value="1400" />
+        <param name="visible" value="Player.HasVideo + !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))" />
+      </include>
+    </include>
+    <variable name="AuraFlix_Channel_Artwork_Setting">
+        <value condition="String.IsEqual(Container(211).ListItem.Property(channelSpotlightArtwork),Icon)">Icon</value>
+        <value>Fanart</value>
+    </variable>
+    <variable name="AuraFlix_Channel_Artwork">
+        <value condition="String.IsEqual(Container(17002).ListItem.Property(channelSpotlightArtwork),Icon) + !String.IsEmpty(Container(1510).ListItem.Icon)">$INFO[Container(1510).ListItem.Icon]</value>
+        <value condition="!String.IsEmpty(Container(1510).ListItem.Art(fanart))">$INFO[Container(1510).ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(Container(1510).ListItem.Art(thumb))">$INFO[Container(1510).ListItem.Art(thumb)]</value>
+        <value>$INFO[Container(1510).ListItem.Icon]</value>
+    </variable>
+    <variable name="AuraFlix_Channel_Details">
+        <value condition="!String.IsEmpty(Container(1510).ListItem.Plot)">$INFO[Container(1510).ListItem.Plot]</value>
+        <value condition="!String.IsEmpty(Container(1510).ListItem.PlotOutline)">$INFO[Container(1510).ListItem.PlotOutline]</value>
+        <value>$INFO[Container(1510).ListItem.Title]</value>
+    </variable>
+    <include name="AuraFlix_Channel_Spotlight">
+        <control type="list" id="1510">
+            <top>-1000</top>
+            <width>1</width>
+            <height>1</height>
+            <visible allowhiddenfocus="true">false</visible>
+            <itemlayout width="1" height="1" />
+            <focusedlayout width="1" height="1" />
+            <content target="videos" browse="never">$INFO[Window(Home).Property(AuraFlix.MenuSpotlight.ChannelPath)]</content>
+        </control>
+        <control type="group" id="1512">
+            <left>56</left>
+            <top>100</top>
+            <width>1808</width>
+            <height>480</height>
+            <visible>$EXP[ChannelSpotlight] + !$EXP[Exp_HideFurniture] + !$EXP[HomeSpotscrolldown]</visible>
+            <animation effect="slide" end="245,0" time="180" condition="$EXP[AuraFlixVerticalMenuOpen]">Conditional</animation>
+            <control type="image">
+                <texture colordiffuse="ff10191f" border="24">common/rounded-dialog.png</texture>
+            </control>
+            <control type="image">
+                <texture>special://skin/extras/channel-spotlight/panel-shadow.png</texture>
+            </control>
+            <control type="image">
+                <right>52</right>
+                <top>4</top>
+                <width>840</width>
+                <height>472</height>
+                <aspectratio align="center" scalediffuse="true">keep</aspectratio>
+                <texture background="true" diffuse="special://skin/extras/channel-spotlight/artwork-fade.png">$VAR[AuraFlix_Channel_Artwork]</texture>
+            </control>
+            <control type="image">
+                <texture border="30">auraflix-home/spotlight-corners.png</texture>
+            </control>
+            <control type="image">
+                <texture border="30">auraflix-home/spotlight-edge.png</texture>
+            </control>
+            <control type="textbox">
+                <left>58</left>
+                <top>47</top>
+                <width>745</width>
+                <height>90</height>
+                <font>font_topbar</font>
+                <textcolor>$VAR[ColorHighlight]</textcolor>
+                <label>$INFO[Container(1510).ListItem.Label]</label>
+                <wrapmultiline>true</wrapmultiline>
+            </control>
+            <control type="textbox">
+                <left>58</left>
+                <top>143</top>
+                <width>745</width>
+                <height>222</height>
+                <font>font_small</font>
+                <textcolor>ffe0e8ec</textcolor>
+                <label>$VAR[AuraFlix_Channel_Details]</label>
+                <wrapmultiline>true</wrapmultiline>
+            </control>
+            <control type="button" id="1511">
+                <description>Play channel</description>
+                <left>58</left>
+                <top>383</top>
+                <width>176</width>
+                <height>60</height>
+                <label>$LOCALIZE[31714]</label>
+                <font>font_topbar_small</font>
+                <align>center</align>
+                <textcolor>white</textcolor>
+                <focusedcolor>black</focusedcolor>
+                <texturefocus colordiffuse="ff94e1df" border="30,0,30,0">auraflix-home/action-pill.png</texturefocus>
+                <texturenofocus colordiffuse="ff2c404c" border="30,0,30,0">auraflix-home/action-pill.png</texturenofocus>
+                <onclick condition="!String.IsEmpty(Container(1510).ListItem.FilenameAndPath)">PlayMedia($ESCINFO[Container(1510).ListItem.FilenameAndPath])</onclick>
+                <onup>300</onup>
+                <onback>300</onback>
+                <ondown condition="Control.IsVisible(30222) + Integer.IsGreater(Container(30222).NumItems,0)">30222</ondown>
+                <ondown>330</ondown>
+                <onleft condition="Integer.IsGreater(Container(1510).CurrentItem,1)">Control.Move(1510,-1)</onleft>
+                <onleft condition="!Integer.IsGreater(Container(1510).CurrentItem,1) + false">300</onleft>
+                <onright condition="!String.IsEmpty(Container(1510).ListItemNoWrap(1).Label)">Control.Move(1510,1)</onright>
+            </control>
+            <control type="button" id="1513">
+                <description>Previous channel</description>
+                <left>10</left>
+                <top>211</top>
+                <width>34</width>
+                <height>58</height>
+                <texturefocus flipx="true">auraflix-home/spotlight-browse-arrow.png</texturefocus>
+                <texturenofocus flipx="true">auraflix-home/spotlight-browse-arrow.png</texturenofocus>
+                <visible>Integer.IsGreater(Container(1510).CurrentItem,1)</visible>
+                <onclick>Control.Move(1510,-1)</onclick>
+                <onclick>SetFocus(1511)</onclick>
+            </control>
+            <control type="button" id="1514">
+                <description>Next channel</description>
+                <right>10</right>
+                <top>211</top>
+                <width>34</width>
+                <height>58</height>
+                <texturefocus>auraflix-home/spotlight-browse-arrow.png</texturefocus>
+                <texturenofocus>auraflix-home/spotlight-browse-arrow.png</texturenofocus>
+                <visible>!String.IsEmpty(Container(1510).ListItemNoWrap(1).Label)</visible>
+                <onclick>Control.Move(1510,1)</onclick>
+                <onclick>SetFocus(1511)</onclick>
+            </control>
+        </control>
+    </include>
+
+    <include name="Channel_Spotlight_Row">
+        <param name="channelSpotlightArtwork" default="false" />
+        <param name="deferWidgetPath" default="false" />
+        <definition>
+            <control type="list" id="$PARAM[id]">
+                <left>40</left>
+                <width>1780</width>
+                <height>492</height>
+                <orientation>horizontal</orientation>
+                <scrolltime>200</scrolltime>
+                <visible allowhiddenfocus="true">$PARAM[visible]</visible>
+                <enable>String.IsEqual(Container(17002).ListItem.Property(id),$PARAM[startupMenuId]) | Skin.HasSetting(WidgetDetach)</enable>
+                <onfocus>SetProperty(AuraFlix.ChannelRowFocused,true,Home)</onfocus>
+                <onunfocus>ClearProperty(AuraFlix.ChannelRowFocused,Home)</onunfocus>
+                <onclick condition="!String.IsEmpty(ListItem.FilenameAndPath)">PlayMedia($ESCINFO[ListItem.FilenameAndPath])</onclick>
+                <itemlayout width="1780" height="480">
+                    <include content="Channel_Spotlight_Row_Card">
+                        <param name="artwork" value="$PARAM[channelSpotlightArtwork]" />
+                        <param name="row_id" value="$PARAM[id]" />
+                        <param name="focused" value="false" />
+                    </include>
+                </itemlayout>
+                <focusedlayout width="1780" height="480">
+                    <include content="Channel_Spotlight_Row_Card">
+                        <param name="artwork" value="$PARAM[channelSpotlightArtwork]" />
+                        <param name="row_id" value="$PARAM[id]" />
+                        <param name="focused" value="true" />
+                    </include>
+                </focusedlayout>
+                <include condition="!$PARAM[deferWidgetPath]" content="Channel_Spotlight_Row_Source">
+                    <param name="path" value="$PARAM[widgetContent]" />
+                    <param name="target" value="$PARAM[target]" />
+                    <param name="sortby" value="$PARAM[sortby]" />
+                    <param name="sortorder" value="$PARAM[sortorder]" />
+                </include>
+                <include condition="$PARAM[deferWidgetPath]" content="Channel_Spotlight_Row_Source">
+                    <param name="path" value="$INFO[Window(Home).Property(AuraFlix.WidgetPath.$PARAM[id])]" />
+                    <param name="target" value="$PARAM[target]" />
+                    <param name="sortby" value="$PARAM[sortby]" />
+                    <param name="sortorder" value="$PARAM[sortorder]" />
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="Channel_Spotlight_Row_Source">
+        <definition>
+            <content target="$PARAM[target]" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" browse="never">$PARAM[path]</content>
+        </definition>
+    </include>
+    <include name="Channel_Spotlight_Row_Card">
+        <definition>
+            <control type="image">
+                <texture colordiffuse="ff10191f" border="24">common/rounded-dialog.png</texture>
+            </control>
+            <control type="image">
+                <texture>special://skin/extras/channel-spotlight/panel-shadow.png</texture>
+            </control>
+            <control type="image">
+                <right>52</right>
+                <top>4</top>
+                <width>840</width>
+                <height>472</height>
+                <aspectratio align="center" scalediffuse="true">keep</aspectratio>
+                <texture background="true" diffuse="special://skin/extras/channel-spotlight/artwork-fade.png">$VAR[Channel_Spotlight_Row_Fanart]</texture>
+                <visible>!$PARAM[artwork] | String.IsEmpty(ListItem.Icon)</visible>
+            </control>
+            <control type="image">
+                <right>52</right>
+                <top>4</top>
+                <width>840</width>
+                <height>472</height>
+                <aspectratio align="center" scalediffuse="true">keep</aspectratio>
+                <texture background="true" diffuse="special://skin/extras/channel-spotlight/artwork-fade.png">$INFO[ListItem.Icon]</texture>
+                <visible>$PARAM[artwork] + !String.IsEmpty(ListItem.Icon)</visible>
+            </control>
+            <control type="image">
+                <texture border="30">auraflix-home/spotlight-corners.png</texture>
+            </control>
+            <control type="image">
+                <texture border="30">auraflix-home/spotlight-edge.png</texture>
+            </control>
+            <control type="textbox">
+                <left>58</left>
+                <top>47</top>
+                <width>745</width>
+                <height>94</height>
+                <font>font_topbar</font>
+                <textcolor>$VAR[ColorHighlight]</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <wrapmultiline>true</wrapmultiline>
+            </control>
+            <control type="textbox">
+                <left>58</left>
+                <top>149</top>
+                <width>745</width>
+                <height>212</height>
+                <font>font_small</font>
+                <textcolor>ffe0e8ec</textcolor>
+                <label>$VAR[Channel_Spotlight_Row_Details]</label>
+                <wrapmultiline>true</wrapmultiline>
+            </control>
+            <control type="image">
+                <visible>![$PARAM[focused] + Control.HasFocus($PARAM[row_id])]</visible>
+                <left>58</left>
+                <top>381</top>
+                <width>176</width>
+                <height>60</height>
+                <texture colordiffuse="ff2c404c" border="30,0,30,0">auraflix-home/action-pill.png</texture>
+            </control>
+            <control type="label">
+                <visible>![$PARAM[focused] + Control.HasFocus($PARAM[row_id])]</visible>
+                <left>58</left>
+                <top>381</top>
+                <width>176</width>
+                <height>60</height>
+                <label>$LOCALIZE[31714]</label>
+                <font>font_topbar_small</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>white</textcolor>
+            </control>
+            <control type="image">
+                <visible>$PARAM[focused] + Control.HasFocus($PARAM[row_id])</visible>
+                <left>58</left>
+                <top>381</top>
+                <width>176</width>
+                <height>60</height>
+                <texture colordiffuse="ff94e1df" border="30,0,30,0">auraflix-home/action-pill.png</texture>
+            </control>
+            <control type="label">
+                <visible>$PARAM[focused] + Control.HasFocus($PARAM[row_id])</visible>
+                <left>58</left>
+                <top>381</top>
+                <width>176</width>
+                <height>60</height>
+                <label>$LOCALIZE[31714]</label>
+                <font>font_topbar_small</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>black</textcolor>
+            </control>
+            <control type="image">
+                <left>10</left>
+                <centertop>50%</centertop>
+                <width>34</width>
+                <height>58</height>
+                <texture flipx="true">auraflix-home/spotlight-browse-arrow.png</texture>
+                <visible>Integer.IsGreater(Container($PARAM[row_id]).CurrentItem,1)</visible>
+            </control>
+            <control type="image">
+                <right>10</right>
+                <centertop>50%</centertop>
+                <width>34</width>
+                <height>58</height>
+                <texture>auraflix-home/spotlight-browse-arrow.png</texture>
+                <visible>!String.IsEmpty(Container($PARAM[row_id]).ListItemNoWrap(1).Label)</visible>
+            </control>
+            <control type="image">
+                <width>1780</width>
+                <height>480</height>
+                <visible>$PARAM[focused] + Control.HasFocus($PARAM[row_id])</visible>
+                <texture colordiffuse="$VAR[ColorHighlight]" border="30">special://skin/extras/channel-spotlight/row-focus.png</texture>
+            </control>
+        </definition>
+    </include>
+    <variable name="Channel_Spotlight_Row_Fanart">
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value>$INFO[ListItem.Icon]</value>
+    </variable>
+    <variable name="Channel_Spotlight_Row_Details">
+        <value condition="!String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
+        <value condition="!String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
+        <value>$INFO[ListItem.Title]</value>
+    </variable>
 </includes>

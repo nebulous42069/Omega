@@ -569,13 +569,16 @@
                 <label>$INFO[Container.Viewmode,$LOCALIZE[582]: ,]</label>
                 <icon>special://skin/extras/icons/viewmode.png</icon>
                 <include>Items_LockUnlock</include>
-                <onclick>Container.NextViewMode</onclick>
-                <visible>Control.IsEnabled(2)</visible>
+                <onclick condition="!$EXP[AuraFlixViewtypeRulesActive]">Container.NextViewMode</onclick>
+                <onclick condition="$EXP[AuraFlixViewtypeRulesActive] + !String.IsEmpty(Container.PluginName)">RunScript(script.skinvariables,action=buildviews,contentid=$VAR[AuraFlixViewtypeContent],pluginname=$INFO[Container.PluginName])</onclick>
+                <onclick condition="$EXP[AuraFlixViewtypeRulesActive] + String.IsEmpty(Container.PluginName)">RunScript(script.skinvariables,action=buildviews,contentid=$VAR[AuraFlixViewtypeContent],pluginname=library)</onclick>
+                <visible>Control.IsEnabled(2) | $EXP[AuraFlixViewtypeRulesActive]</visible>
                 <visible>Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(AddonBrowser.xml) | Window.IsVisible(MyPics.xml) | Window.IsVisible(MyPrograms.xml)</visible>
                 <visible>!Skin.HasSetting(global.kioskmode)</visible>
             </item>
             <!-- Viewmode -->
             <item>
+                <visible>!$EXP[AuraFlixViewtypeRulesActive]</visible>
                 <label>$INFO[Container.Viewmode,$LOCALIZE[582]: ,]</label>
                 <icon>special://skin/extras/icons/playlist.png</icon>
                 <include>Items_LockUnlock</include>
@@ -586,6 +589,7 @@
             </item>
             <!-- Lock viewmode -->
             <item>
+                <visible>!$EXP[AuraFlixViewtypeRulesActive]</visible>
                 <label>$VAR[Items_LockUnlock_Label,,: ]$INFO[Container.Content,[CAPITALIZE],[/CAPITALIZE]]</label>
                 <icon>$VAR[Items_LockUnlock_Icon]</icon>
                 <include>Items_LockUnlock</include>
@@ -857,7 +861,7 @@
     </include>
 
     <include name="Items_SubMenu">
-        <content><include>skinshortcuts-submenu</include></content>
+        <content><include>skinshortcuts-mainmenu-submenu</include></content>
     </include>
 
     <variable name="Items_LockUnlock_Icon">

@@ -2411,7 +2411,7 @@ msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31503"
-msgid "Hubs & Spotlight"
+msgid "My Hubs"
 msgstr ""
 
 #: /1080i/SkinSettings.xml
@@ -4499,4 +4499,25 @@ msgstr ""
 #: /shortcuts/overrides.xml
 msgctxt "#31921"
 msgid "Spotlight TV"
+msgstr ""
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31922"
+msgid "TMDb API key for landscape card keywords"
+msgstr ""
+
+msgctxt "#31990"
+msgid "Use viewtype rules"
+msgstr ""
+
+msgctxt "#31991"
+msgid "Configure Viewtypes"
+msgstr ""
+
+msgctxt "#31992"
+msgid "Install Skin Variables"
+msgstr ""
+
+msgctxt "#31993"
+msgid "Set view for this add-on or library"
 msgstr ""

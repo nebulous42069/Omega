@@ -60,7 +60,7 @@
             <alttexturefocus colordiffuse="$VAR[ColorHighlight]" border="8">common/underline2.png</alttexturefocus>
             <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label]</label>
             <visible>!String.IsEqual(Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label,Container($PARAM[id]).ListItem.Label)</visible>
-	    <visible>[Skin.HasSetting(DisableNetflixHome) + [Control.HasFocus(300) | Control.HasFocus(302)]] | !Skin.HasSetting(DisableNetflixHome)</visible>
+	    <visible>[true + [Control.HasFocus(300) | Control.HasFocus(302)]] | false</visible>
         </control>
         <control type="togglebutton">
             <width>auto</width>
@@ -79,8 +79,85 @@
             <alttexturefocus colordiffuse="$VAR[ColorHighlight]" border="8">common/underline2.png</alttexturefocus>
             <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label]</label>
             <visible>String.IsEqual(Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label,Container($PARAM[id]).ListItem.Label)</visible>
-	    <visible>[Skin.HasSetting(DisableNetflixHome) + [Control.HasFocus(300) | Control.HasFocus(302)]] | !Skin.HasSetting(DisableNetflixHome)</visible>
+	    <visible>[true + [Control.HasFocus(300) | Control.HasFocus(302)]] | false</visible>
         </control>
+    </include>
+
+    <include name="AuraFlix_SearchPill">
+        <param name="left" default="0" />
+        <param name="top" default="6" />
+        <definition>
+            <control type="group">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>52</width>
+                <height>52</height>
+                <control type="button" id="17001">
+                    <description>Search</description>
+                    <label></label>
+                    <texturefocus border="26,0,26,0" colordiffuse="ff375665">auraflix-home/nav-pill.png</texturefocus>
+                    <texturenofocus border="26,0,26,0" colordiffuse="ff222f38">auraflix-home/nav-pill.png</texturenofocus>
+                    <onclick condition="Window.IsActive(Home)">ActivateWindow(1138)</onclick>
+                    <onright>300</onright>
+                    <ondown>300</ondown>
+                </control>
+                <control type="image">
+                    <centerleft>50%</centerleft>
+                    <centertop>50%</centertop>
+                    <width>38</width>
+                    <height>38</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture colordiffuse="main_fg_100">special://skin/extras/icons/search.png</texture>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="AuraFlix_HomeMenu_Pill">
+        <param name="minwidth" default="74" />
+        <definition>
+            <include content="AuraFlix_HomeMenu_Pill_Button">
+                <param name="pos" value="$PARAM[pos]" />
+                <param name="minwidth" value="$PARAM[minwidth]" />
+                <param name="font" value="font_topbar_small" />
+                <param name="visible" value="!Integer.IsEqual(Container(300).Position,$PARAM[pos]) | Control.HasFocus(17001)" />
+                <param name="selected" value="false" />
+            </include>
+            <include content="AuraFlix_HomeMenu_Pill_Button">
+                <param name="pos" value="$PARAM[pos]" />
+                <param name="minwidth" value="$PARAM[minwidth]" />
+                <param name="font" value="font_topbar" />
+                <param name="visible" value="Integer.IsEqual(Container(300).Position,$PARAM[pos]) + !Control.HasFocus(17001)" />
+                <param name="selected" value="true" />
+            </include>
+        </definition>
+    </include>
+
+    <include name="AuraFlix_HomeMenu_Pill_Button">
+        <definition>
+        <control type="togglebutton">
+            <width min="$PARAM[minwidth]">auto</width>
+            <height>52</height>
+            <top>6</top>
+            <align>center</align>
+            <textoffsetx>18</textoffsetx>
+            <font>$PARAM[font]</font>
+            <textcolor>ffe0e8ec</textcolor>
+            <focusedcolor>ff091719</focusedcolor>
+            <onup>300</onup>
+            <onfocus>SetFocus(300,$PARAM[pos])</onfocus>
+            <onclick condition="String.IsEqual(Container(300).ListItemAbsolute($PARAM[pos]).Property(keepHomePage),true)">$INFO[Container(300).ListItemAbsolute($PARAM[pos]).Property(action)]</onclick>
+            <onclick condition="!String.IsEqual(Container(300).ListItemAbsolute($PARAM[pos]).Property(keepHomePage),true)">$INFO[Container(300).ListItemAbsolute($PARAM[pos]).Property(path)]</onclick>
+            <usealttexture>$PARAM[selected]</usealttexture>
+            <texturefocus border="26,0,26,0" colordiffuse="ff94e1df">auraflix-home/nav-pill.png</texturefocus>
+            <texturenofocus border="26,0,26,0" colordiffuse="ff222f38">auraflix-home/nav-pill.png</texturenofocus>
+            <alttexturefocus border="26,0,26,0" colordiffuse="ff94e1df">auraflix-home/nav-pill.png</alttexturefocus>
+            <alttexturenofocus border="26,0,26,0" colordiffuse="ff375665">auraflix-home/nav-pill.png</alttexturenofocus>
+            <label>$INFO[Container(300).ListItemAbsolute($PARAM[pos]).Label]</label>
+            <visible>$PARAM[visible]</visible>
+            <visible>!String.IsEmpty(Container(300).ListItemAbsolute($PARAM[pos]).Label)</visible>
+        </control>
+        </definition>
     </include>
 
     <include name="Topbar_HomeMenu_Item_Gradient">
@@ -101,7 +178,7 @@
             <alttexturefocus colordiffuse="$VAR[ColorHighlight]" border="8">common/underline2.png</alttexturefocus>
             <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label]</label>
             <visible>!String.IsEqual(Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label,Container($PARAM[id]).ListItem.Label)</visible>
-	    <visible>[Skin.HasSetting(DisableNetflixHome) + [Control.HasFocus(300) | Control.HasFocus(302)]] | !Skin.HasSetting(DisableNetflixHome)</visible>
+	    <visible>[true + [Control.HasFocus(300) | Control.HasFocus(302)]] | false</visible>
         </control>
         <control type="togglebutton">
             <width>auto</width>
@@ -120,7 +197,7 @@
             <alttexturefocus colordiffuse="$VAR[ColorHighlight2]" border="8" diffuse="common/gradient-diffuse-horizontal.png">common/underline2.png</alttexturefocus>
             <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label]</label>
             <visible>String.IsEqual(Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label,Container($PARAM[id]).ListItem.Label)</visible>
-	    <visible>[Skin.HasSetting(DisableNetflixHome) + [Control.HasFocus(300) | Control.HasFocus(302)]] | !Skin.HasSetting(DisableNetflixHome)</visible>
+	    <visible>[true + [Control.HasFocus(300) | Control.HasFocus(302)]] | false</visible>
         </control>
     </include>
 
@@ -211,7 +288,7 @@
                             <font>font_heading_topbar</font>
                             <textcolor>main_fg_100</textcolor>
                             <label>$VAR[Label_Header_Content]</label>
-                            <visible>![Window.IsVisible(script-globalsearch.xml) | Window.IsVisible(Home)] | Window.IsVisible(script-script.extendedinfo-VideoList.xml)</visible>
+                            <visible>![Window.IsVisible(script-globalsearch.xml) | Window.IsVisible(Home)] | $EXP[DiggzPortalVideoListVisible]</visible>
                             <visible>!Control.HasFocus(300)</visible>
                         </control>
                         <control type="label">
@@ -244,7 +321,7 @@
                         <control type="group">
                             <visible>!Control.HasFocus(60)</visible>
                             <width>view_pad</width>
-                            <visible>![Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
+                            <visible>![$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
                             <visible>!Control.HasFocus(300) | Window.IsVisible(Home)</visible>
                             <visible>[String.IsEmpty(Window(10025).Property(PlayingBackgroundMedia)) + Player.HasMedia]</visible>
                             <include>Animation_FadeIn_Delay</include>
@@ -284,7 +361,7 @@
                             <label>$INFO[Player.Title]</label>
                             <visible>Player.HasMedia</visible>
                             <visible>[String.IsEmpty(Window(10025).Property(PlayingBackgroundMedia)) + Player.HasMedia]</visible>
-                            <visible>![Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
+                            <visible>![$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
                             <visible>!Control.HasFocus(300) | Window.IsVisible(Home)</visible>
                             <include>Animation_FadeIn_Delay</include>
                             <visible>!Control.HasFocus(60)</visible>
@@ -295,7 +372,7 @@
                             <textcolor>$VAR[ColorHighlight]</textcolor>
                             <label>  |  </label>
                             <visible>Player.HasMedia</visible>
-                            <visible>![Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
+                            <visible>![$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
                             <visible>!Control.HasFocus(300) | Window.IsVisible(Home)</visible>
                             <visible>!Control.HasFocus(60)</visible>
                         </control>
@@ -373,7 +450,7 @@
                                 <texture colordiffuse="main_fg_100">$INFO[Weather.FanartCode,resource://resource.images.weathericons.white/,.png]</texture>
                             </control>
                             <visible>Weather.IsFetched</visible>
-                            <visible>!Player.HasMedia | [Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
+                            <visible>!Player.HasMedia | [$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
                         </control>
                         <control type="label">
                             <visible>!Control.HasFocus(60)</visible>
@@ -382,7 +459,7 @@
                             <textcolor>main_fg_100</textcolor>
                             <label>$INFO[Weather.Temperature]</label>
                             <visible>Weather.IsFetched</visible>
-                            <visible>!Player.HasMedia | [Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
+                            <visible>!Player.HasMedia | [$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
                         </control>
                         <control type="label">
                             <visible>!Control.HasFocus(60)</visible>
@@ -392,7 +469,7 @@
                             <label>  |  </label>
                             <visible>!String.IsEmpty(Weather.Temperature)</visible>
                             <visible>Weather.IsFetched</visible>
-                            <visible>!Player.HasMedia | [Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
+                            <visible>!Player.HasMedia | [$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
                         </control>
                         <control type="label">
                             <width>auto</width>
@@ -445,8 +522,9 @@
 
     <include name="Topbar_Home_TextButtons">
         <control type="group">
-            <visible>Control.HasFocus(302) | [Control.HasFocus(430) + Integer.IsGreater(Container(302).NumItems,0)]</visible>
-            <visible>Skin.HasSetting(HideSubmenuWidget)</visible>
+            <visible>!ControlGroup(330).HasFocus</visible>
+            <visible>!$EXP[AuraFlixSpotlightCardVisible] + [Control.HasFocus(302) | [Control.HasFocus(430) + Integer.IsGreater(Container(302).NumItems,0)]]</visible>
+            <visible>$EXP[AuraFlixTopSubmenuAllowed]</visible>
             <animation type="Visible">
                 <effect type="fade" start="0" end="100" time="200" tween="sine" easing="in" delay="200" />
                 <effect type="slide" start="0,-30" end="0,0" time="250" tween="sine" easing="out" delay="200" />
@@ -577,7 +655,8 @@
             </control>
         </control>
         <control type="group">
-            <visible>[!Control.HasFocus(302) + ![Control.HasFocus(430) + Integer.IsGreater(Container(302).NumItems,0)]] | !Skin.HasSetting(HideSubmenuWidget)</visible>
+            <visible>!ControlGroup(330).HasFocus | Control.HasFocus(30223)</visible>
+            <visible>Control.HasFocus(30223) | [!Control.HasFocus(302) + ![Control.HasFocus(430) + Integer.IsGreater(Container(302).NumItems,0)]] | ![$EXP[AuraFlixTopSubmenuAllowed]] | $EXP[AuraFlixSpotlightCardVisible]</visible>
             <animation type="Visible">
                 <effect type="fade" start="0" end="100" time="200" tween="sine" easing="in" delay="200" />
                 <effect type="slide" start="0,-30" end="0,0" time="250" tween="sine" easing="out" delay="200" />
@@ -587,126 +666,59 @@
                 <effect type="slide" start="0,0" end="0,-30" time="200" tween="sine" easing="out" />
             </animation>
             <control type="grouplist">
-                <itemgap>30</itemgap>
+                <itemgap>6</itemgap>
                 <height>view_pad</height>
                 <left>view_pad</left>
                 <orientation>horizontal</orientation>
                 <visible>Window.IsVisible(Home) + !$EXP[Exp_Info_Visible]</visible>
                 <usecontrolcoords>true</usecontrolcoords>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="0" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="1" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="2" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="3" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="4" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="5" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="6" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="7" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="8" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="9" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="10" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="11" />
-                </include>
-                <include content="Topbar_HomeMenu_Item">
-                    <param name="id" value="300" />
-                    <param name="pos" value="12" />
-                </include>
-            </control>
-            <control type="grouplist">
-                <itemgap>30</itemgap>
-                <height>view_pad</height>
-                <left>view_pad</left>
-                <orientation>horizontal</orientation>
-                <visible>Window.IsVisible(Home) + !$EXP[Exp_Info_Visible]</visible>
-                <usecontrolcoords>true</usecontrolcoords>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="0" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="1" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="2" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="3" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="4" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="5" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="6" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="7" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="8" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="9" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="10" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="11" />
-                </include>
-                <include content="Topbar_HomeMenu_Item_Gradient">
-                    <param name="id" value="300" />
-                    <param name="pos" value="12" />
-                </include>
+                <include>AuraFlix_SearchPill</include>
+                <include>AuraFlix_HomeMenu_Pills</include>
             </control>
         </control>
+    </include>
+
+    <include name="AuraFlix_HomeMenu_Pills">
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="0" />
+                    <param name="minwidth" value="160" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="1" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="2" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="3" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="4" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="5" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="6" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="7" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="8" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="9" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="10" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="11" />
+                </include>
+                <include content="AuraFlix_HomeMenu_Pill">
+                    <param name="pos" value="12" />
+                </include>
     </include>
 
     <include name="Topbar_GlobalSearch_Icon">
@@ -971,10 +983,13 @@
 
     <include name="Topbar_Menu">
         <control type="list" id="300">
-	    <ondown condition="Window.IsVisible(3810)">323233</ondown>
+            <ondown condition="Window.IsActive(Home) + true + $EXP[MovieSpotlight] + Control.IsVisible(5061)">5061</ondown>
+            <ondown condition="Window.IsActive(Home) + true + $EXP[TVSpotlight] + Control.IsVisible(5051)">5051</ondown>
+            <ondown condition="Window.IsActive(Home) + Control.IsVisible(1511)">1511</ondown>
+	    <ondown condition="$EXP[TVNetflixHubVisible]">323233</ondown>
             <include>Topbar_Menu_Layout</include>
             <include condition="Window.IsVisible(Home) + !Window.IsVisible(script-globalsearch-main.xml)">Items_MainMenu</include>
-            <include condition="[Window.IsVisible(MyPVRChannels.xml) | Window.IsVisible(MyPVRGuide.xml) | Window.IsVisible(MyPVRRecordings.xml) | Window.IsVisible(MyPVRTimers.xml) | Window.IsVisible(MyPVRSearch.xml) | Window.IsVisible(AddonBrowser.xml) | Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyPics.xml) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyVideoNav.xml)] + !Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(3810)">Items_View</include>
+            <include condition="[Window.IsVisible(MyPVRChannels.xml) | Window.IsVisible(MyPVRGuide.xml) | Window.IsVisible(MyPVRRecordings.xml) | Window.IsVisible(MyPVRTimers.xml) | Window.IsVisible(MyPVRSearch.xml) | Window.IsVisible(AddonBrowser.xml) | Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyPics.xml) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyVideoNav.xml)] + !Window.IsVisible(script-globalsearch-main.xml) | $EXP[TVNetflixHubVisible]">Items_View</include>
             <include condition="Window.IsVisible(MyPlaylist.xml) + !Window.IsVisible(script-globalsearch-main.xml)">Items_Playlist</include>
             <include condition="[Window.IsVisible(SettingsSystemInfo.xml) | Window.IsVisible(Settings.xml) | Window.IsVisible(SettingsCategory.xml) | Window.IsVisible(SkinSettings.xml) | Window.IsVisible(SettingsProfile.xml)] + !Window.IsVisible(script-globalsearch-main.xml)">Items_Settings</include>
             <include condition="[Window.IsVisible(script-NextAired-TVGuide.xml) | Window.IsVisible(script-NextAired-TVGuide2.xml)] + !Window.IsVisible(script-globalsearch-main.xml)">Items_NextAired</include>

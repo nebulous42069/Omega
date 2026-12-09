@@ -157,7 +157,7 @@
 						</control>
 					</focusedlayout>
 					<content>
-                        <include>skinshortcuts-group-powermenu</include>
+                        <include>skinshortcuts-powermenu</include>
 
 					</content>
 				</control>
@@ -228,7 +228,7 @@
                                                 <item>
                                                         <label>$LOCALIZE[31682]</label> <!-- Main Menu Config -->
                                                         <onclick>Dialog.Close(all,true)</onclick>
-                                                        <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=mainmenu)</onclick>
+                                                        <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,mainmenu)</onclick>
                                                         <thumb>dialogs/charms/charm_shutdown.png</thumb>
                                                 </item>
                                                 <item>
@@ -456,7 +456,7 @@
                             <label>$INFO[ListItem.Label]</label>
                         </control>
                     </focusedlayout>
-                    <content><include>skinshortcuts-group-powermenu</include></content>
+                    <content><include>skinshortcuts-powermenu</include></content>
                 </control>
             </control>
         </control>

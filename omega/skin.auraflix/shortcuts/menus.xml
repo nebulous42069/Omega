@@ -1,0 +1,1361 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<menus>
+    <menu name="mainmenu" container="17002">
+        <item name="localize-31523">
+            <label>$LOCALIZE[31523]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/icons/search.png</thumb>
+            <action>ActivateWindow(1136)</action>
+            <property name="auraflixDefaultLabel">Search</property>
+        </item>
+        <item name="movies" submenu="movies" background="movies">
+            <label>$LOCALIZE[20342]</label>
+            <label2>Common Shortcut</label2>
+            <icon>special://skin/extras/icons/film.png</icon>
+            <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_movie&amp;widget=True",return)</action>
+            <property name="widgetSpotlighttype">Movies</property>
+            <property name="widgetspotlight">true</property>
+            <property name="auraflixDefaultLabel">Movies</property>
+        </item>
+        <item name="tvshows" submenu="tvshows" background="tvshows">
+            <label>$LOCALIZE[20343]</label>
+            <label2>Common Shortcut</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_tv&amp;widget=True",return)</action>
+            <property name="widgetSpotlighttype">TVShows</property>
+            <property name="widgetspotlight">true</property>
+            <property name="auraflixDefaultLabel">TV shows</property>
+        </item>
+        <item name="music" submenu="music">
+            <label>$LOCALIZE[2]</label>
+            <label2>Common Shortcut</label2>
+            <icon>special://skin/extras/icons/songs.png</icon>
+            <action>ActivateWindow(Music)</action>
+            <property name="auraflixDefaultLabel">Music</property>
+        </item>
+        <item name="livetv" submenu="livetv">
+            <label>$LOCALIZE[31103]</label>
+            <label2>Common Shortcut</label2>
+            <icon>special://skin/extras/icons/livetv.png</icon>
+            <visible>PVR.HasTVChannels</visible>
+            <action>ActivateWindow(TVChannels)</action>
+            <property name="auraflixDefaultLabel">Live TV</property>
+        </item>
+        <item name="addons" submenu="addons">
+            <label>$LOCALIZE[24001]</label>
+            <icon>special://skin/extras/icons/addons.png</icon>
+            <action>ActivateWindow(AddonBrowser)</action>
+            <property name="auraflixDefaultLabel">Add-ons</property>
+        </item>
+        <item name="settings" widget="Settings">
+            <label>$LOCALIZE[5]</label>
+            <label2>Common Shortcut</label2>
+            <icon>special://skin/extras/icons/settings.png</icon>
+            <action>ActivateWindow(Settings)</action>
+            <property name="auraflixDefaultLabel">Settings</property>
+        </item>
+        <item name="power" widget="Weather">
+            <label>$LOCALIZE[33060]</label>
+            <label2>Common Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <action>ActivateWindow(shutdownmenu)</action>
+            <property name="auraflixDefaultLabel">Power</property>
+        </item>
+    </menu>
+    <menu name="powermenu">
+        <defaults>
+            <action when="before" condition="Window.IsActive(DialogButtonMenu.xml)">Dialog.Close(all,true)</action>
+        </defaults>
+        <item name="localize-20183">
+            <label>$LOCALIZE[20183]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <action>ReloadSkin()</action>
+        </item>
+        <item name="13012">
+            <label>$LOCALIZE[13012]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.ShowExitButton</visible>
+            <action>Quit()</action>
+        </item>
+        <item name="13016">
+            <label>$LOCALIZE[13016]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.CanPowerDown</visible>
+            <action>Powerdown()</action>
+        </item>
+        <item name="13011">
+            <label>$LOCALIZE[13011]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.CanSuspend</visible>
+            <action>Suspend()</action>
+        </item>
+        <item name="13010">
+            <label>$LOCALIZE[13010]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.CanHibernate</visible>
+            <action>Hibernate()</action>
+        </item>
+        <item name="13013">
+            <label>$LOCALIZE[13013]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.CanReboot</visible>
+            <action>Reset()</action>
+        </item>
+        <item name="20126">
+            <label>$LOCALIZE[20126]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)</visible>
+            <action>dialog.close(all,true)</action>
+            <action>System.LogOff</action>
+        </item>
+        <item name="20046">
+            <label>$LOCALIZE[20046]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.HasLocks</visible>
+            <action>xbmc.mastermode</action>
+        </item>
+        <item name="13017">
+            <label>$LOCALIZE[13017]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.HasShutdown +!System.IsInhibit</visible>
+            <action>InhibitIdleShutdown(true)</action>
+        </item>
+        <item name="13018">
+            <label>$LOCALIZE[13018]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.HasShutdown + System.IsInhibit</visible>
+            <action>InhibitIdleShutdown(false)</action>
+        </item>
+        <item name="20150">
+            <label>$LOCALIZE[20150]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>!System.HasAlarm(shutdowntimer)</visible>
+            <action>AlarmClock(shutdowntimer,Shutdown())</action>
+        </item>
+        <item name="20151">
+            <label>$LOCALIZE[20151]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <visible>System.HasAlarm(shutdowntimer)</visible>
+            <action>CancelAlarm(shutdowntimer)</action>
+        </item>
+        <item name="5">
+            <label>$LOCALIZE[5]</label>
+            <label2>Power Menu Shortcut</label2>
+            <icon>special://skin/extras/icons/power.png</icon>
+            <action>ActivateWindow(Settings)</action>
+        </item>
+    </menu>
+    <menu name="x1101" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(1101)">Dialog.Close(1101,true)</action>
+        </defaults>
+        <item name="localize-31523">
+            <label>$LOCALIZE[31523]...</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/media/exuary/search.png</thumb>
+            <action>ActivateWindow(1138,return)</action>
+        </item>
+        <item name="mediahub">
+            <label>$LOCALIZE[31830]</label>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/extras/icons/emby.png</thumb>
+            <action>ActivateWindow(3730,return)</action>
+        </item>
+        <item name="genreshub">
+            <label>$LOCALIZE[31806]</label>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/media/exuary/genres.png</thumb>
+            <action>ActivateWindow(4010,return)</action>
+        </item>
+        <item name="localize-31831">
+            <label>$LOCALIZE[31831]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/lists/icons/academybestpic.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31832">
+            <label>$LOCALIZE[31832]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/lists/icons/rottentomatoes.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31833">
+            <label>$LOCALIZE[31833]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/lists/icons/goldenglobe.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31834">
+            <label>$LOCALIZE[31834]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/media/exuary/oscar-winners.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31835">
+            <label>$LOCALIZE[31835]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/lists/icons/imdb-color.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31836">
+            <label>$LOCALIZE[31836]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/lists/icons/reddit.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="movieaurahub">
+            <label>$LOCALIZE[31803]</label>
+            <icon>special://skin/extras/icons/film.png</icon>
+            <action>ActivateWindow(3920,return)</action>
+        </item>
+        <item name="movienetflixhub">
+            <label>$LOCALIZE[31804]</label>
+            <icon>special://skin/extras/icons/film.png</icon>
+            <action>ActivateWindow(3820,return)</action>
+        </item>
+    </menu>
+    <menu name="x1102" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(1102)">Dialog.Close(1102,true)</action>
+        </defaults>
+    </menu>
+    <menu name="x1103" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(1103)">Dialog.Close(1103,true)</action>
+        </defaults>
+        <item name="localize-31523">
+            <label>$LOCALIZE[31523]...</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/media/exuary/search.png</thumb>
+            <action>ActivateWindow(1138,return)</action>
+        </item>
+        <item name="localize-31665">
+            <label>$LOCALIZE[31665]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/icons/genre.png</thumb>
+            <action>ActivateWindow(4020,return)</action>
+        </item>
+        <item name="mediahub">
+            <label>$LOCALIZE[31830]</label>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/extras/icons/emby.png</thumb>
+            <action>ActivateWindow(3730,return)</action>
+        </item>
+        <item name="localize-31837">
+            <label>$LOCALIZE[31837]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/lists/icons/imdb-color.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31838">
+            <label>$LOCALIZE[31838]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/lists/icons/rollingstone.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31839">
+            <label>$LOCALIZE[31839]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/media/exuary/trakt.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31840">
+            <label>$LOCALIZE[31840]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/lists/icons/ustv.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31841">
+            <label>$LOCALIZE[31841]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>special://skin/extras/lists/icons/uktv.png</thumb>
+            <action>Noop</action>
+        </item>
+        <item name="tvnetflixhub">
+            <label>$LOCALIZE[31828]</label>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <action>ActivateWindow(3810,return)</action>
+        </item>
+        <item name="tvaurahub">
+            <label>$LOCALIZE[31827]</label>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <action>ActivateWindow(3910,return)</action>
+        </item>
+    </menu>
+    <menu name="x1104" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(1104)">Dialog.Close(1104,true)</action>
+        </defaults>
+    </menu>
+    <menu name="x1105" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(1105)">Dialog.Close(1105,true)</action>
+        </defaults>
+    </menu>
+    <menu name="x1106" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(1106)">Dialog.Close(1106,true)</action>
+        </defaults>
+    </menu>
+    <menu name="x1107" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(1107)">Dialog.Close(1107,true)</action>
+        </defaults>
+    </menu>
+    <menu name="x1108" type="widgets">
+        <item name="localize-31842">
+            <label>$LOCALIZE[31842]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31843">
+            <label>$LOCALIZE[31843]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31844">
+            <label>$LOCALIZE[31844]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31845">
+            <label>$LOCALIZE[31845]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31846">
+            <label>$LOCALIZE[31846]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31847">
+            <label>$LOCALIZE[31847]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31848">
+            <label>$LOCALIZE[31848]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31849">
+            <label>$LOCALIZE[31849]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31850">
+            <label>$LOCALIZE[31850]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31851">
+            <label>$LOCALIZE[31851]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31852">
+            <label>$LOCALIZE[31852]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31853">
+            <label>$LOCALIZE[31853]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31854">
+            <label>$LOCALIZE[31854]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31855">
+            <label>$LOCALIZE[31855]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31856">
+            <label>$LOCALIZE[31856]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31857">
+            <label>$LOCALIZE[31857]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+    </menu>
+    <menu name="x1109" type="widgets">
+        <item name="localize-31842">
+            <label>$LOCALIZE[31842]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31843">
+            <label>$LOCALIZE[31843]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31844">
+            <label>$LOCALIZE[31844]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31845">
+            <label>$LOCALIZE[31845]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31846">
+            <label>$LOCALIZE[31846]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31847">
+            <label>$LOCALIZE[31847]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31848">
+            <label>$LOCALIZE[31848]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31849">
+            <label>$LOCALIZE[31849]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31858">
+            <label>$LOCALIZE[31858]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31850">
+            <label>$LOCALIZE[31850]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31859">
+            <label>$LOCALIZE[31859]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31851">
+            <label>$LOCALIZE[31851]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31852">
+            <label>$LOCALIZE[31852]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31860">
+            <label>$LOCALIZE[31860]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31853">
+            <label>$LOCALIZE[31853]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31854">
+            <label>$LOCALIZE[31854]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31855">
+            <label>$LOCALIZE[31855]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+        <item name="localize-31857">
+            <label>$LOCALIZE[31857]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>Noop</action>
+        </item>
+    </menu>
+    <menu name="x1110" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(3110)">Dialog.Close(3110,true)</action>
+        </defaults>
+    </menu>
+    <menu name="x1111" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(3111)">Dialog.Close(3111,true)</action>
+        </defaults>
+    </menu>
+    <menu name="x1112" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(3112)">Dialog.Close(3112,true)</action>
+        </defaults>
+    </menu>
+    <menu name="x1113" type="widgets">
+        <defaults>
+            <action when="before" condition="Window.IsActive(3113)">Dialog.Close(3113,true)</action>
+        </defaults>
+    </menu>
+    <menu name="hubtvnetworks" type="widgets"/>
+    <menu name="searchmenus">
+        <allow widgets="false" backgrounds="false" submenus="false"/>
+        <item name="localize-31807">
+            <label>$LOCALIZE[31807]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>DefaultSearch-TMDBMovies</action>
+        </item>
+        <item name="localize-31808">
+            <label>$LOCALIZE[31808]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>DefaultSearch-TMDBShows</action>
+        </item>
+        <item name="localize-31809">
+            <label>$LOCALIZE[31809]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>ActivateWindow(Videos,"plugin://plugin.video.seren/?action=moviesSearchResults&amp;actionArgs=",return)</action>
+        </item>
+        <item name="localize-31810">
+            <label>$LOCALIZE[31810]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>ActivateWindow(Videos,"plugin://plugin.video.seren/?action=showsSearchResults&amp;actionArgs=",return)</action>
+        </item>
+        <item name="localize-31811">
+            <label>$LOCALIZE[31811]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>plugin://plugin.video.fen/?mode=build_movie_list&amp;action=tmdb_movies_search&amp;query=</action>
+        </item>
+        <item name="localize-31812">
+            <label>$LOCALIZE[31812]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>plugin://plugin.video.fen/?mode=build_tvshow_list&amp;action=tmdb_tv_search&amp;query=</action>
+        </item>
+        <item name="localize-31813">
+            <label>$LOCALIZE[31813]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>plugin://plugin.video.venom/','12','?action=movieSearchterm&amp;name=</action>
+        </item>
+        <item name="localize-31814">
+            <label>$LOCALIZE[31814]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>plugin://plugin.video.venom/?action=tvSearchterm&amp;name=</action>
+        </item>
+        <item name="kodi-on-demand">
+            <label>Kodi On Demand</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>plugin://plugin.video.kod/?ewogICAgImNoYW5uZWwiOiAic2VhcmNoIiwKICAgICJhY3Rpb24iOiAibmV3X3NlYXJjaCIsCiAgICAibW9kZSI6ICJhbGwiCn0=&amp;search_text=</action>
+        </item>
+        <item name="localize-31816">
+            <label>$LOCALIZE[31816]</label>
+            <label2>Custom item</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>DefaultSearch-Movies</action>
+        </item>
+        <item name="localize-31817">
+            <label>$LOCALIZE[31817]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <action>DefaultSearch-TvShows</action>
+        </item>
+        <item name="localize-31818">
+            <label>$LOCALIZE[31818]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <action>DefaultSearch-Episodes</action>
+        </item>
+        <item name="localize-31819">
+            <label>$LOCALIZE[31819]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/genres.png</icon>
+            <action>DefaultSearch-Genres</action>
+        </item>
+        <item name="localize-31820">
+            <label>$LOCALIZE[31820]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/years.png</icon>
+            <action>DefaultSearch-Year</action>
+        </item>
+        <item name="localize-31821">
+            <label>$LOCALIZE[31821]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/studio.png</icon>
+            <action>DefaultSearch-Studio</action>
+        </item>
+        <item name="localize-31822">
+            <label>$LOCALIZE[31822]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/country.png</icon>
+            <action>DefaultSearch-Country</action>
+        </item>
+        <item name="localize-31823">
+            <label>$LOCALIZE[31823]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/person.png</icon>
+            <action>DefaultSearch-Actor</action>
+        </item>
+        <item name="localize-20339">
+            <label>$LOCALIZE[20339]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/person.png</icon>
+            <action>DefaultSearch-Director</action>
+        </item>
+        <item name="localize-132">
+            <label>$LOCALIZE[132]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/songs.png</icon>
+            <action>DefaultSearch-Albums</action>
+        </item>
+        <item name="localize-133">
+            <label>$LOCALIZE[133]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/songs.png</icon>
+            <action>DefaultSearch-Artists</action>
+        </item>
+        <item name="localize-31824">
+            <label>$LOCALIZE[31824]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/musicvideo.png</icon>
+            <action>DefaultSearch-MusicVideos</action>
+        </item>
+        <item name="localize-31825">
+            <label>$LOCALIZE[31825]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/musicvideo.png</icon>
+            <action>DefaultSearch-MusicVideoArtists</action>
+        </item>
+        <item name="localize-31787">
+            <label>$LOCALIZE[31787]</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/addons.png</icon>
+            <action>DefaultSearch-Addons</action>
+        </item>
+        <item name="youtube">
+            <label>Youtube</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>special://skin/extras/icons/youtube.png</icon>
+            <action>DefaultSearch-Youtube</action>
+        </item>
+        <item name="kaito">
+            <label>Kaito</label>
+            <label2>$LOCALIZE[571]</label2>
+            <icon>DefaultShortcut.png</icon>
+            <action>DefaultSearch-Kaito</action>
+        </item>
+    </menu>
+    <menu name="aurahubtv" type="widgets"/>
+    <menu name="aurahubmovies" type="widgets"/>
+    <menu name="netflixhubtv" type="widgets"/>
+    <menu name="netflixhubmovies" type="widgets"/>
+    <menu name="netflixhubmovies2" type="widgets"/>
+    <menu name="netflixhubmovies3" type="widgets"/>
+    <menu name="netflixhubmovies4" type="widgets"/>
+    <menu name="netflixhubmovies5" type="widgets"/>
+    <menu name="netflixhubtv2" type="widgets"/>
+    <menu name="netflixhubtv3" type="widgets"/>
+    <menu name="netflixhubtv4" type="widgets"/>
+    <menu name="netflixhubtv5" type="widgets"/>
+    <menu name="pvrspot">
+        <item name="radio">
+            <label>$ADDON[script.skinshortcuts 32087]</label>
+            <label2>Common menu item</label2>
+            <icon>special://skin/extras/icons/radio.png</icon>
+            <action>ActivateWindow(RadioGuide)</action>
+        </item>
+        <item name="19163">
+            <label>$LOCALIZE[19163]</label>
+            <label2>Live TV</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/extras/icons/recordings.png</thumb>
+            <action>ActivateWindow(TVRecordings)</action>
+        </item>
+        <item name="19040">
+            <label>$LOCALIZE[19040]</label>
+            <label2>Live TV</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/extras/icons/timer.png</thumb>
+            <action>ActivateWindow(TVTimers)</action>
+        </item>
+        <item name="137">
+            <label>$LOCALIZE[137]</label>
+            <label2>Live TV</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/extras/icons/tv-search.png</thumb>
+            <action>ActivateWindow(TVSearch)</action>
+        </item>
+    </menu>
+    <menu name="tvhubmenu">
+        <item name="tvcategorieshub">
+            <label>$LOCALIZE[31826]</label>
+            <label2>Custom item</label2>
+            <icon>special://skin/extras/icons/clipboard.png</icon>
+            <thumb>special://skin/extras/icons/sort.png</thumb>
+            <action>ActivateWindow(2114,return)</action>
+        </item>
+        <item name="tvaurahub">
+            <label>$LOCALIZE[31827]</label>
+            <label2>Custom item</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <action>ReplaceWindow(3910,return)</action>
+        </item>
+        <item name="tvnetflixhub">
+            <label>$LOCALIZE[31828]</label>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <action>ActivateWindow(3810,return)</action>
+        </item>
+    </menu>
+    <menu name="moviehubmenu">
+        <item name="moviecategorieshub">
+            <label>$LOCALIZE[31802]</label>
+            <label2>Custom item</label2>
+            <icon>special://skin/extras/icons/clipboard.png</icon>
+            <thumb>special://skin/extras/icons/sort.png</thumb>
+            <action>ActivateWindow(2112,return)</action>
+        </item>
+        <item name="movieaurahub">
+            <label>$LOCALIZE[31803]</label>
+            <icon>special://skin/extras/icons/film.png</icon>
+            <action>ActivateWindow(3920,return)</action>
+        </item>
+        <item name="movienetflixhub">
+            <label>$LOCALIZE[31804]</label>
+            <icon>special://skin/extras/icons/film.png</icon>
+            <action>ActivateWindow(3820,return)</action>
+        </item>
+    </menu>
+    <submenu name="movies.1" type="widgets">
+        <item name="localize-31223" disabled="true">
+            <label>$LOCALIZE[31223]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>image://DefaultFolder.png/</thumb>
+            <action>Noop</action>
+        </item>
+    </submenu>
+    <submenu name="addons.1" type="widgets">
+        <item name="1037">
+            <label>$LOCALIZE[1037]</label>
+            <label2>Videos</label2>
+            <icon>special://skin/extras/icons/video-addons.png</icon>
+            <property name="widgetPath">addons://sources/video/</property>
+            <property name="widgetLabel">$LOCALIZE[1037]</property>
+            <action>ActivateWindow(Videos,"addons://sources/video/",return)</action>
+            <property name="widgetTarget">videos</property>
+        </item>
+        <item name="10001">
+            <label>$LOCALIZE[10001]</label>
+            <label2>Programs</label2>
+            <icon>special://skin/extras/icons/addons.png</icon>
+            <property name="widgetPath">addons://sources/executable/</property>
+            <property name="widgetLabel">$LOCALIZE[10001]</property>
+            <action>ActivateWindow(Programs,"addons://sources/executable/",return)</action>
+            <property name="widgetTarget">programs</property>
+        </item>
+        <item name="1038">
+            <label>$LOCALIZE[1038]</label>
+            <label2>Music</label2>
+            <icon>special://skin/extras/icons/songs.png</icon>
+            <property name="widgetPath">addons://sources/audio/</property>
+            <property name="widgetLabel">$LOCALIZE[1038]</property>
+            <action>ActivateWindow(Music,"addons://sources/audio/",return)</action>
+            <property name="widgetTarget">music</property>
+        </item>
+        <item name="1039">
+            <label>$LOCALIZE[1039]</label>
+            <label2>Pictures</label2>
+            <icon>DefaultAddonPicture.png</icon>
+            <property name="widgetPath">addons://sources/image/</property>
+            <property name="widgetLabel">$LOCALIZE[1039]</property>
+            <action>ActivateWindow(Pictures,"addons://sources/image/",return)</action>
+            <property name="widgetTarget">pictures</property>
+        </item>
+    </submenu>
+    <submenu name="addons">
+        <item name="localize-1037">
+            <label>$LOCALIZE[1037]</label>
+            <icon>special://skin/extras/icons/video-addons.png</icon>
+            <action>ActivateWindow(Videos,addons://sources/video,return)</action>
+        </item>
+        <item name="localize-1038">
+            <label>$LOCALIZE[1038]</label>
+            <icon>special://skin/extras/icons/songs.png</icon>
+            <action>ActivateWindow(Music,addons://sources/audio,return)</action>
+        </item>
+        <item name="localize-1043">
+            <label>$LOCALIZE[1043]</label>
+            <icon>special://skin/extras/icons/addons.png</icon>
+            <action>ActivateWindow(Programs,addons://sources/executable,return)</action>
+        </item>
+        <item name="localize-1039">
+            <label>$LOCALIZE[1039]</label>
+            <icon>special://skin/extras/icons/pictures.png</icon>
+            <action>ActivateWindow(Pictures,addons://sources/image,return)</action>
+        </item>
+        <item name="localize-24032">
+            <label>$LOCALIZE[24032]</label>
+            <icon>special://skin/extras/icons/database.png</icon>
+            <action>ActivateWindow(AddonBrowser,addons://user/all,return)</action>
+        </item>
+        <item name="localize-8">
+            <label>$LOCALIZE[8]</label>
+            <icon>special://skin/extras/icons/sun.png</icon>
+            <action>ActivateWindow(Weather)</action>
+        </item>
+    </submenu>
+    <submenu name="livetv">
+        <item name="localize-19023">
+            <label>$LOCALIZE[19023]</label>
+            <label2>$ADDON[script.skinshortcuts 32017]</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <action>ActivateWindow(TVChannels)</action>
+        </item>
+        <item name="22020">
+            <label>$LOCALIZE[22020]</label>
+            <label2>$ADDON[script.skinshortcuts 32017]</label2>
+            <icon>special://skin/extras/icons/tvguide.png</icon>
+            <action>ActivateWindow(TVGuide)</action>
+        </item>
+        <item name="19163">
+            <label>$LOCALIZE[19163]</label>
+            <label2>$ADDON[script.skinshortcuts 32017]</label2>
+            <icon>special://skin/extras/icons/bookmark-star.png</icon>
+            <action>ActivateWindow(TVRecordings)</action>
+        </item>
+        <item name="19040">
+            <label>$LOCALIZE[19040]</label>
+            <label2>$ADDON[script.skinshortcuts 32017]</label2>
+            <icon>special://skin/extras/icons/timer.png</icon>
+            <action>ActivateWindow(TVTimers)</action>
+        </item>
+        <item name="137">
+            <label>$LOCALIZE[137]</label>
+            <label2>$ADDON[script.skinshortcuts 32017]</label2>
+            <icon>special://skin/extras/icons/search.png</icon>
+            <action>ActivateWindow(TVSearch)</action>
+        </item>
+    </submenu>
+    <submenu name="movies">
+        <item name="moviemenuhub1">
+            <label>$LOCALIZE[31805]</label>
+            <label2>Custom item</label2>
+            <icon>special://skin/extras/icons/film.png</icon>
+            <thumb>special://skin/extras/icons/clipboard.png</thumb>
+            <action>ActivateWindow(2112,return)</action>
+        </item>
+        <item name="movienetflixhub">
+            <label>$LOCALIZE[31804]</label>
+            <icon>special://skin/extras/icons/film.png</icon>
+            <action>ActivateWindow(3820,return)</action>
+        </item>
+        <item name="movieaurahub">
+            <label>$LOCALIZE[31803]</label>
+            <icon>special://skin/extras/icons/film.png</icon>
+            <action>ActivateWindow(3920,return)</action>
+        </item>
+        <item name="aurahub2">
+            <label>$LOCALIZE[31806]</label>
+            <label2>Custom item</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/media/exuary/genres.png</thumb>
+            <action>ActivateWindow(4010,return)</action>
+        </item>
+        <item name="20386">
+            <label>$LOCALIZE[20386]</label>
+            <label2>$ADDON[script.skinshortcuts 32014]</label2>
+            <icon>DefaultRecentlyAddedMovies.png</icon>
+            <action>ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</action>
+        </item>
+        <item name="20434">
+            <label>$LOCALIZE[20434]</label>
+            <label2>$LOCALIZE[342]</label2>
+            <icon>DefaultSets.png</icon>
+            <action>ActivateWindow(Videos,videodb://movies/sets/,return)</action>
+        </item>
+        <item name="369">
+            <label>$LOCALIZE[369]</label>
+            <label2>$LOCALIZE[342]</label2>
+            <icon>DefaultMovieTitle.png</icon>
+            <action>ActivateWindow(Videos,videodb://movies/titles/,return)</action>
+        </item>
+        <item name="135">
+            <label>$LOCALIZE[135]</label>
+            <label2>$LOCALIZE[342]</label2>
+            <icon>DefaultGenre.png</icon>
+            <action>ActivateWindow(Videos,videodb://movies/genres/,return)</action>
+        </item>
+        <item name="localize-20451">
+            <label>$LOCALIZE[20451]</label>
+            <label2>$LOCALIZE[342]</label2>
+            <icon>special://skin/extras/icons/world.png</icon>
+            <action>ActivateWindow(Videos,videodb://movies/countries/,return)</action>
+        </item>
+        <item name="localize-20348">
+            <label>$LOCALIZE[20348]</label>
+            <label2>$LOCALIZE[342]</label2>
+            <icon>special://skin/extras/icons/director.png</icon>
+            <action>ActivateWindow(Videos,videodb://movies/directors/,return)</action>
+        </item>
+        <item name="562">
+            <label>$LOCALIZE[562]</label>
+            <label2>$LOCALIZE[342]</label2>
+            <icon>DefaultYear.png</icon>
+            <action>ActivateWindow(Videos,videodb://movies/years/,return)</action>
+        </item>
+        <item name="344">
+            <label>$LOCALIZE[344]</label>
+            <label2>$LOCALIZE[342]</label2>
+            <icon>DefaultActor.png</icon>
+            <action>ActivateWindow(Videos,videodb://movies/actors/,return)</action>
+        </item>
+    </submenu>
+    <submenu name="music">
+        <item name="133">
+            <label>$LOCALIZE[133]</label>
+            <label2>$ADDON[script.skinshortcuts 32019]</label2>
+            <icon>DefaultMusicArtists.png</icon>
+            <action>ActivateWindow(Music,musicdb://artists/,return)</action>
+        </item>
+        <item name="132">
+            <label>$LOCALIZE[132]</label>
+            <label2>$ADDON[script.skinshortcuts 32019]</label2>
+            <icon>DefaultMusicAlbums.png</icon>
+            <action>ActivateWindow(Music,musicdb://albums/,return)</action>
+        </item>
+        <item name="359">
+            <label>$LOCALIZE[359]</label>
+            <label2>$ADDON[script.skinshortcuts 32019]</label2>
+            <icon>special://skin/extras/icons/recentlyadded.png</icon>
+            <action>ActivateWindow(Music,musicdb://recentlyaddedalbums/,return)</action>
+        </item>
+        <item name="517">
+            <label>$LOCALIZE[517]</label>
+            <label2>$ADDON[script.skinshortcuts 32019]</label2>
+            <icon>special://skin/extras/icons/recent.png</icon>
+            <action>ActivateWindow(Music,musicdb://recentlyplayedalbums/,return)</action>
+        </item>
+        <item name="localize-10505">
+            <label>$LOCALIZE[10505]</label>
+            <label2>$ADDON[script.skinshortcuts 32019]</label2>
+            <icon>special://skin/extras/icons/top100.png</icon>
+            <action>ActivateWindow(Music,library://music/top100/top100albums.xml,return)</action>
+        </item>
+        <item name="744">
+            <label>$LOCALIZE[744]</label>
+            <label2>$ADDON[script.skinshortcuts 32019]</label2>
+            <icon>DefaultFolder.png</icon>
+            <action>ActivateWindow(Music,sources://music/,Return)</action>
+        </item>
+        <item name="15100">
+            <label>$LOCALIZE[15100]</label>
+            <label2>$ADDON[script.skinshortcuts 32019]</label2>
+            <icon>special://skin/extras/icons/database.png</icon>
+            <action>ActivateWindow(Music,musicdb://,return)</action>
+        </item>
+    </submenu>
+    <submenu name="tvshows">
+        <item name="tvcategorieshub1">
+            <label>$LOCALIZE[31829]</label>
+            <label2>Custom item</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/extras/icons/clipboard.png</thumb>
+            <action>ActivateWindow(2114,return)</action>
+        </item>
+        <item name="tvaurahub">
+            <label>$LOCALIZE[31827]</label>
+            <label2>Custom item</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/extras/icons/emby.png</thumb>
+            <action>ActivateWindow(3910,return)</action>
+        </item>
+        <item name="tvnetflixhub">
+            <label>$LOCALIZE[31828]</label>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <action>ActivateWindow(3810,return)</action>
+        </item>
+        <item name="tvgenrehub">
+            <label>$LOCALIZE[31806]</label>
+            <label2>Custom item</label2>
+            <icon>special://skin/extras/icons/tv.png</icon>
+            <thumb>special://skin/media/exuary/genres.png</thumb>
+            <action>ActivateWindow(4020,return)</action>
+        </item>
+        <item name="20387">
+            <label>$LOCALIZE[20387]</label>
+            <label2>$ADDON[script.skinshortcuts 32014]</label2>
+            <icon>DefaultRecentlyAddedEpisodes.png</icon>
+            <action>ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</action>
+        </item>
+        <item name="localize-626">
+            <label>$LOCALIZE[626]</label>
+            <label2>$ADDON[script.skinshortcuts 32014]</label2>
+            <icon>special://skin/extras/icons/recentlyadded.png</icon>
+            <thumb>special://skin/extras/icons/timer.png</thumb>
+            <action>ActivateWindow(Videos,videodb://inprogresstvshows/,return)</action>
+        </item>
+        <item name="369">
+            <label>$LOCALIZE[369]</label>
+            <label2>$LOCALIZE[20343]</label2>
+            <icon>DefaultTVShowTitle.png</icon>
+            <action>ActivateWindow(Videos,videodb://tvshows/titles/,return)</action>
+        </item>
+        <item name="localize-20388">
+            <label>$LOCALIZE[20388]</label>
+            <label2>$LOCALIZE[20343]</label2>
+            <icon>special://skin/extras/icons/musicvideo.png</icon>
+            <action>ActivateWindow(Videos,videodb://tvshows/studios/,return)</action>
+        </item>
+        <item name="135">
+            <label>$LOCALIZE[135]</label>
+            <label2>$LOCALIZE[20343]</label2>
+            <icon>DefaultGenre.png</icon>
+            <action>ActivateWindow(Videos,videodb://tvshows/genres/,return)</action>
+        </item>
+        <item name="562">
+            <label>$LOCALIZE[562]</label>
+            <label2>$LOCALIZE[20343]</label2>
+            <icon>DefaultYear.png</icon>
+            <action>ActivateWindow(Videos,videodb://tvshows/years/,return)</action>
+        </item>
+        <item name="344">
+            <label>$LOCALIZE[344]</label>
+            <label2>$LOCALIZE[20343]</label2>
+            <icon>DefaultActor.png</icon>
+            <action>ActivateWindow(Videos,videodb://tvshows/actors/,return)</action>
+        </item>
+    </submenu>
+    <submenu name="tvshows.1" type="widgets">
+        <item name="localize-31227" disabled="true">
+            <label>$LOCALIZE[31227]</label>
+            <label2>Video Add-On</label2>
+            <icon>DefaultShortcut.png</icon>
+            <thumb>image://DefaultFolder.png/</thumb>
+            <action>Noop</action>
+        </item>
+    </submenu>
+    <groupings>
+        <group name="group-1" label="$ADDON[script.skinshortcuts 32029]">
+            <shortcut name="common-20342" label="$LOCALIZE[20342]" icon="DefaultMovies.png">
+                <action>ActivateWindow(Videos,videodb://movies/titles/,return)</action>
+            </shortcut>
+            <shortcut name="common-20343" label="$LOCALIZE[20343]" icon="DefaultTVShows.png">
+                <action>ActivateWindow(Videos,videodb://tvshows/titles/,return)</action>
+            </shortcut>
+            <shortcut name="common-2" label="$LOCALIZE[2]" icon="DefaultMusicSongs.png">
+                <action>ActivateWindow(Music)</action>
+            </shortcut>
+            <shortcut name="common-1" label="$LOCALIZE[1]" icon="DefaultPicture.png">
+                <action>ActivateWindow(Pictures)</action>
+            </shortcut>
+            <shortcut name="common-19020" label="$LOCALIZE[19020]" icon="DefaultTVShows.png">
+                <action>ActivateWindow(TVChannels)</action>
+            </shortcut>
+            <shortcut name="common-19021" label="$LOCALIZE[19021]" icon="DefaultMusicSongs.png">
+                <action>ActivateWindow(RadioChannels)</action>
+            </shortcut>
+            <shortcut name="common-8" label="$LOCALIZE[8]" icon="DefaultWeather.png">
+                <action>ActivateWindow(Weather)</action>
+            </shortcut>
+            <shortcut name="common-1036" label="$LOCALIZE[1036]" icon="DefaultFavourites.png">
+                <action>ActivateWindow(FavouritesBrowser)</action>
+            </shortcut>
+            <shortcut name="common-24001" label="$LOCALIZE[24001]" icon="DefaultAddon.png">
+                <action>ActivateWindow(AddonBrowser)</action>
+            </shortcut>
+            <shortcut name="common-5" label="$LOCALIZE[5]" icon="DefaultSettings.png">
+                <action>ActivateWindow(Settings)</action>
+            </shortcut>
+            <shortcut name="shortcut-1" label="$LOCALIZE[33060]" icon="special://skin/extras/icons/power.png">
+                <action>ActivateWindow(shutdownmenu)</action>
+            </shortcut>
+            <shortcut name="shortcut-2" label="$LOCALIZE[31017]" browse="true">
+                <action>plugin://script.skin.helper.service/?action=smartshortcuts</action>
+            </shortcut>
+            <shortcut name="shortcut-3" label="$LOCALIZE[31830]" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(3730,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-4" label="$LOCALIZE[31523]" icon="special://skin/extras/icons/search.png">
+                <action>ActivateWindow(1136)</action>
+            </shortcut>
+        </group>
+        <group name="group-2" label="$LOCALIZE[31885]">
+            <shortcut name="shortcut-5" label="$LOCALIZE[31886]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(5111,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-6" label="$LOCALIZE[31887]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2112,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-7" label="Movie Netflix 1 Hub" icon="special://skin/extras/icons/film.png">
+                <action>ActivateWindow(3820,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-8" label="Movie Netflix 2 Hub" icon="special://skin/extras/icons/film.png">
+                <action>ActivateWindow(3821,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-9" label="Movie Netflix 3 Hub" icon="special://skin/extras/icons/film.png">
+                <action>ActivateWindow(3822,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-10" label="Movie Netflix 4 Hub" icon="special://skin/extras/icons/film.png">
+                <action>ActivateWindow(3823,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-11" label="Movie Netflix 5 Hub" icon="special://skin/extras/icons/film.png">
+                <action>ActivateWindow(3824,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-12" label="$LOCALIZE[31803]" icon="special://skin/extras/icons/film.png">
+                <action>ActivateWindow(3920,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-13" label="$LOCALIZE[31888]" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(4010,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-14" label="$LOCALIZE[31889]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2114,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-15" label="$LOCALIZE[31890]" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(4020,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-16" label="$LOCALIZE[31891]" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(2118,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-17" label="$LOCALIZE[31827]" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(3910,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-18" label="TV Netflix 1 Hub" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(3810,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-19" label="TV Netflix 2 Hub" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(3811,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-20" label="TV Netflix 3 Hub" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(3812,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-21" label="TV Netflix 4 Hub" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(3813,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-22" label="TV Netflix 5 Hub" icon="special://skin/extras/icons/tv.png">
+                <action>ActivateWindow(3814,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-23" label="$LOCALIZE[31523]" icon="special://skin/extras/icons/search.png">
+                <action>ActivateWindow(1136)</action>
+            </shortcut>
+            <shortcut name="shortcut-24" label="$LOCALIZE[31892]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2111,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-25" label="$LOCALIZE[31893]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2113,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-26" label="$LOCALIZE[31894]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2115,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-27" label="$LOCALIZE[31895]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2116,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-28" label="$LOCALIZE[31896]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2117,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-29" label="$LOCALIZE[31897]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2120,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-30" label="$LOCALIZE[31898]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2121,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-31" label="$LOCALIZE[31899]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2122,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-32" label="$LOCALIZE[31900]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(2123,return)</action>
+            </shortcut>
+        </group>
+        <group name="group-3" label="$LOCALIZE[31901]">
+            <shortcut name="shortcut-33" label="$LOCALIZE[31902]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(1101,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-34" label="$LOCALIZE[31903]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(1102,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-35" label="$LOCALIZE[31904]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(1103,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-36" label="$LOCALIZE[31905]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(1104,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-37" label="$LOCALIZE[31906]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(1105,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-38" label="$LOCALIZE[31907]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(1106,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-39" label="$LOCALIZE[31908]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(1107,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-40" label="$LOCALIZE[31897]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(3110,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-41" label="$LOCALIZE[31898]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(3111,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-42" label="$LOCALIZE[31899]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(3112,return)</action>
+            </shortcut>
+            <shortcut name="shortcut-43" label="$LOCALIZE[31900]" icon="special://skin/extras/icons/clipboard.png">
+                <action>ActivateWindow(3113,return)</action>
+            </shortcut>
+        </group>
+        <group name="group-4" label="$ADDON[script.skinshortcuts 32030]">
+            <content source="nodes" target="video"/>
+            <group name="group-5" label="$ADDON[script.skinshortcuts 32040]">
+                <content source="playlists" target="video"/>
+            </group>
+            <group name="group-6" label="$ADDON[script.skinshortcuts 32010]">
+                <shortcut name="shortcut-44" label="$LOCALIZE[31909]" icon="DefaultAddonVideo.png">
+                    <action>ActivateWindow(Videos,Addons,return)</action>
+                </shortcut>
+                <content source="addons" target="video"/>
+            </group>
+            <group name="group-7" label="$ADDON[script.skinshortcuts 32075]">
+                <content source="sources" target="video"/>
+            </group>
+        </group>
+        <group name="group-8" label="$ADDON[script.skinshortcuts 32031]">
+            <content source="nodes" target="music"/>
+            <group name="group-9" label="$ADDON[script.skinshortcuts 32040]">
+                <content source="playlists" target="music"/>
+            </group>
+            <group name="group-10" label="$ADDON[script.skinshortcuts 32011]">
+                <shortcut name="shortcut-45" label="$LOCALIZE[1038]" icon="DefaultAddonMusic.png">
+                    <action>ActivateWindow(MusicLibrary,Addons,return)</action>
+                </shortcut>
+                <content source="addons" target="audio"/>
+            </group>
+            <group name="group-11" label="$ADDON[script.skinshortcuts 32075]">
+                <content source="sources" target="music"/>
+            </group>
+        </group>
+        <group name="group-12" label="$ADDON[script.skinshortcuts 32017]" visible="PVR.HasTVChannels">
+            <content source="pvr" target="tv"/>
+            <group name="group-13" label="$LOCALIZE[19023]">
+                <content source="pvr" target="tv"/>
+            </group>
+        </group>
+        <group name="group-14" label="$ADDON[script.skinshortcuts 32087]" visible="PVR.HasRadioChannels">
+            <content source="pvr" target="radio"/>
+            <group name="group-15" label="$LOCALIZE[19024]">
+                <content source="pvr" target="radio"/>
+            </group>
+        </group>
+        <group name="group-16" label="$ADDON[script.skinshortcuts 32020]">
+            <content source="sources" target="pictures"/>
+        </group>
+        <group name="group-17" label="$ADDON[script.skinshortcuts 32007]">
+            <group name="group-18" label="$ADDON[script.skinshortcuts 32009]">
+                <shortcut name="shortcut-46" label="$LOCALIZE[31680]" icon="DefaultAddonProgram.png">
+                    <action>ActivateWindow(Programs,Addons,return)</action>
+                </shortcut>
+                <content source="addons" target="programs"/>
+            </group>
+            <group name="group-19" label="$ADDON[script.skinshortcuts 32010]">
+                <shortcut name="shortcut-47" label="$LOCALIZE[31909]" icon="DefaultAddonVideo.png">
+                    <action>ActivateWindow(Videos,Addons,return)</action>
+                </shortcut>
+                <content source="addons" target="video"/>
+            </group>
+            <group name="group-20" label="$ADDON[script.skinshortcuts 32011]">
+                <shortcut name="shortcut-48" label="$LOCALIZE[1038]" icon="DefaultAddonMusic.png">
+                    <action>ActivateWindow(MusicLibrary,Addons,return)</action>
+                </shortcut>
+                <content source="addons" target="audio"/>
+            </group>
+            <group name="group-21" label="$ADDON[script.skinshortcuts 32012]">
+                <shortcut name="shortcut-49" label="$LOCALIZE[1039]" icon="DefaultAddonPicture.png">
+                    <action>ActivateWindow(Pictures,Addons,return)</action>
+                </shortcut>
+                <content source="addons" target="image"/>
+            </group>
+        </group>
+        <group name="group-22" label="$ADDON[script.skinshortcuts 32006]">
+            <content source="favourites"/>
+        </group>
+        <group name="group-23" label="$LOCALIZE[10004]">
+            <content source="settings"/>
+        </group>
+        <group name="group-24" label="$ADDON[script.skinshortcuts 32054]">
+            <content source="commands"/>
+        </group>
+    </groupings>
+    <icons>
+        <source label="Skin icons">special://skin/extras/icons/</source>
+        <source label="Browse…">browse</source>
+    </icons>
+    <contextmenu enableOn="211">true</contextmenu>
+    <overrides>
+        <action replace="ActivateWindow(favourites)">ActivateWindow(FavouritesBrowser)</action>
+    </overrides>
+    <dialogs>
+        <subdialog buttonID="800" menu="{item}.1"/>
+    </dialogs>
+</menus>

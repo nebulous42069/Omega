@@ -206,7 +206,7 @@ Use this to quickly and easily organize your Favourites.
         <fanart>fanart.jpg</fanart>
     </assets>
   </extension>
-</addon><addon id="plugin.program.autowidget" name="AutoWidget" version="3.7.1" provider-name="drinfernoo">
+</addon><addon id="plugin.program.autowidget" name="AutoWidget" version="3.7.1.6" provider-name="drinfernoo">
     <requires>
         <import addon="script.module.pil" />
         <import addon="script.module.six" />
@@ -1764,11 +1764,14 @@ v0.2.3
             <fanart>fanart.jpg</fanart>
         </assets>
     </extension>
-</addon><addon id="skin.auraflix" version="2.1.12" name="[B][COLOR gold]DiggzFlix[/COLOR][/B]   (Mid Power) (NO MOUSE/TOUCH)" provider-name="skyfsza,inb4after,SerpentDrago">
+</addon><addon id="skin.auraflix" version="2.1.156" name="[B][COLOR gold]DiggzFlix[/COLOR][/B](NO MOUSE/TOUCH)" provider-name="skyfsza,inb4after,SerpentDrago,Diggz">
     <requires>
-        <import addon="xbmc.gui" version="5.17.0" />
+        <import addon="xbmc.python" version="3.0.2" />
+        <import addon="xbmc.gui" version="5.18.0" />
         <import addon="script.skin.helper.service" version="1.1.24" />
-        <import addon="script.skinshortcuts" version="1.0.20" />
+        <import addon="script.diggzportal" version="10.24.57" optional="true" />
+        <import addon="script.skinshortcuts" version="3.0.6" />
+        <import addon="script.skinvariables" version="2.2.3" optional="true" />
         <import addon="script.image.resource.select" version="0.0.5" />
         <import addon="plugin.video.themoviedb.helper" version="4.3.7" />
         <import addon="plugin.video.imdb.trailers" version="2.1.22" />
@@ -1781,21 +1784,49 @@ v0.2.3
         <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i" />
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en">Matrix / Kodi 19 Version of Auramod </summary>
-        <description lang="en">AuraMod is a Heavily Modified version of Aura by jurialmunkey. Combining parts and code of Aura,AZ2,Titan bingie, and many other skins  Credit to all those Devs for without them this would not be possible [COLOR cyan]Mods to Aura by skyfsza,inb4after,SerpentDrago[/COLOR]</description>
+        <summary lang="en">DiggzFlix for Kodi 22 Piers </summary>
+        <description lang="en">DiggzFlix is a Heavily Modified version of Aura by jurialmunkey. Combining parts and code of Aura,AZ2,Titan bingie, and many other skins  Credit to all those Devs for without them this would not be possible [COLOR cyan]Mods to Aura by skyfsza,inb4after,SerpentDrago[/COLOR]</description>
         <platform>all</platform>
         <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
-        <source>https://github.com/SerpentDrago/skin.auraflix</source>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
-            <screenshot>resources/screenshot-01.jpg</screenshot>
-            <screenshot>resources/screenshot-02.jpg</screenshot>
-            <screenshot>resources/screenshot-03.jpg</screenshot>
-            <screenshot>resources/screenshot-04.jpg</screenshot>
-            <screenshot>resources/screenshot-05.jpg</screenshot>
         </assets>
         <news>
+            v2.1.71
+            -Use the theme accent for Settings row headings
+            v2.1.70
+            -Focus the first row from the horizontal Home menu
+            v2.1.69
+            -Share the four-row Settings layout with the Home widget
+            v2.1.68
+            -Add an editable blank top row to Settings
+            v2.1.67
+            -Accept physical keyboard input in search
+            v2.1.66
+            -Clear search on exit and route YouTube actions through TMDbM Trailers
+            v2.1.65
+            -Update search results as you type in the on-screen keyboard
+            v2.1.64
+            -Dim Home behind list popups
+            v2.1.63
+            -Use the Spotlight border on list popups
+            v2.1.62
+            -Match list popups to the full Spotlight frame
+            v2.1.61
+            -Match list popup width to Spotlight and fit eight square shortcuts per row
+            v2.1.60
+            -Use square shortcut tiles in list popups and fix the Live TV List 1 window ID
+            v2.1.59
+            -Track the first focused widget in the Movie Categories hub
+            v2.1.58
+            -Stretch progress inside the frame and handle initial widget focus
+            v2.1.57
+            -Inset the widget progress bar and dim its track
+            v2.1.56
+            -Show playback progress beneath widget artwork
+            v2.1.55
+            -Show keywords or genres on focused Landscape Poster cards
             v1.1.9
             -Fix Aura Home horizontal menu layout
             -Fix conditional spacers when horizontal menu enabled

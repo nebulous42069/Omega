@@ -9,6 +9,10 @@
 		<setting label="$ADDON[plugin.program.autowidget 30114]" type="bool" id="widgets.hide_duplicates" default="true" />
 		<setting label="$ADDON[plugin.program.autowidget 30115]" subsetting="true" type="bool" id="widgets.prefer_episodes" default="true" enable="eq(-1,true)" />
         
+        <setting label="$ADDON[plugin.program.autowidget 30167]" type="bool" id="widgets.shuffle_merged" default="false" />
+
+        <setting label="$ADDON[plugin.program.autowidget 30168]" type="slider" id="cache.minimum_hours" default="0" range="0,1,168" option="float" />
+
         <!-- Path Service -->
         <setting label="$ADDON[plugin.program.autowidget 30001]" type="lsep" />
         <setting label="$ADDON[plugin.program.autowidget 30025]" type="enum" id="service.refresh_enabled" default="0" lvalues="30062|30063|30064" />
@@ -50,9 +54,9 @@
         
         <!-- Backup/Restore -->
         <setting label="$ADDON[plugin.program.autowidget 30066]" type="lsep" />
-        <setting label="$ADDON[plugin.program.autowidget 30067]" type="action" id="backup.location" action="RunPlugin(plugin://plugin.program.autowidget/?mode=backup&action=location)" default="special://profile/plugin.program.autowidget/backups/" />
-        <setting label="$ADDON[plugin.program.autowidget 30068]" type="action" action="RunPlugin(plugin://plugin.program.autowidget/?mode=backup&action=backup)" option="close" />
-        <setting label="$ADDON[plugin.program.autowidget 30069]" type="action" action="RunPlugin(plugin://plugin.program.autowidget/?mode=backup&action=restore)" option="close" />
+        <setting label="$ADDON[plugin.program.autowidget 30067]" type="action" id="backup.location" action="RunPlugin(plugin://plugin.program.autowidget/?mode=backup&amp;action=location)" default="special://profile/plugin.program.autowidget/backups/" />
+        <setting label="$ADDON[plugin.program.autowidget 30068]" type="action" action="RunPlugin(plugin://plugin.program.autowidget/?mode=backup&amp;action=backup)" option="close" />
+        <setting label="$ADDON[plugin.program.autowidget 30069]" type="action" action="RunPlugin(plugin://plugin.program.autowidget/?mode=backup&amp;action=restore)" option="close" />
     </category>
 </settings>
 

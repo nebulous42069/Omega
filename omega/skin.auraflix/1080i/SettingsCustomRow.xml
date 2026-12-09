@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <!-- Edit the heading and each tile's label, icon and action for Settings and Home. -->
+  <include name="Settings_CustomRow">
+    <control type="group">
+        <left>50</left>
+        <top>50</top>
+        <control type="label">
+            <left>20</left>
+            <top>20</top>
+            <width>450</width>
+            <height>20</height>
+            <label>DiggzFlix Settings</label>
+            <font>font_tiny_bold</font>
+            <textcolor>$VAR[ColorHighlight]</textcolor>
+        </control>
+        <control type="list" id="9003">
+            <top>49</top>
+            <width>1880</width>
+            <height>190</height>
+            <orientation>horizontal</orientation>
+            <scrolltime>0</scrolltime>
+            <onup>300</onup>
+            <onleft condition="Window.IsVisible(Home)">300</onleft>
+            <onback condition="Window.IsVisible(Home)">300</onback>
+            <ondown>Control.SetFocus(9000,$INFO[Container(9003).Position])</ondown>
+            <include content="Settings_CompactLayouts">
+                <param name="listId" value="9003" />
+            </include>
+            <content>
+                <item>
+                    <label>DiggzFlix Setup</label>
+                    <icon>special://home/addons/resource.images.skinicons.wide/resources/xenonsetup.png</icon>
+                    <onclick>RunScript(special://skin/resources/scripts/xenon_setup.py)</onclick>
+                </item>
+                <item>
+                    <label>Switch Flavor</label>
+                    <icon>special://home/addons/resource.images.skinicons.wide/resources/icons/switch-flavor.png</icon>
+                    <onclick>RunScript(special://skin/resources/scripts/xenon_setup.py,choose-flavor)</onclick>
+                </item>
+                <item>
+                    <label>Account Manager</label>
+                    <icon>special://home/addons/resource.images.skinicons.wide/resources/icons/diggzam.png</icon>
+                    <onclick>RunAddon("script.module.authorizediggz")</onclick>
+                </item>
+                <item>
+                    <label>Kodi Favorites Sync</label>
+                    <icon>special://home/addons/resource.images.skinicons.wide/resources/icons/favoritessync.png</icon>
+                    <onclick>Addon.OpenSettings(service.kodi.favourites.sync)</onclick>
+                </item>
+                <item>
+                    <label>Chef Wizard</label>
+                    <icon>special://home/addons/resource.images.skinicons.wide/resources/icons/chef.png</icon>
+                    <onclick>ActivateWindow(Programs,"plugin://plugin.program.chef21",return)</onclick>
+                </item>
+                <item>
+                    <label>Diggz Simple Clean</label>
+                    <icon>special://home/addons/resource.images.skinicons.wide/resources/icons/clean.png</icon>
+                    <onclick>RunAddOn(script.simpleclean)</onclick>
+                </item>
+                <item>
+                    <label>Advanced Settings</label>
+                    <icon>special://home/addons/resource.images.skinicons.wide/resources/icons/advanced.png</icon>
+                    <onclick>PlayMedia("plugin://plugin.program.chef21/?url=&amp;mode=29&amp;name=%5BB%5D%5BCOLOR+snow%5DAdvanced+Settings+K21%5B%2FCOLOR%5D%5B%2FB%5D&amp;icon=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.program.chef21%5Cresources%5Cicon.png&amp;fanart=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.program.chef21%5Cresources%5Cfanart.jpg&amp;description=%5BB%5D%5BCOLOR+snow%5DA+list+of+presets+to+set+the+cache+size+based+on+your+device%27s+RAM+size.%5B%2FCOLOR%5D%5B%2FB%5D&amp;name2=&amp;version=&amp;kodi=")</onclick>
+                </item>
+                <item>
+                    <label>Add Shutdown timer</label>
+                    <icon>special://home/addons/resource.images.skinicons.wide/resources/icons/add-timer.png</icon>
+                    <onclick>AlarmClock(shutdowntimer,XBMC.Shutdown())</onclick>
+                </item>
+                <item>
+                    <label>Cancel timer</label>
+                    <icon>special://home/addons/resource.images.skinicons.wide/resources/icons/cancel-timer.png</icon>
+                    <onclick>CancelAlarm(shutdowntimer)</onclick>
+                </item>
+            </content>
+        </control>
+    </control>
+  </include>
+</includes>

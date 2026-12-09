@@ -15,6 +15,7 @@ import six
 
 from resources.lib import manage
 from resources.lib.common import settings
+from resources.lib.common import settings
 from resources.lib.common import utils
 
 _addon_data = settings.get_addon_info("profile")
@@ -172,6 +173,7 @@ def cache_expiry(path, widget_id, add=None, background=True):
     if widget_id not in widgets:
         widgets.append(widget_id)
 
+    minimum_age = 3600 * settings.get_setting_float("cache.minimum_hours")
     expiry = time.time() - 20
     contents = None
     changed = True
@@ -200,7 +202,7 @@ def cache_expiry(path, widget_id, add=None, background=True):
             # expiry = history[-1][0] + DEFAULT_CACHE_TIME
             pred_dur = predict_update_frequency(history)
             expiry = (
-                history[-1][0] + pred_dur * 0.75
+                history[-1][0] + max(minimum_age, pred_dur * 0.75)
             )  # less than prediction to ensure pred keeps up to date
             result = "Wrote"
     else:
@@ -224,7 +226,9 @@ def cache_expiry(path, widget_id, add=None, background=True):
             else:
                 size = len(json.dumps(contents))
                 if history:
-                    expiry = history[-1][0] + predict_update_frequency(history)
+                    expiry = history[-1][0] + max(
+                        minimum_age, predict_update_frequency(history)
+                    )
 
                 #                queue_len = len(list(iter_queue()))
                 if expiry > time.time():

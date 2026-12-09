@@ -8,7 +8,7 @@
         <definition>
             <control type="group">
                 <visible>[Window.IsVisible(VideoFullScreen.xml) + VideoPlayer.Content(musicvideos)] | !Window.IsVisible(VideoFullScreen.xml)</visible>
-                <visible>Window.IsVisible(musicosd) | Player.ShowInfo | [Window.IsVisible(VideoFullScreen.xml) + [!String.IsEmpty(Window(Home).Property(OSDInfo)) | Player.Caching | Player.Seeking | Player.DisplayAfterSeek | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(videoosd) | Window.IsActive(DialogFullScreenInfo.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | [!Skin.HasSetting(DisableMusicVideoAutoInfo) + [Integer.IsEqual(Player.Time(hh),0) + Integer.IsEqual(Player.Time(mm),0) + Integer.IsGreater(Player.Time(ss),5) + Integer.IsLess(Player.Time(ss),15)] | [Integer.IsEqual(Player.TimeRemaining(hh),0) + Integer.IsEqual(Player.TimeRemaining(mm),0) + Integer.IsGreater(Player.TimeRemaining(ss),5) + Integer.IsLess(Player.TimeRemaining(ss),15)]]]]</visible>
+                <visible>Window.IsVisible(musicosd) | Player.ShowInfo | [Window.IsVisible(VideoFullScreen.xml) + [!String.IsEmpty(Window(Home).Property(OSDInfo)) | Player.Caching | Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(videoosd) | Window.IsActive(DialogFullScreenInfo.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | [!Skin.HasSetting(DisableMusicVideoAutoInfo) + [Integer.IsEqual(Player.Time(hh),0) + Integer.IsEqual(Player.Time(mm),0) + Integer.IsGreater(Player.Time(ss),5) + Integer.IsLess(Player.Time(ss),15)] | [Integer.IsEqual(Player.TimeRemaining(hh),0) + Integer.IsEqual(Player.TimeRemaining(mm),0) + Integer.IsGreater(Player.TimeRemaining(ss),5) + Integer.IsLess(Player.TimeRemaining(ss),15)]]]]</visible>
                 <animation effect="fade" start="0" end="100" time="300">VisibleChange</animation>
 
                 <control type="image">
@@ -16,7 +16,7 @@
                     <texture>common/vignette.png</texture>
                 </control>
                 <control type="group">
-                    <visible>Window.IsVisible(musicosd) | Player.ShowInfo | [Window.IsVisible(VideoFullScreen.xml) + [!String.IsEmpty(Window(Home).Property(OSDInfo)) | Player.Caching | Player.Seeking | Player.DisplayAfterSeek | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(videoosd) | Window.IsActive(DialogFullScreenInfo.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | [!Skin.HasSetting(DisableMusicVideoAutoInfo) + [Integer.IsEqual(Player.Time(hh),0) + Integer.IsEqual(Player.Time(mm),0) + Integer.IsGreater(Player.Time(ss),5) + Integer.IsLess(Player.Time(ss),15)] | [Integer.IsEqual(Player.TimeRemaining(hh),0) + Integer.IsEqual(Player.TimeRemaining(mm),0) + Integer.IsGreater(Player.TimeRemaining(ss),5) + Integer.IsLess(Player.TimeRemaining(ss),15)]]]]</visible>
+                    <visible>Window.IsVisible(musicosd) | Player.ShowInfo | [Window.IsVisible(VideoFullScreen.xml) + [!String.IsEmpty(Window(Home).Property(OSDInfo)) | Player.Caching | Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(videoosd) | Window.IsActive(DialogFullScreenInfo.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | [!Skin.HasSetting(DisableMusicVideoAutoInfo) + [Integer.IsEqual(Player.Time(hh),0) + Integer.IsEqual(Player.Time(mm),0) + Integer.IsGreater(Player.Time(ss),5) + Integer.IsLess(Player.Time(ss),15)] | [Integer.IsEqual(Player.TimeRemaining(hh),0) + Integer.IsEqual(Player.TimeRemaining(mm),0) + Integer.IsGreater(Player.TimeRemaining(ss),5) + Integer.IsLess(Player.TimeRemaining(ss),15)]]]]</visible>
                     <animation effect="fade" start="0" end="100" time="300">VisibleChange</animation>
                     <include>Animation_FadeIn</include>
                     <include>Animation_FadeOut</include>
@@ -205,9 +205,9 @@
         <control type="group">
             <visible>!VideoPlayer.Content(musicvideos)</visible>
             <visible>!Window.IsVisible(VideoOSDBookmarks.xml)</visible>
-            <visible>!String.IsEmpty(Window(Home).Property(OSDInfo)) | Player.Caching | Player.Seeking | Player.DisplayAfterSeek | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(musicosd) | Window.IsActive(videoosd) | Window.IsActive(DialogFullScreenInfo.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | !String.IsEmpty(Player.SeekNumeric)</visible>
+            <visible>!String.IsEmpty(Window(Home).Property(OSDInfo)) | Player.Caching | Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(musicosd) | Window.IsActive(videoosd) | Window.IsActive(DialogFullScreenInfo.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | !String.IsEmpty(Player.SeekNumeric)</visible>
             <animation effect="fade" start="0" end="100" time="300">VisibleChange</animation>
-            <animation effect="fade" start="0" end="100" time="300" condition="![Player.Seeking | Player.DisplayAfterSeek | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(musicosd) | Window.IsActive(videoosd) | Window.IsActive(DialogFullScreenInfo.xml)]">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" time="300" condition="![Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(musicosd) | Window.IsActive(videoosd) | Window.IsActive(DialogFullScreenInfo.xml)]">WindowOpen</animation>
             <control type="image">
                 <height>400</height>
                 <bottom>0</bottom>
@@ -379,14 +379,14 @@
         <control type="togglebutton" id="11">
             <centertop>50%</centertop>
             <description>Skip Back</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/record.png</texturefocus>
+            <texturefocus>auraflix-osd/record.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/record.png</texturenofocus>
             <usealttexture>PVR.IsRecordingPlayingChannel</usealttexture>
-            <alttexturefocus colordiffuse="$VAR[ColorHighlight]">osd/record-on.png</alttexturefocus>
+            <alttexturefocus>auraflix-osd/record-on.png</alttexturefocus>
             <alttexturenofocus colordiffuse="main_fg_70">osd/record-on.png</alttexturenofocus>
             <onclick>PVR.ToggleRecordPlayingChannel</onclick>
             <enable>PVR.CanRecordPlayingChannel</enable>
@@ -400,11 +400,11 @@
         <control type="button" id="12">
             <centertop>50%</centertop>
             <description>Skip Back</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]" flipx="true">osd/next.png</texturefocus>
+            <texturefocus>auraflix-osd/next-back.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70" flipx="true">osd/next.png</texturenofocus>
             <onclick>PlayerControl(Previous)</onclick>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
@@ -415,11 +415,11 @@
         <control type="button" id="13">
             <centertop>50%</centertop>
             <description>Rewind</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]" flipx="true">osd/ff.png</texturefocus>
+            <texturefocus>auraflix-osd/ff-back.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70" flipx="true">osd/ff.png</texturenofocus>
             <onclick>PlayerControl(Rewind)</onclick>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
@@ -430,15 +430,15 @@
         <control type="togglebutton" id="14">
             <centertop>50%</centertop>
             <description>Play/Pause</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <altlabel></altlabel>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/pause.png</texturefocus>
+            <texturefocus>auraflix-osd/pause.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/pause.png</texturenofocus>
             <usealttexture>Player.Paused | Player.Forwarding | Player.Rewinding</usealttexture>
-            <alttexturefocus colordiffuse="$VAR[ColorHighlight]">osd/play.png</alttexturefocus>
+            <alttexturefocus>auraflix-osd/play.png</alttexturefocus>
             <alttexturenofocus colordiffuse="main_fg_70">osd/play.png</alttexturenofocus>
             <onclick>PlayerControl(Play)</onclick>
             <visible>Player.PauseEnabled</visible>
@@ -451,11 +451,11 @@
         <control type="button" id="15">
             <centertop>50%</centertop>
             <description>Stop</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/stop.png</texturefocus>
+            <texturefocus>auraflix-osd/stop.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/stop.png</texturenofocus>
             <onclick>PlayerControl(Stop)</onclick>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
@@ -466,11 +466,11 @@
         <control type="button" id="16">
             <centertop>50%</centertop>
             <description>Fast Forward</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/ff.png</texturefocus>
+            <texturefocus>auraflix-osd/ff.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/ff.png</texturenofocus>
             <onclick>PlayerControl(Forward)</onclick>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
@@ -481,11 +481,11 @@
         <control type="button" id="17">
             <centertop>50%</centertop>
             <description>Next</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/next.png</texturefocus>
+            <texturefocus>auraflix-osd/next.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/next.png</texturenofocus>
             <onclick>PlayerControl(Next)</onclick>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
@@ -495,16 +495,16 @@
         <control type="button" id="18">
             <centertop>50%</centertop>
             <description>Subs</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label>$VAR[Label_OSD_SubtitlesLanguage]</label>
             <font>font_osd_lang</font>
-            <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
+            <focusedcolor>white</focusedcolor>
             <shadowcolor>Shadow</shadowcolor>
             <align>right</align>
             <aligny>top</aligny>
             <textoffsetx>0</textoffsetx>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/subs.png</texturefocus>
+            <texturefocus>auraflix-osd/subs.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/subs.png</texturenofocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
@@ -520,17 +520,17 @@
         <control type="button" id="10018">
             <centertop>50%</centertop>
             <description>Audio</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label>$INFO[VideoPlayer.AudioLanguage,[UPPERCASE],[/UPPERCASE]]</label>
             <textcolor>panel_fg_70</textcolor>
-            <focusedcolor>$VAR[ColorHighlight]</focusedcolor>
+            <focusedcolor>white</focusedcolor>
             <shadowcolor>Shadow</shadowcolor>
             <font>font_osd_lang</font>
             <align>right</align>
             <aligny>top</aligny>
             <textoffsetx>0</textoffsetx>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/audio-settings.png</texturefocus>
+            <texturefocus>auraflix-osd/audio-settings.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/audio-settings.png</texturenofocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
@@ -546,13 +546,13 @@
             <usealttexture>Control.HasFocus(20) | Control.HasFocus(21) | Control.HasFocus(22)</usealttexture>
             <centertop>50%</centertop>
             <description>Repeat</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <alttexturefocus colordiffuse="$VAR[ColorHighlight]">osd/repeat-off.png</alttexturefocus>
+            <alttexturefocus>auraflix-osd/repeat-off.png</alttexturefocus>
             <alttexturenofocus colordiffuse="$VAR[ColorHighlight]">osd/repeat-off.png</alttexturenofocus>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/repeat-off.png</texturefocus>
+            <texturefocus>auraflix-osd/repeat-off.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/repeat-off.png</texturenofocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
@@ -565,13 +565,13 @@
             <usealttexture>Control.HasFocus(20) | Control.HasFocus(21) | Control.HasFocus(22)</usealttexture>
             <centertop>50%</centertop>
             <description>Repeat</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <alttexturefocus colordiffuse="$VAR[ColorHighlight]">osd/repeat-one.png</alttexturefocus>
+            <alttexturefocus>auraflix-osd/repeat-one.png</alttexturefocus>
             <alttexturenofocus colordiffuse="$VAR[ColorHighlight]">osd/repeat-one.png</alttexturenofocus>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/repeat-one.png</texturefocus>
+            <texturefocus>auraflix-osd/repeat-one.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/repeat-one.png</texturenofocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
@@ -584,13 +584,13 @@
             <usealttexture>Control.HasFocus(20) | Control.HasFocus(21) | Control.HasFocus(22)</usealttexture>
             <centertop>50%</centertop>
             <description>Repeat</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <alttexturefocus colordiffuse="$VAR[ColorHighlight]">osd/repeat-all.png</alttexturefocus>
+            <alttexturefocus>auraflix-osd/repeat-all.png</alttexturefocus>
             <alttexturenofocus colordiffuse="$VAR[ColorHighlight]">osd/repeat-all.png</alttexturenofocus>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/repeat-all.png</texturefocus>
+            <texturefocus>auraflix-osd/repeat-all.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/repeat-all.png</texturenofocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
@@ -602,14 +602,14 @@
         <control type="togglebutton" id="23">
             <centertop>50%</centertop>
             <description>Shuffle</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
             <usealttexture>Playlist.IsRandom</usealttexture>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/shuffle.png</texturefocus>
+            <texturefocus>auraflix-osd/shuffle.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/shuffle.png</texturenofocus>
-            <alttexturefocus colordiffuse="$VAR[ColorHighlight]">osd/shuffle-on.png</alttexturefocus>
+            <alttexturefocus>auraflix-osd/shuffle-on.png</alttexturefocus>
             <alttexturenofocus colordiffuse="main_fg_70">osd/shuffle-on.png</alttexturenofocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
@@ -620,11 +620,11 @@
         <control type="button" id="24">
             <centertop>50%</centertop>
             <description>Playlist</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist.png</texturefocus>
+            <texturefocus>auraflix-osd/playlist.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/playlist.png</texturenofocus>
             <onclick>Close</onclick>
             <onclick>ActivateWindow(musicplaylist)</onclick>
@@ -636,11 +636,11 @@
         <control type="button" id="25">
             <centertop>50%</centertop>
             <description>Settings</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/settings.png</texturefocus>
+            <texturefocus>auraflix-osd/settings.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/settings.png</texturenofocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
@@ -651,11 +651,11 @@
         <control type="button" id="40">
             <centertop>50%</centertop>
             <description>Settings</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/audio-settings.png</texturefocus>
+            <texturefocus>auraflix-osd/audio-settings.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/audio-settings.png</texturenofocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
@@ -665,11 +665,11 @@
         <control type="button" id="41">
             <centertop>50%</centertop>
             <description>Settings</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/video-settings.png</texturefocus>
+            <texturefocus>auraflix-osd/video-settings.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/video-settings.png</texturenofocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
@@ -679,11 +679,11 @@
         <control type="button" id="26">
             <centertop>50%</centertop>
             <description>EPG</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/tvguide.png</texturefocus>
+            <texturefocus>auraflix-osd/tvguide.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/tvguide.png</texturenofocus>
             <onclick>Close</onclick>
             <onclick>ActivateWindow(tvguide,,return)</onclick>
@@ -696,11 +696,11 @@
         <control type="button" id="44">
             <centertop>50%</centertop>
             <description>Channels</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">special://skin/extras/icons/livetv.png</texturefocus>
+            <texturefocus>auraflix-osd/livetv.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">special://skin/extras/icons/livetv.png</texturenofocus>
             <onclick>Close</onclick>
             <onclick>ActivateWindow(pvrosdchannels,,return)</onclick>
@@ -714,11 +714,11 @@
         <control type="button" id="35">
             <centertop>50%</centertop>
             <description>EPG</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist.png</texturefocus>
+            <texturefocus>auraflix-osd/playlist.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/playlist.png</texturenofocus>
             <onclick>Close</onclick>
             <onclick>ActivateWindow(videoplaylist)</onclick>
@@ -728,11 +728,11 @@
        <control type="button" id="33">
             <centertop>50%</centertop>
             <description>extrainfo</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">netflix/director.png</texturefocus>
+            <texturefocus>auraflix-osd/director.png</texturefocus>
             <texturenofocus colordiffuse="panel_fg_70">netflix/director.png</texturenofocus>
             <onclick>SetProperty(OSDExtendedInfo,1,Home)</onclick>
             
@@ -755,11 +755,11 @@
         <control type="button" id="34">
             <centertop>50%</centertop>
             <description>extrainfo</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/actors.png</texturefocus>
+            <texturefocus>auraflix-osd/actors.png</texturefocus>
             <texturenofocus colordiffuse="panel_fg_70">osd/actors.png</texturenofocus>
             <onclick condition="String.IsEmpty(Window(Home).Property(OSDInfo))">SetProperty(OSDInfo,1,Home)</onclick>
             <onclick>ActivateWindow(1122)</onclick>
@@ -769,11 +769,11 @@
         <control type="button" id="31">
             <centertop>50%</centertop>
             <description>3d</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/3d.png</texturefocus>
+            <texturefocus>auraflix-osd/3d.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/3d.png</texturenofocus>
             <onclick>StereoMode</onclick>
             <visible>VideoPlayer.IsStereoscopic</visible>
@@ -786,22 +786,22 @@
         <control type="button" id="32">
             <centertop>50%</centertop>
             <description>extrainfo</description>
-            <width>48</width>
-            <height>48</height>
+            <width>52</width>
+            <height>52</height>
             <label/>
             <font/>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/info.png</texturefocus>
+            <texturefocus>auraflix-osd/info.png</texturefocus>
             <texturenofocus colordiffuse="main_fg_70">osd/info.png</texturenofocus>
             <onclick condition="!Player.Paused + !Skin.HasSetting(DontPauseOSD)">SetProperty(OSDExtendedInfo,1,Home)</onclick>
             <onclick condition="!Player.Paused + !Skin.HasSetting(DontPauseOSD)">Pause</onclick>
-            <onclick condition="VideoPlayer.Content(movies)">RunScript(script.extendedinfo,info=extendedinfo,dbid=$INFO[VideoPlayer.DBID],imdb_id=$INFO[VideoPlayer.IMDBNumber],name=$INFO[VideoPlayer.Title],year=$INFO[VideoPlayer.Year])</onclick>
-            <onclick condition="VideoPlayer.Content(episodes)">RunScript(script.extendedinfo,info=extendedtvinfo,dbid=$INFO[VideoPlayer.DBID],name=$INFO[VideoPlayer.TvShowTitle],year=$INFO[VideoPlayer.Year])</onclick>
+            <onclick condition="VideoPlayer.Content(movies)">RunScript(script.diggzportal,info=diggzportal,imdb_id=$INFO[VideoPlayer.IMDBNumber],&quot;name=$INFO[VideoPlayer.Title]&quot;,year=$INFO[VideoPlayer.Year])</onclick>
+            <onclick condition="VideoPlayer.Content(episodes)">RunScript(script.diggzportal,info=diggzportaltvinfo,&quot;name=$INFO[VideoPlayer.TvShowTitle]&quot;)</onclick>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo)) + Player.Paused">Play</onfocus>
             <onfocus condition="!String.IsEmpty(Window(Home).Property(OSDExtendedInfo))">ClearProperty(OSDExtendedInfo,Home)</onfocus>
             <onfocus>ClearProperty(OSD_Menu,Home)</onfocus>
             <visible>Window.IsVisible(videoosd)</visible>
             <visible>!VideoPlayer.Content(livetv)</visible>
-            <visible>VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)</visible>
+            <visible>System.AddonIsEnabled(script.diggzportal) + [VideoPlayer.Content(movies) | VideoPlayer.Content(episodes)]</visible>
         </control>
 
     </include>

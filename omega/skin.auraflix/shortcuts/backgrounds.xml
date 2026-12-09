@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<backgrounds>
+    <background name="movies" label="$LOCALIZE[20342]" type="static">
+        <path>special://skin/extras/backgrounds/movies-mainmenu-bg.jpg</path>
+    </background>
+    <background name="tvshows" label="$LOCALIZE[20343]" type="static">
+        <path>special://skin/extras/backgrounds/tv-shows-mainmenu-bg.jpg</path>
+    </background>
+    <background name="image" label="Image" type="browse">
+        <source label="Image">browse</source>
+    </background>
+    <background name="folder" label="Image folder" type="multi">
+        <source label="Image folder">browse</source>
+    </background>
+    <background name="playlist" label="Video playlist" type="playlist">
+        <source label="Video playlist">special://profile/playlists/video/</source>
+    </background>
+</backgrounds>

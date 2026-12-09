@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <window type="window" id="1138">
-  <defaultcontrol>9000</defaultcontrol>
+  <defaultcontrol always="true">1008</defaultcontrol>
   <onload condition="String.IsEmpty(Skin.String(TMDB_Search)) + !Skin.HasSetting(EnableSearchDefaultKB) + Window.Previous(1136)">Skin.Reset(CustomSearchTerm)</onload>
   <onload condition="String.IsEmpty(Skin.String(TMDB_Search)) + !Skin.HasSetting(EnableSearchDefaultKB) + Window.Previous(1136)">Skin.SetString(CustomSearchTerm,)</onload>
   <onload condition="String.IsEmpty(Skin.String(TMDB_Search)) + Skin.HasSetting(EnableSearchDefaultKB) + Window.Previous(1136)">Skin.SetString(osdCustomSearchTerm,$INFO[Skin.String(CustomSearchTerm)])</onload>
   <onload condition="!String.IsEmpty(Skin.String(TempCustomSearchTerm)) + String.IsEmpty(Skin.String(TMDB_Search)) + Skin.HasSetting(EnableSearchDefaultKB) + Window.Previous(1136)">Skin.SetString(CustomSearchTerm,$INFO[Skin.String(CustomSearchTerm)])</onload>
+  <onload condition="!String.IsEmpty(Skin.String(TMDB_Search))">Skin.SetString(osdCustomSearchTerm,$INFO[Skin.String(CustomSearchTerm)])</onload>
+  <onload>RunScript(special://skin/resources/scripts/live_search.py)</onload>
   <onunload>Skin.Reset(TMDB_Search)</onunload>
+  <onunload>Skin.Reset(osdCustomSearchTerm)</onunload>
+  <onunload>Skin.Reset(CustomSearchTerm)</onunload>
+  <onunload>Skin.Reset(TempCustomSearchTerm)</onunload>
   <onunload>ClearProperty(SuggestionPath)</onunload>
   <controls>
 <control type="group">

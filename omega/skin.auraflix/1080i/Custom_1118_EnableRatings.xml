@@ -119,7 +119,7 @@
                     <selected>Skin.HasSetting(DisableLiked)</selected>
 		    <enable>Skin.HasSetting(DisableStarRating)</enable>
                     <onclick>Skin.ToggleSetting(DisableLiked)</onclick>
-                    <onclick condition="Skin.HasSetting(DisableStarRating)Skin.HasSetting(DisableStarRating)">Skin.ToggleSetting(DisableStarRating)</onclick>
+                    <onclick condition="Skin.HasSetting(DisableStarRating)">Skin.ToggleSetting(DisableStarRating)</onclick>
                 </control>
             </control>
         </control>

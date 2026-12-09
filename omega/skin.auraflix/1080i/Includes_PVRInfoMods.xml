@@ -122,10 +122,10 @@
 				<scroll>true</scroll>
 				<label>[B]$INFO[VideoPlayer.Title][/B]</label>
 				<visible>!String.IsEmpty(VideoPlayer.Title)</visible>
-				<visible>![VideoPlayer.Content(LiveTV) + Player.Recording]</visible>
+				<visible>![VideoPlayer.Content(LiveTV) + PVR.IsRecordingPlayingChannel]</visible>
 			</control>
 			<control type="group"> <!-- Recording logo and labels -->
-				<visible>VideoPlayer.Content(LiveTV) + Player.Recording</visible>
+				<visible>VideoPlayer.Content(LiveTV) + PVR.IsRecordingPlayingChannel</visible>
 				<control type="image">
 					<left>499</left>
 					<top>896</top>

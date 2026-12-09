@@ -76,6 +76,15 @@
                     <selected>!Skin.HasSetting(DisableViewMode.LandscapeShowcase)</selected>
                     <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/landscapeshowcase.jpg)</onfocus>
                 </control>
+                <control type="radiobutton" id="9012" description="LandscapePoster cards">
+                    <label> - Use LandscapePoster cards</label>
+                    <radioposx>630</radioposx>
+                    <include>Dialog_Standard_ListButton</include>
+                    <onclick>Skin.ToggleSetting(ViewMode.LandscapeShowcase.LandscapePoster)</onclick>
+                    <selected>Skin.HasSetting(ViewMode.LandscapeShowcase.LandscapePoster)</selected>
+                    <visible>!Skin.HasSetting(DisableViewMode.LandscapeShowcase)</visible>
+                    <onfocus>SetProperty(Image_Preview,special://skin/extras/backgrounds/viewmodes/landscapeshowcase.jpg)</onfocus>
+                </control>
                 <control type="radiobutton" id="9005" description="Square Showcase">
                     <label>$LOCALIZE[31362]</label>
                     <radioposx>630</radioposx>

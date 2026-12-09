@@ -2,6 +2,8 @@
 <window type="window" id="2118">
   <onunload>ClearProperty(TMDBHelper.WidgetContainer,Home)</onunload>
   <defaultcontrol>505</defaultcontrol>
+  <onload condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),2118) + String.IsEqual(Window(Home).Property(AuraFlix.HubChain.RestoreWindow),2118)">RunScript(special://skin/resources/scripts/hub_chain.py,restore,2118)</onload>
+  <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
   <controls>
       <include>Animation_Right</include>
       <include>object_menuhub_includes</include>
@@ -19,6 +21,7 @@
       <visible>Control.HasFocus(505) | Control.HasFocus(400)</visible>
     </control>
     <control type="list" id="505">
+      <include content="HubChainCategoryNavigation"><param name="window" value="2118" /></include>
       <animation effect="slide" start="-400,0" end="0,0" time="400">Visible</animation>
       <include>Animation_Right</include>
       <animation effect="slide" end="-500,0" time="500" delay="100" condition="ControlGroup(5055).HasFocus">Conditional</animation>
@@ -70,10 +73,11 @@
         </control>
       </focusedlayout>
       <content>
-        <include>skinshortcuts-group-hubtvnetworks</include>
+        <include>skinshortcuts-hubtvnetworks</include>
       </content>
     </control>
     <control type="grouplist" id="5055">
+      <include content="HubChainWidgetNavigation"><param name="window" value="2118" /></include>
       <include>Animation_Right</include>
       <animation effect="slide" end="-480,0" time="500" delay="100" condition="ControlGroup(5055).HasFocus">Conditional</animation>
       <left>480</left>
@@ -83,7 +87,13 @@
       <onback>505</onback>
       <orientation>vertical</orientation>
       <include>skinshortcuts-template-hubtvnetworks</include>
+      <onup condition="!String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),2118)">5055</onup>
+      <ondown condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),2118) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next))]">5055</ondown>
     </control>
+    <include content="HubChainCategoryEmpty" condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),2118)">
+      <param name="window" value="2118" />
+      <param name="group" value="hubtvnetworks" />
+    </include>
   </controls>
 
 </window>

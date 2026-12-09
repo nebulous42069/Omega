@@ -36,7 +36,7 @@
                        <control type="button" id="8001" description="Configure Search lists">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31648]</label> <!-- Configure Search Lists -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=searchmenus)</onclick>
+                            <onclick>RunScript(script.skinshortcuts,type=manage,menu=searchmenus)</onclick>
                         </control>
 <!--
                         <control type="radiobutton" id="8002" description="Use default keyboard">

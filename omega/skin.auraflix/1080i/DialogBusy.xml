@@ -3,6 +3,8 @@
 <window id="136">
     <controls>
         <control type="group">
+            <visible>![Window.IsVisible(Home) + !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest))]</visible>
+        <control type="group">
             <visible>!Skin.HasSetting(MinimalBusyLoader) | Window.IsVisible(Startup.xml)</visible>
             <visible>!Window.IsVisible(DialogConfirm.xml)</visible>
             <visible>!Skin.HasSetting(hide.busydialog)</visible>
@@ -64,6 +66,7 @@
             </control>
         </control>
 
+        </control>
     </controls>
 
 </window>

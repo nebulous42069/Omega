@@ -33,37 +33,37 @@
                 <include content="NextAired_Group">
                     <param name="listid" value="200" />
                     <param name="label" value="$INFO[Window(Home).Property(NextAired.200.Weekday)]" />
-                    <param name="visible" value="!StringCompare(Window(Home).Property(NextAired.200.Wday),)" />
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(NextAired.200.Wday))" />
                 </include>
                 <include content="NextAired_Group">
                     <param name="listid" value="201" />
                     <param name="label" value="$INFO[Window(Home).Property(NextAired.201.Weekday)]" />
-                    <param name="visible" value="!StringCompare(Window(Home).Property(NextAired.201.Wday),)" />
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(NextAired.201.Wday))" />
                 </include>
                 <include content="NextAired_Group">
                     <param name="listid" value="202" />
                     <param name="label" value="$INFO[Window(Home).Property(NextAired.202.Weekday)]" />
-                    <param name="visible" value="!StringCompare(Window(Home).Property(NextAired.202.Wday),)" />
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(NextAired.202.Wday))" />
                 </include>
                 <include content="NextAired_Group">
                     <param name="listid" value="203" />
                     <param name="label" value="$INFO[Window(Home).Property(NextAired.203.Weekday)]" />
-                    <param name="visible" value="!StringCompare(Window(Home).Property(NextAired.203.Wday),)" />
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(NextAired.203.Wday))" />
                 </include>
                 <include content="NextAired_Group">
                     <param name="listid" value="204" />
                     <param name="label" value="$INFO[Window(Home).Property(NextAired.204.Weekday)]" />
-                    <param name="visible" value="!StringCompare(Window(Home).Property(NextAired.204.Wday),)" />
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(NextAired.204.Wday))" />
                 </include>
                 <include content="NextAired_Group">
                     <param name="listid" value="205" />
                     <param name="label" value="$INFO[Window(Home).Property(NextAired.205.Weekday)]" />
-                    <param name="visible" value="!StringCompare(Window(Home).Property(NextAired.205.Wday),)" />
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(NextAired.205.Wday))" />
                 </include>
                 <include content="NextAired_Group">
                     <param name="listid" value="206" />
                     <param name="label" value="$INFO[Window(Home).Property(NextAired.206.Weekday)]" />
-                    <param name="visible" value="!StringCompare(Window(Home).Property(NextAired.206.Wday),)" />
+                    <param name="visible" value="!String.IsEmpty(Window(Home).Property(NextAired.206.Wday))" />
                 </include>
             </control>
         </control>

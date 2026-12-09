@@ -33,39 +33,21 @@
                 <pagecontrol>60</pagecontrol>
                 <usecontrolcoords>true</usecontrolcoords>
 
-                       <control type="radiobutton" id="8001" description="Enable Spotlight">
-                            <include>Dialog_Standard_ListButton</include>
-                            <radioposx>730</radioposx>
-                            <label>$LOCALIZE[31598]</label> <!-- Enable Spotlights -->
-                            <onclick>Skin.ToggleSetting(EnableSpotlight)</onclick>
-                            <selected>Skin.HasSetting(EnableSpotlight)</selected>
-                        </control>
                         <control type="label" id="80111">
                             <height>10</height>
                         </control>
                         <control type="button" id="8002" description="Choose Spotlight Style">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31599]</label> <!-- Choose Movie Spotlight Style -->
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
 			    <onclick>SetProperty(MovieSpotlightStyle,1,home)</onclick>
                             <onclick>ActivateWindow(1132)</onclick>
-                        </control>
-                        <control type="button" id="8003" description="Choose Movies Spotlight">
-                            <include>Dialog_Standard_ListButton</include>
-                            <label>$LOCALIZE[31600]</label> <!-- Movies Content -->
-                            <label2>$INFO[Skin.String(spotlightmovies.label)]</label2>
-                            <onclick condition="String.IsEmpty(Skin.String(spotlightmovies.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=spotlightmovies.label&amp;skinWidgetTarget=spotlightmovies.target&amp;skinWidgetPath=spotlightmovies.path)</onclick>
-                            <onclick condition="!String.IsEmpty(Skin.String(spotlightmovies.label))">Skin.Reset(spotlightmovies.label)</onclick>
-                            <onclick condition="!String.IsEmpty(Skin.String(spotlightmovies.path))">Skin.Reset(spotlightmovies.path)</onclick>
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
                         </control>
                         <control type="button" id="80031" description="Choose Movies Spotlight">
                             <include>Dialog_Standard_ListButton</include>
                             <label> - $LOCALIZE[31601]</label> <!-- Configure Custom Movie Lists -->
                             <onclick>ActivateWindow(1161)</onclick>
-                            <visible>String.IsEqual(Skin.String(spotlightmovies.label),Spotlight Movies)</visible>
-                            <visible>!Skin.HasSetting(DisableAuraHomeLayout)</visible>
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
+                            
+                            <visible>false</visible>
                         </control>
 		        <control type="label" id="80112">
 			    <height>10</height>
@@ -73,26 +55,15 @@
                         <control type="button" id="80021" description="Choose Spotlight Style">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31602]</label> <!-- Choose TV Spotlight Style -->
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
                             <onclick>SetProperty(TVSpotlightStyle,1,home)</onclick>
                             <onclick>ActivateWindow(1132)</onclick>
-                        </control>
-                        <control type="button" id="8004" description="Choose TV Shows Spotlight">
-                            <include>Dialog_Standard_ListButton</include>
-                            <label>$LOCALIZE[31603]</label> <!-- TV Shows Content -->
-                            <label2>$INFO[Skin.String(spotlighttvshows.label)]</label2>
-                            <onclick condition="String.IsEmpty(Skin.String(spotlighttvshows.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=spotlighttvshows.label&amp;skinWidgetTarget=spotlighttvshows.target&amp;skinWidgetPath=spotlighttvshows.path)</onclick>
-                            <onclick condition="!String.IsEmpty(Skin.String(spotlighttvshows.label))">Skin.Reset(spotlighttvshows.label)</onclick>
-                            <onclick condition="!String.IsEmpty(Skin.String(spotlighttvshows.path))">Skin.Reset(spotlighttvshows.path)</onclick>
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
                         </control>
                         <control type="button" id="80041" description="Choose TV Spotlight">
                             <include>Dialog_Standard_ListButton</include>
                             <label> - $LOCALIZE[31604]</label> <!-- Configure Custom TV Lists -->
                             <onclick>ActivateWindow(1160)</onclick>
-                            <visible>String.IsEqual(Skin.String(spotlighttvshows.label),Spotlight TV)</visible>
-                            <visible>!Skin.HasSetting(DisableAuraHomeLayout)</visible>
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
+                            
+                            <visible>false</visible>
                         </control>
                         <control type="label" id="80113">
                             <height>10</height>
@@ -103,14 +74,12 @@
                             <radioposx>730</radioposx>
                             <selected>Skin.HasSetting(EnableSpotlightRandom)</selected>
                             <onclick>Skin.ToggleSetting(EnableSpotlightRandom)</onclick>
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
                         </control>
 
                         <control type="button" id="8006" description="Configure LiveTV Spotlight">
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31606]</label> <!-- Configure LiveTV Spotlight -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=pvrspot)</onclick>
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,pvrspot)</onclick>
                         </control>
             </control>
         </control>

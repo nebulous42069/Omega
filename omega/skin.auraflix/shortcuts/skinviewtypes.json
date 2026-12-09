@@ -1,0 +1,280 @@
+{
+    "prefix": "AuraFlixView",
+    "viewtypes": {
+        "50": "List",
+        "500": "Media Info",
+        "501": "Info List",
+        "51": "Poster Wall",
+        "52": "Landscape Wall",
+        "53": "Square Wall",
+        "503": "Square Wall Large",
+        "54": "Banner Wall",
+        "55": "Showcase",
+        "56": "Landscape Showcase",
+        "57": "Square Showcase",
+        "58": "Big Posters",
+        "59": "Lovefilm",
+        "502": "Episode List",
+        "504": "Netflix Season",
+        "505": "Side List Poster",
+        "506": "Side List Panel",
+        "507": "Season Showcase",
+        "509": "Panel Showcase",
+        "510": "List Landscape",
+        "511": "List Poster",
+        "512": "Poster MediaInfo"
+    },
+    "rules": {
+        "movies": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + Container.Content(movies)",
+            "viewtypes": [
+                "50",
+                "500",
+                "501",
+                "51",
+                "52",
+                "54",
+                "55",
+                "56",
+                "509",
+                "58",
+                "59",
+                "512"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "tvshows": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + Container.Content(tvshows)",
+            "viewtypes": [
+                "50",
+                "500",
+                "501",
+                "51",
+                "52",
+                "54",
+                "55",
+                "56",
+                "509",
+                "58",
+                "59",
+                "512"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "sets": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + Container.Content(sets)",
+            "viewtypes": [
+                "50",
+                "500",
+                "501",
+                "51",
+                "52",
+                "54",
+                "55",
+                "56",
+                "509",
+                "58",
+                "59",
+                "512"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "seasons": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + Container.Content(seasons)",
+            "viewtypes": [
+                "50",
+                "500",
+                "501",
+                "51",
+                "52",
+                "55",
+                "58",
+                "502",
+                "504",
+                "507",
+                "512"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "episodes": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + Container.Content(episodes)",
+            "viewtypes": [
+                "50",
+                "500",
+                "501",
+                "52",
+                "55",
+                "56",
+                "509",
+                "502",
+                "512"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "videos": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + Container.Content(videos)",
+            "viewtypes": [
+                "50",
+                "500",
+                "52",
+                "56",
+                "509",
+                "512"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "actors": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + Container.Content(actors)",
+            "viewtypes": [
+                "50",
+                "51"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "video_addon_menus": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + [Container.Content(addons) | String.IsEmpty(Container.Content)]",
+            "viewtypes": [
+                "50",
+                "53",
+                "503",
+                "505",
+                "506",
+                "510",
+                "511"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "video_files": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + Container.Content(files)",
+            "viewtypes": [
+                "50",
+                "53",
+                "503",
+                "506"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "other_video": {
+            "rule": "Window.IsVisible(MyVideoNav.xml) + ![Container.Content(movies)] + ![Container.Content(tvshows)] + ![Container.Content(sets)] + ![Container.Content(seasons)] + ![Container.Content(episodes)] + ![Container.Content(videos)] + ![Container.Content(actors)] + ![[Container.Content(addons) | String.IsEmpty(Container.Content)]] + ![Container.Content(files)]",
+            "viewtypes": [
+                "50"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "artists": {
+            "rule": "Window.IsVisible(MyMusicNav.xml) + Container.Content(artists)",
+            "viewtypes": [
+                "50",
+                "500",
+                "52",
+                "53",
+                "503",
+                "56",
+                "57",
+                "509",
+                "512"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "albums": {
+            "rule": "Window.IsVisible(MyMusicNav.xml) + Container.Content(albums)",
+            "viewtypes": [
+                "50",
+                "53",
+                "503",
+                "57"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "songs": {
+            "rule": "Window.IsVisible(MyMusicNav.xml) + Container.Content(songs)",
+            "viewtypes": [
+                "50"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "music_addon_menus": {
+            "rule": "Window.IsVisible(MyMusicNav.xml) + [Container.Content(addons) | String.IsEmpty(Container.Content)]",
+            "viewtypes": [
+                "50",
+                "53",
+                "503",
+                "505",
+                "506",
+                "510",
+                "511"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "music_files": {
+            "rule": "Window.IsVisible(MyMusicNav.xml) + Container.Content(files)",
+            "viewtypes": [
+                "50",
+                "53",
+                "503",
+                "506"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "other_music": {
+            "rule": "Window.IsVisible(MyMusicNav.xml) + ![Container.Content(artists)] + ![Container.Content(albums)] + ![Container.Content(songs)] + ![[Container.Content(addons) | String.IsEmpty(Container.Content)]] + ![Container.Content(files)]",
+            "viewtypes": [
+                "50"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "images": {
+            "rule": "Window.IsVisible(MyPics.xml) + Container.Content(images)",
+            "viewtypes": [
+                "50",
+                "52"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "picture_folders": {
+            "rule": "Window.IsVisible(MyPics.xml) + ![Container.Content(images)]",
+            "viewtypes": [
+                "50",
+                "53",
+                "503"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "program_addon_menus": {
+            "rule": "Window.IsVisible(MyPrograms.xml) + [Container.Content(addons) | String.IsEmpty(Container.Content)]",
+            "viewtypes": [
+                "50",
+                "53",
+                "503"
+            ],
+            "library": "50",
+            "plugins": "50"
+        },
+        "other_programs": {
+            "rule": "Window.IsVisible(MyPrograms.xml) + ![[Container.Content(addons) | String.IsEmpty(Container.Content)]]",
+            "viewtypes": [
+                "50"
+            ],
+            "library": "50",
+            "plugins": "50"
+        }
+    }
+}

@@ -16,8 +16,8 @@
 			</animation>
 -->			
                         <control type="image">
-                                <include>FullscreenDimensions</include>
-                                <texture colordiffuse="$VAR[YoutubeBackground]">special://home/addons/plugin.video.youtube/fanart.jpg</texture>
+                                <include>Dimensions_Fullscreen</include>
+                                <texture colordiffuse="$VAR[YoutubeBackground]">special://skin/fanart.jpg</texture>
                         </control>
 			<control type="button" id="1">
 				<posx>190</posx>
@@ -25,7 +25,7 @@
 				<width>1430</width>
 				<height>75</height>
 				<ondown>2</ondown>
-				<onclick>ActivateWindow(10025,&quot;plugin://plugin.video.youtube/kodion/search/input/&quot;,return)</onclick>
+				<onclick>ActivateWindow(10025,&quot;plugin://tmdbm.trailers/?mode=search_input&quot;,return)</onclick>
 			</control>
 
 			<control type="group">
@@ -52,8 +52,8 @@
 			</control>
 <!--
 			<control type="image">
-				<include>FullscreenDimensions</include>
-				<texture colordiffuse="$VAR[YoutubeBackground]">special://home/addons/plugin.video.youtube/fanart.jpg</texture>
+				<include>Dimensions_Fullscreen</include>
+				<texture colordiffuse="$VAR[YoutubeBackground]">special://skin/fanart.jpg</texture>
 			</control>
 -->
 			<control type="image">
@@ -132,7 +132,7 @@
 						<visible>!Control.HasFocus(2)</visible>
 					</control>
 				</focusedlayout>
-				<content target="videos">plugin://plugin.video.youtube/kodion/search/list/</content>
+				<content target="videos">plugin://tmdbm.trailers/?mode=search</content>
 			</control>
 		</control>
 
@@ -260,7 +260,7 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<content target="videos">plugin://plugin.video.youtube/special/popular_right_now/</content>
+					<content target="videos">plugin://tmdbm.trailers/?mode=trending</content>
 				</control>
 				</control>
 
@@ -386,7 +386,7 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<content target="videos">plugin://plugin.video.youtube/special/live/</content>
+					<content target="videos">plugin://tmdbm.trailers/?mode=live</content>
 				</control>
 				</control>
 
@@ -513,7 +513,7 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<content target="videos">plugin://plugin.video.youtube/subscriptions/list/</content>
+					<content target="videos">plugin://tmdbm.trailers/?mode=subscription_feed</content>
 				</control>
 				</control>
 
@@ -639,7 +639,7 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<content target="videos">plugin://plugin.video.youtube/special/recommendations/</content>
+					<content target="videos">plugin://tmdbm.trailers/?mode=feed</content>
 				</control>
 				</control>
 
@@ -768,7 +768,7 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<content target="videos">plugin://plugin.video.youtube/special/watch_history_tv/</content>
+					<content target="videos">plugin://tmdbm.trailers/?mode=history</content>
 				</control>
 			</control>
 			</control>

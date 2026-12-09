@@ -1,7 +1,7 @@
 <window>
     <defaultcontrol always="true">300</defaultcontrol>
     <include>Defs_Settings_OnLoad</include>
-    <onunload>RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=300&amp;levels=1&amp;group=mainmenu|powermenu|x1101|x1102|x1103|x1104|x1105|x1106|x1107|x1108|x1109|x1110|x1111|x1112|x1113|hubtvnetworks|searchmenus|aurahubtv|aurahubmovies|netflixhubtv|netflixhubmovies|pvrspot|tvhubmenu|moviehubmenu)</onunload>
+    <onunload>RunScript(script.skinshortcuts,type=buildxml)</onunload>
     <onunload condition="System.HasAddon(script.colorbox)">SetProperty(NINE_manual_set,"var=main,set=$INFO[Skin.String(colorbox_main)]|var=comp,set=$INFO[Skin.String(colorbox_comp)]|var=quality,set=$INFO[Skin.String(colorbox_quality)]|var=blursize,set=$INFO[Skin.String(colorbox_blursize)]|var=bitsize,set=$INFO[Skin.String(colorbox_bitsize)]|var=pixelsize,set=$INFO[Skin.String(colorbox_pixelsize)]|var=black,set=$INFO[Skin.String(colorbox_black)]|var=white,set=$INFO[Skin.String(colorbox_white)]|var=blend,set=$INFO[Skin.String(colorbox_blend)]|var=desat,set=$INFO[Skin.String(colorbox_desat)]",home)</onunload> 
     <onload condition="String.IsEmpty(Window.Property(CurrentFocus))">SetProperty(CurrentFocus,$NUMBER[9001])</onload>
     <controls>
@@ -144,13 +144,13 @@
                             <label>$LOCALIZE[31502]</label> <!-- Library Views -->
                         </control>
 
-                         <control type="togglebutton" id="9014" description="Hubs & Spotlight">
+                         <control type="togglebutton" id="9014" description="My Hubs">
                             <onfocus>SetProperty(CurrentFocus,$NUMBER[9014])</onfocus>
                             <usealttexture>![Control.HasFocus(3901) | Control.HasFocus(3902) | Control.HasFocus(3903) | Control.HasFocus(300)] + !Control.HasFocus(302) + Integer.IsEqual(Window.Property(CurrentFocus),9014)</usealttexture>
                             <alttexturenofocus colordiffuse="$VAR[Defs_Settings_ColorHighlight]">common/gradient-diffuse-horizontal.png</alttexturenofocus>
                             <width>450</width>
                             <include>Defs_Settings_Button</include>
-                            <label>$LOCALIZE[31503]</label> <!-- Hubs & Spotlight -->
+                            <label>$LOCALIZE[31503]</label> <!-- My Hubs -->
                         </control>
                          <control type="togglebutton" id="9015" description="My Lists">
                             <onfocus>SetProperty(CurrentFocus,$NUMBER[9015])</onfocus>
@@ -260,36 +260,66 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31109]</label>
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=mainmenu)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,mainmenu)</onclick>
                         </control>
-                        <control type="button" id="9628" description="Select Netflix Home Style">
+                        <control type="button" id="9181">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
                             <include>Defs_Settings_Button</include>
-                            <label>$LOCALIZE[31442]</label>
-                            <label2>$VAR[netflix_home_style_selected]</label2>
-                            <onclick>ActivateWindow(1120)</onclick>
+                            <label>Set Preset Path 1</label>
+                            <label2>$INFO[Skin.String(Auraflix.PresetPath1.label)]</label2>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,preset,1)</onclick>
                         </control>
-                        <control type="button" id="9632" description="Choose Menu layout">
+                        <control type="button" id="9182">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
                             <include>Defs_Settings_Button</include>
-                            <label>$LOCALIZE[31433]</label>
-			    <label2>$VAR[netflix_menu_style_selected]</label2>
-                            <onclick>ActivateWindow(1125)</onclick>
+                            <label>Set Preset Path 2</label>
+                            <label2>$INFO[Skin.String(Auraflix.PresetPath2.label)]</label2>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,preset,2)</onclick>
                         </control>
-                        <control type="radiobutton" id="9634" description="Enable Sidemenu auto-hide">
+                        <control type="button" id="9183">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
                             <include>Defs_Settings_Button</include>
-                            <label> - $LOCALIZE[31437]</label>
-                            <visible>!Skin.HasSetting(DisableMenuVertIcon) | Skin.HasSetting(DisableMenuVertFull)</visible>
-                            <selected>Skin.HasSetting(DisableNetflixHomeSidemenuHide)</selected>
-                            <onclick>Skin.ToggleSetting(DisableNetflixHomeSidemenuHide)</onclick>
+                            <label>Set Preset Path 3</label>
+                            <label2>$INFO[Skin.String(Auraflix.PresetPath3.label)]</label2>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,preset,3)</onclick>
+                        </control>
+                        <control type="button" id="9184">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>Set Preset Path 4</label>
+                            <label2>$INFO[Skin.String(Auraflix.PresetPath4.label)]</label2>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,preset,4)</onclick>
+                        </control>
+                        <control type="button" id="9185">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>$LOCALIZE[31922]</label>
+                            <onclick>Skin.SetString(AuraFlix.LandscapeTags.TMDbKey)</onclick>
+                        </control>
+                        <control type="button" id="9197">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>DiggzFlix Setup</label>
+                            <onclick>RunScript(special://skin/resources/scripts/xenon_setup.py)</onclick>
+                        </control>
+                        <control type="button" id="9198">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>Choose Home Flavor</label>
+                            <onclick>RunScript(special://skin/resources/scripts/xenon_setup.py,choose-flavor)</onclick>
+                        </control>
+                        <control type="button" id="9199">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001) + !String.IsEmpty(Skin.String(Xenon2.Setup.Flavor))</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>Check for Flavor Update</label>
+                            <onclick>RunScript(special://skin/resources/scripts/xenon_setup.py,check-flavor-update-now)</onclick>
                         </control>
                         <control type="radiobutton" id="9635" description="Enable Sumenu Background Image">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
                             <include>Defs_Settings_Button</include>
                             <label> - $LOCALIZE[31439]</label>
-                            <visible>Skin.HasSetting(DisableNetflixHome)</visible>
-                            <enable>Skin.HasSetting(DisableNetflixHome)</enable>
+                            <visible>true</visible>
+                            <enable>true</enable>
                             <selected>Skin.HasSetting(DisableNetflixSubmenuBG)</selected>
                             <onclick>Skin.ToggleSetting(DisableNetflixSubmenuBG)</onclick>
                         </control>
@@ -297,8 +327,8 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
                             <include>Defs_Settings_Button</include>
                             <label> - $LOCALIZE[31462]</label>
-                            <visible>Skin.HasSetting(DisableNetflixHome) + !Skin.HasSetting(DisableMenuVertIcon)</visible>
-                            <enable>Skin.HasSetting(DisableNetflixHome) + !Skin.HasSetting(DisableMenuVertIcon)</enable>
+                            <visible>true + false</visible>
+                            <enable>true + false</enable>
                             <selected>Skin.HasSetting(DisableNetflixVertLabel)</selected>
                             <onclick>Skin.ToggleSetting(DisableNetflixVertLabel)</onclick>
                         </control>
@@ -306,8 +336,8 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
                             <include>Defs_Settings_Button</include>
                             <label> - $LOCALIZE[31506]</label> <!-- Open Category Widget on Focus -->
-                            <visible>Skin.HasSetting(DisableNetflixHome) + !Skin.HasSetting(DisableNetflixCatWidget) + [!Skin.HasSetting(DisableMenuVertIcon) | Skin.HasSetting(DisableMenuVertLabel)]</visible>
-                            <enable>Skin.HasSetting(DisableNetflixHome) + !Skin.HasSetting(DisableNetflixCatWidget) + [!Skin.HasSetting(DisableMenuVertIcon) | Skin.HasSetting(DisableMenuVertLabel)]</enable>
+                            <visible>true + !Skin.HasSetting(DisableNetflixCatWidget) + [false | false]</visible>
+                            <enable>true + !Skin.HasSetting(DisableNetflixCatWidget) + [false | false]</enable>
                             <selected>Skin.HasSetting(EnableCatonFocus)</selected>
                             <onclick>Skin.ToggleSetting(EnableCatonFocus)</onclick>
                         </control>
@@ -343,7 +373,7 @@
 			    <onclick>ActivateWindow(1130)</onclick>
                         </control>
 
-                       <control type="radiobutton" id="9692" description="Enable Time & Weather header on Home">
+                       <control type="radiobutton" id="9692" description="Enable Time &amp; Weather header on Home">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9001)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31510]</label> <!-- Enable Time & Weather header on Home -->
@@ -389,92 +419,45 @@
                             <label>$LOCALIZE[31513]</label> <!-- Configure Movie Hubs -->
                             <onclick>ActivateWindow(1126)</onclick>
                         </control>
-                        <control type="button" id="9667" description="Spotlight Widgets">
-                            <textcolor>main_fg_100</textcolor>
-                            <disabledcolor>main_fg_12</disabledcolor>
-                            <height>80</height>
-                            <textoffsetx>view_pad</textoffsetx>
-                            <textureup flipy="true" colordiffuse="panel_fg_30">buttons/spin-down.png</textureup>
-                            <texturedown colordiffuse="panel_fg_30">buttons/spin-down.png</texturedown>
-                            <textureupfocus flipy="true" colordiffuse="panel_fg_100">buttons/spin-down.png</textureupfocus>
-                            <texturedownfocus colordiffuse="panel_fg_100">buttons/spin-down.png</texturedownfocus>
-                            <textureradiofocus colordiffuse="panel_fg_70">buttons/radio-on.png</textureradiofocus>
-                            <textureradionofocus colordiffuse="panel_fg_12">buttons/radio-off.png</textureradionofocus>
-                            <texturefocus colordiffuse="$VAR[Defs_Settings_ColorHighlight]">common/gradient-diffuse-horizontal.png</texturefocus>
-                            <alttexturefocus colordiffuse="$VAR[Defs_Settings_ColorHighlight]">common/gradient-diffuse-horizontal.png</alttexturefocus>
-                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
-                            <label>[B]$LOCALIZE[31514][/B]</label> <!-- Spotlight Widgets -->
-                        </control>
-                       <control type="radiobutton" id="96692" description="Enable Spotlight">
-                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
-                            <include>Defs_Settings_Button</include>
-                            <label>$LOCALIZE[31515]</label> <!-- Enable Spotlights -->
-                            <onclick>Skin.ToggleSetting(EnableSpotlight)</onclick>
-                            <selected>Skin.HasSetting(EnableSpotlight)</selected>
-                        </control>
                         <control type="button" id="96691" description="Choose Spotlight Style">
-                            <visible>!Skin.HasSetting(DisableAuraHomeLayout) + Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
+                            <visible>false + Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31516]</label> <!-- Choose Movie Spotlight Style -->
-			    <enable>Skin.HasSetting(EnableSpotlight)</enable>
                             <onclick>SetProperty(MovieSpotlightStyle,1,home)</onclick>
                             <onclick>ActivateWindow(1132)</onclick>
                         </control>
-                        <control type="button" id="9668" description="Choose Movies Spotlight">
-                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
-                            <include>Defs_Settings_Button</include>
-                            <label>$LOCALIZE[31517]</label> <!-- Choose Movies Spotlight -->
-                            <label2>$INFO[Skin.String(spotlightmovies.label)]</label2>
-			    <onclick condition="String.IsEmpty(Skin.String(spotlightmovies.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=spotlightmovies.label&amp;skinWidgetTarget=spotlightmovies.target&amp;skinWidgetPath=spotlightmovies.path)</onclick>
-		            <onclick condition="!String.IsEmpty(Skin.String(spotlightmovies.label))">Skin.Reset(spotlightmovies.label)</onclick>
-		            <onclick condition="!String.IsEmpty(Skin.String(spotlightmovies.path))">Skin.Reset(spotlightmovies.path)</onclick>
-			    <enable>Skin.HasSetting(EnableSpotlight)</enable>
-                        </control>
                         <control type="button" id="96694" description="Configure Custom Movie Lists">
-                            <visible>!Skin.HasSetting(DisableAuraHomeLayout) + Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
+                            <visible>false + Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31518]</label> <!-- Configure Custom Movie Lists -->
-                            <visible>String.IsEqual(Skin.String(spotlightmovies.label),Spotlight Movies)</visible>
+                            
                             <onclick>ActivateWindow(1161)</onclick>
                         </control>
 
                         <control type="button" id="96699" description="Choose Spotlight Style">
-                            <visible>!Skin.HasSetting(DisableAuraHomeLayout) + Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
+                            <visible>false + Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31519]</label> <!-- Choose TV Spotlight Style -->
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
                             <onclick>SetProperty(TVSpotlightStyle,1,home)</onclick>
                             <onclick>ActivateWindow(1132)</onclick>
                         </control>
-                        <control type="button" id="9669" description="Choose TV Shows Spotlight">
-                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
-                            <include>Defs_Settings_Button</include>
-                            <label>$LOCALIZE[31520]</label> <!-- Choose TV Shows Spotlight -->
-                            <label2>$INFO[Skin.String(spotlighttvshows.label)]</label2>
-                            <onclick condition="String.IsEmpty(Skin.String(spotlighttvshows.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=spotlighttvshows.label&amp;skinWidgetTarget=spotlighttvshows.target&amp;skinWidgetPath=spotlighttvshows.path)</onclick>
-                            <onclick condition="!String.IsEmpty(Skin.String(spotlighttvshows.label))">Skin.Reset(spotlighttvshows.label)</onclick>
-                            <onclick condition="!String.IsEmpty(Skin.String(spotlighttvshows.path))">Skin.Reset(spotlighttvshows.path)</onclick>
-			    <enable>Skin.HasSetting(EnableSpotlight)</enable>
-                        </control>
                         <control type="button" id="96693" description="Configure Custom TV Lists">
-                            <visible>!Skin.HasSetting(DisableAuraHomeLayout) + Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
+                            <visible>false + Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31521]</label> <!-- Configure Custom TV Lists -->
-			    <visible>String.IsEqual(Skin.String(spotlighttvshows.label),Spotlight TV)</visible>
+			    
                             <onclick>ActivateWindow(1160)</onclick>
                         </control>
                         <control type="button" id="96781" description="Configure LiveTV Spotlight">
-                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014) + !Skin.HasSetting(DisableAuraHomeLayout)</visible>
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014) + false</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31522]</label> <!-- Configure LiveTV Spotlight -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=pvrspot)</onclick>
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,pvrspot)</onclick>
                         </control>
 <!--
                         <control type="button" id="96782" description="Color Highlight">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
                             <include>Defs_Settings_Button</include>
-                            <enable>Skin.HasSetting(EnableSpotlight)</enable>
                             <label> - $LOCALIZE[31798]</label>
                             <label2>$INFO[Skin.String(pvrspot.color)]</label2>
                             <onclick condition="!System.HasAddon(script.skin.helper.colorpicker)">InstallAddon(script.skin.helper.colorpicker)</onclick>
@@ -501,7 +484,7 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31524]</label> <!-- Configure Search Lists -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=searchmenus)</onclick>
+                            <onclick>RunScript(script.skinshortcuts,type=manage,menu=searchmenus)</onclick>
                         </control>
                        <control type="radiobutton" id="9679" description="Use default keyboard">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
@@ -544,13 +527,13 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31528]</label> <!-- Select TV Menu Items -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=tvhubmenu)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,tvhubmenu)</onclick>
                         </control>
                        <control type="button" id="96612" description="Select Menu Items">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9014)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31529]</label> <!-- Select Movie Menu Items -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=moviehubmenu)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,moviehubmenu)</onclick>
                         </control>
 
                         <!-- ======= -->
@@ -561,7 +544,7 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31530]</label> <!-- Configure Movie Lists 1 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1101)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1101)</onclick>
                         </control>
                        <control type="radiobutton" id="96601" description="Enable AuraHub">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
@@ -574,7 +557,7 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31532]</label> <!-- Configure TV Lists 1 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1103)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1103)</onclick>
                         </control>
                        <control type="radiobutton" id="96621" description="Enable AuraHub">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
@@ -587,7 +570,7 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31533]</label> <!-- Configure My Lists 1 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1105)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1105)</onclick>
                         </control>
 
                        <control type="radiobutton" id="95741" description="Enable AuraHub">
@@ -601,7 +584,7 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31534]</label> <!-- Configure My Lists 2 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1106)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1106)</onclick>
                         </control>
                        <control type="radiobutton" id="95751" description="Enable AuraHub">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
@@ -614,7 +597,7 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31535]</label> <!-- Configure My Lists 3 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1107)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1107)</onclick>
                         </control>
                        <control type="radiobutton" id="957612" description="Enable AuraHub">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
@@ -627,25 +610,25 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31536]</label> <!-- Configure Addons Lists 1 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1110)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1110)</onclick>
                         </control>
                         <control type="button" id="95762" description="Configure Misc Hub 2">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31537]</label> <!-- Configure Addons Lists 2 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1111)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1111)</onclick>
                         </control>
                         <control type="button" id="95763" description="Configure Misc Hub 2">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31538]</label> <!-- Configure LiveTV Lists 1 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1112)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1112)</onclick>
                         </control>
                         <control type="button" id="95764" description="Configure Misc Hub 2">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9015)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31539]</label> <!-- Configure LiveTV Lists 2 -->
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=x1113)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,x1113)</onclick>
                         </control>
 
 
@@ -946,8 +929,8 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31432]</label>
-                            <visible>!Skin.HasSetting(DisableNetflixHome)</visible>
-                            <enable>!Skin.HasSetting(DisableNetflixHome)</enable>
+                            <visible>false</visible>
+                            <enable>false</enable>
                             <selected>!Skin.HasSetting(DisableNetflixVideoInfo)</selected>
                             <onclick>Skin.ToggleSetting(DisableNetflixVideoInfo)</onclick>
                             <onclick condition="Skin.HasSetting(EnableVideoInfoAutoplay)">Skin.ToggleSetting(EnableVideoInfoAutoplay)</onclick>
@@ -956,8 +939,8 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
                             <include>Defs_Settings_Button</include>
                             <label> - $LOCALIZE[31546]</label> <!-- Enable Info overlay box -->
-                            <visible>!Skin.HasSetting(DisableNetflixHome) + Skin.HasSetting(DisableNetflixVideoInfo)</visible>
-                            <enable>!Skin.HasSetting(DisableNetflixHome)</enable>
+                            <visible>false + Skin.HasSetting(DisableNetflixVideoInfo)</visible>
+                            <enable>false</enable>
                             <selected>!Skin.HasSetting(DisableVideoInfoOverlay)</selected>
                             <onclick>Skin.ToggleSetting(DisableVideoInfoOverlay)</onclick>
                         </control>
@@ -965,13 +948,37 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
                             <include>Defs_Settings_Button</include>
                             <label> - $LOCALIZE[31547]</label> <!-- Use round style actor thumbs -->
-                            <visible>!Skin.HasSetting(DisableNetflixHome) + Skin.HasSetting(DisableNetflixVideoInfo)</visible>
-                            <enable>!Skin.HasSetting(DisableNetflixHome)</enable>
+                            <visible>false + Skin.HasSetting(DisableNetflixVideoInfo)</visible>
+                            <enable>false</enable>
                             <selected>!Skin.HasSetting(DisableVideoInfoRound)</selected>
                             <onclick>Skin.ToggleSetting(DisableVideoInfoRound)</onclick>
                         </control>
 
 
+                        <control type="radiobutton" id="9643" description="Use Viewtype Rules">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
+                            <visible>System.AddonIsEnabled(script.skinvariables)</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>$LOCALIZE[31990]</label>
+                            <selected>Skin.HasSetting(AuraFlix.UseViewtypeRules)</selected>
+                            <onclick>Skin.ToggleSetting(AuraFlix.UseViewtypeRules)</onclick>
+                            <onclick>RunScript(script.skinvariables,action=buildviews)</onclick>
+                        </control>
+                        <control type="button" id="9644" description="Configure Viewtypes">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
+                            <visible>System.AddonIsEnabled(script.skinvariables)</visible>
+                            <enable>Skin.HasSetting(AuraFlix.UseViewtypeRules)</enable>
+                            <include>Defs_Settings_Button</include>
+                            <label>$LOCALIZE[31991]</label>
+                            <onclick>RunScript(script.skinvariables,action=buildviews,configure)</onclick>
+                        </control>
+                        <control type="button" id="9646" description="Install Skin Variables">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
+                            <visible>!System.AddonIsEnabled(script.skinvariables)</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>$LOCALIZE[31992]</label>
+                            <onclick>InstallAddon(script.skinvariables)</onclick>
+                        </control>
                         <control type="button" id="95110" description="Configure VideoInfo">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
                             <include>Defs_Settings_Button</include>
@@ -992,8 +999,8 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31428]</label>
-                            <visible>!Skin.HasSetting(DisableNetflixHome)</visible>
-                            <enable>!Skin.HasSetting(DisableNetflixHome)</enable>
+                            <visible>false</visible>
+                            <enable>false</enable>
                             <selected>!Skin.HasSetting(DisableNetflixView)</selected>
                             <onclick>Skin.ToggleSetting(DisableNetflixView)</onclick>
                         </control>
@@ -1018,8 +1025,8 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31459]</label>
-                            <visible>Skin.HasSetting(DisableNetflixHomeAlt) | Skin.HasSetting(DisableNetflixHomeMixed)</visible>
-                            <enable>Skin.HasSetting(DisableNetflixHomeAlt) | Skin.HasSetting(DisableNetflixHomeMixed)</enable>
+                            <visible>false | false</visible>
+                            <enable>false | false</enable>
                             <selected>Skin.HasSetting(DisableNetflixLowSpotlight)</selected>
                             <onclick>Skin.ToggleSetting(DisableNetflixLowSpotlight)</onclick>
                         </control>
@@ -1027,10 +1034,24 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31551]</label> <!-- Show full Spotlight info for Episodes -->
-                            <visible>Skin.HasSetting(DisableNetflixHomeAlt) | Skin.HasSetting(DisableNetflixHomeMixed) | Skin.HasSetting(DisableNetflixHome)</visible>
-                            <enable>Skin.HasSetting(DisableNetflixHomeAlt) | Skin.HasSetting(DisableNetflixHomeMixed) | Skin.HasSetting(DisableNetflixHome)</enable>
+                            <visible>false | false | true</visible>
+                            <enable>false | false | true</enable>
                             <selected>Skin.HasSetting(EnableFullEpInfo)</selected>
                             <onclick>Skin.ToggleSetting(EnableFullEpInfo)</onclick>
+                        </control>
+                        <control type="radiobutton" id="9687" description="Home widget trailer autoplay">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>Home and hub widget trailer autoplay</label>
+                            <selected>Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)</selected>
+                            <onclick>Skin.ToggleSetting(AuraFlix.WidgetTrailerAutoplay)</onclick>
+                        </control>
+                        <control type="button" id="9688" description="Home widget trailer delay">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005) + Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>Home widget trailer delay</label>
+                            <label2>$VAR[AuraFlixWidgetTrailerDelay]</label2>
+                            <onclick>RunScript(special://skin/resources/scripts/home_widget_trailers.py,delay)</onclick>
                         </control>
                         <control type="radiobutton" id="9686" description="Disable Spotlight Trailer auto-play">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9005)</visible>
@@ -1174,7 +1195,7 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9006)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31027]</label>
-                            <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=powermenu)</onclick>
+                            <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,powermenu)</onclick>
                         </control>
 
                         <control type="radiobutton" id="9612" description="Alphabet Strip">
@@ -1221,10 +1242,10 @@
                             <onclick>Skin.ToggleSetting(DisablePressingUp)</onclick>
                         </control>
 
-                        <control type="radiobutton" id="9616" description="Force extended info">
+                        <control type="radiobutton" id="9616" description="Use Diggz Portal for video information">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9006)</visible>
                             <include>Defs_Settings_Button</include>
-                            <label>$LOCALIZE[31398]</label>
+                            <label>Use Diggz Portal for video information</label>
                             <selected>Skin.HasSetting(ForceExtendedInfo)</selected>
                             <onclick>Skin.ToggleSetting(ForceExtendedInfo)</onclick>
                         </control>
@@ -1325,7 +1346,7 @@
                             <label>[B]$LOCALIZE[31568][/B]</label> <!-- Submenu / Categories Widget -->
                         </control>
                          <control type="radiobutton" id="9104" description="Display categories widget">
-                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9011) + !Skin.HasSetting(DisableNetflixHome)</visible>
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9011) + false</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31002]</label>
                             <selected>!Skin.HasSetting(HideSubmenuWidget)</selected>
@@ -1335,7 +1356,7 @@
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9011)</visible>
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31569]</label> <!-- Disable Category Widget -->
-			    <visible>Skin.HasSetting(DisableNetflixHome)</visible>
+			    <visible>true</visible>
                             <selected>Skin.HasSetting(DisableNetflixCatWidget)</selected>
                             <onclick>Skin.ToggleSetting(DisableNetflixCatWidget)</onclick>
                             <onclick condition="Skin.HasSetting(EnableCatonFocus)">Skin.ToggleSetting(EnableCatonFocus)</onclick>
@@ -1384,8 +1405,8 @@
                             <label2>$VAR[Label_WidgetItemLimit]</label2>
                             <onclick condition="String.IsEmpty(Skin.String(HomeWidgetItemLimit)) | String.IsEqual(Skin.String(HomeWidgetItemLimit),10)">Skin.SetString(HomeWidgetItemLimit,$NUMBER[25])</onclick>
                             <onclick condition="String.IsEqual(Skin.String(HomeWidgetItemLimit),25)">Skin.SetString(HomeWidgetItemLimit,$NUMBER[50])</onclick>
-                            <onclick condition="String.IsEqual(Skin.String(HomeWidgetItemLimit),50)">Skin.SetString(HomeWidgetItemLimit,$LOCALIZE[21428])</onclick>
-                            <onclick condition="String.IsEqual(Skin.String(HomeWidgetItemLimit),$LOCALIZE[21428])">Skin.SetString(HomeWidgetItemLimit,$NUMBER[10])</onclick>
+                            <onclick condition="String.IsEqual(Skin.String(HomeWidgetItemLimit),50)">Skin.SetString(HomeWidgetItemLimit,0)</onclick>
+                            <onclick condition="![String.IsEmpty(Skin.String(HomeWidgetItemLimit)) | String.IsEqual(Skin.String(HomeWidgetItemLimit),10) | String.IsEqual(Skin.String(HomeWidgetItemLimit),25) | String.IsEqual(Skin.String(HomeWidgetItemLimit),50)]">Skin.SetString(HomeWidgetItemLimit,$NUMBER[10])</onclick>
                         </control>
                        <control type="radiobutton" id="9106" description="Show more item">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9011)</visible>
@@ -1416,6 +1437,13 @@
                             <label>$LOCALIZE[31573]</label> <!-- Detatch Home Widgets from Main Menu -->
                             <selected>Skin.HasSetting(WidgetDetach)</selected>
                             <onclick>Skin.ToggleSetting(WidgetDetach)</onclick>
+                        </control>
+                        <control type="radiobutton" id="96114" description="Log Home widget diagnostics">
+                            <visible>Integer.IsEqual(Window.Property(CurrentFocus),9011)</visible>
+                            <include>Defs_Settings_Button</include>
+                            <label>Log Home widget diagnostics</label>
+                            <selected>Skin.HasSetting(LogHomeWidgets)</selected>
+                            <onclick>Skin.ToggleSetting(LogHomeWidgets)</onclick>
                         </control>
                         <control type="button" id="9653" description="Widget Overlays ">
                             <textcolor>main_fg_100</textcolor>
@@ -1482,7 +1510,7 @@
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31577]</label> <!-- Choose Movies List -->
                             <label2>$INFO[Skin.String(similarmovies.label)]</label2>
-                            <onclick condition="String.IsEmpty(Skin.String(similarmovies.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=similarmovies.label&amp;skinWidgetTarget=similarmovies.target&amp;skinWidgetPath=similarmovies.path)</onclick>
+                            <onclick condition="String.IsEmpty(Skin.String(similarmovies.label))">RunScript(special://skin/resources/scripts/edit_shortcuts.py,skinstring,skinLabel=similarmovies.label,skinTarget=similarmovies.target,skinPath=similarmovies.path)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(similarmovies.label))">Skin.Reset(similarmovies.label)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(similarmovies.path))">Skin.Reset(similarmovies.path)</onclick>
                         </control>
@@ -1491,7 +1519,7 @@
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31578]</label> <!-- Choose Episodes List -->
                             <label2>$INFO[Skin.String(similartv.label)]</label2>
-                            <onclick condition="String.IsEmpty(Skin.String(similartv.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=similartv.label&amp;skinWidgetTarget=similartv.target&amp;skinWidgetPath=similartv.path)</onclick>
+                            <onclick condition="String.IsEmpty(Skin.String(similartv.label))">RunScript(special://skin/resources/scripts/edit_shortcuts.py,skinstring,skinLabel=similartv.label,skinTarget=similartv.target,skinPath=similartv.path)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(similartv.label))">Skin.Reset(similartv.label)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(similartv.path))">Skin.Reset(similartv.path)</onclick>
                         </control>
@@ -1633,8 +1661,8 @@
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31386]</label>
                             <label2>$INFO[Skin.String(SkinHelper.AutoCloseVideoOSD)]</label2>
-                            <onclick condition="!String.IsEmpty(SkinHelper.AutoCloseVideoOSD)">Skin.Reset(SkinHelper.AutoCloseVideoOSD)</onclick>
-                            <onclick condition="String.IsEmpty(SkinHelper.AutoCloseVideoOSD)">Skin.SetNumeric(SkinHelper.AutoCloseVideoOSD)</onclick>
+                            <onclick condition="!String.IsEmpty(Skin.String(SkinHelper.AutoCloseVideoOSD))">Skin.Reset(SkinHelper.AutoCloseVideoOSD)</onclick>
+                            <onclick condition="String.IsEmpty(Skin.String(SkinHelper.AutoCloseVideoOSD))">Skin.SetNumeric(SkinHelper.AutoCloseVideoOSD)</onclick>
                         </control>
 
                         <control type="button" id="9710" description="LABEL MUSIC OSD">
@@ -1726,8 +1754,8 @@
                             <include>Defs_Settings_Button</include>
                             <label>$LOCALIZE[31386]</label>
                             <label2>$INFO[Skin.String(SkinHelper.AutoCloseMusicOSD)]</label2>
-                            <onclick condition="!String.IsEmpty(SkinHelper.AutoCloseMusicOSD)">Skin.Reset(SkinHelper.AutoCloseMusicOSD)</onclick>
-                            <onclick condition="String.IsEmpty(SkinHelper.AutoCloseMusicOSD)">Skin.SetNumeric(SkinHelper.AutoCloseMusicOSD)</onclick>
+                            <onclick condition="!String.IsEmpty(Skin.String(SkinHelper.AutoCloseMusicOSD))">Skin.Reset(SkinHelper.AutoCloseMusicOSD)</onclick>
+                            <onclick condition="String.IsEmpty(Skin.String(SkinHelper.AutoCloseMusicOSD))">Skin.SetNumeric(SkinHelper.AutoCloseMusicOSD)</onclick>
                         </control>
 
                         <!-- ============ -->
@@ -1824,11 +1852,12 @@
                         </control>
                         <control type="radiobutton" id="9809">
                             <visible>Integer.IsEqual(Window.Property(CurrentFocus),9008)</visible>
-                            <label>script.extendedinfo</label>
-                            <label2>$INFO[System.AddonVersion(script.extendedinfo)]        </label2>
-                            <onclick>Addon.OpenSettings(script.extendedinfo)</onclick>
-                            <onclick condition="!System.HasAddon(script.extendedinfo)">InstallAddon(script.extendedinfo)</onclick>
-                            <selected>System.HasAddon(script.extendedinfo)</selected>
+                            <label>Diggz Portal</label>
+                            <label2>$INFO[System.AddonVersion(script.diggzportal)]        </label2>
+                            <onclick condition="System.AddonIsEnabled(script.diggzportal)">Addon.OpenSettings(script.diggzportal)</onclick>
+                            <onclick condition="!System.HasAddon(script.diggzportal)">InstallAddon(script.diggzportal)</onclick>
+                            <onclick condition="System.HasAddon(script.diggzportal) + !System.AddonIsEnabled(script.diggzportal)">ActivateWindow(addoninformation,script.diggzportal)</onclick>
+                            <selected>System.AddonIsEnabled(script.diggzportal)</selected>
                             <include>Defs_Settings_Button</include>
                         </control>
                         <control type="radiobutton" id="9810">

@@ -2,24 +2,24 @@
 <includes>
   <include name="View_Posters">
     <definition>
-      <include condition="!Skin.HasSetting(DisableViewMode.PosterWall) + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml)]">View_Posters_Wall</include>
-      <include condition="!Skin.HasSetting(DisableViewMode.LandscapeWall) + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyPics.xml)]">View_Posters_LandscapeWall</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.PosterWall) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml)]">View_Posters_Wall</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.LandscapeWall) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyPics.xml)]">View_Posters_LandscapeWall</include>
       <include condition="Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyPics.xml) | Window.IsVisible(MyPrograms.xml) | Window.IsVisible(AddonBrowser.xml)">View_Posters_SquareWall</include>
-      <include condition="!Skin.HasSetting(DisableViewMode.BannerWall) + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml)]">View_Posters_BannerWall</include>
-      <include condition="!Skin.HasSetting(DisableViewMode.PosterShowcase) + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml)]">View_Posters_Showcase</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.BannerWall) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml)]">View_Posters_BannerWall</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.PosterShowcase) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml)]">View_Posters_Showcase</include>
 
-      <include condition="!Skin.HasSetting(DisableViewMode.SquareShowcase) + [Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyPrograms.xml)]">View_Posters_SquareShowcase</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.SquareShowcase) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyPrograms.xml)]">View_Posters_SquareShowcase</include>
 
-      <include condition="!Skin.HasSetting(DisableViewMode.LandscapeShowcase) + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_LandscapeShowcase</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.LandscapeShowcase) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_LandscapeShowcase</include>
       <include condition="[Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_MediaInfo</include>
 
-      <include condition="!Skin.HasSetting(DisableViewMode.LandscapeShowcase) + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_LandscapeShowcasePanel</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.LandscapeShowcase) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_LandscapeShowcasePanel</include>
 
-      <include condition="!Skin.HasSetting(DisableViewMode.BigPosters) + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml)]">View_Posters_BigPosters</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.BigPosters) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml)]">View_Posters_BigPosters</include>
 
-      <include condition="!Skin.HasSetting(DisableViewMode.Lovefilm) + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_Lovefilm</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.Lovefilm) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyPrograms.xml) | Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_Lovefilm</include>
 
-      <include condition="!Skin.HasSetting(DisableViewMode.EpisodeList) + [Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_EpisodeList</include>
+      <include condition="[!Skin.HasSetting(DisableViewMode.EpisodeList) | $EXP[AuraFlixViewtypeRulesActive]] + [Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_EpisodeList</include>
 
       <include condition="[Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(MyMusicNav.xml)]">View_Posters_SeasonList</include>
 
@@ -53,6 +53,7 @@
 		<scrolltime>500</scrolltime>
                 <visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons) | Container.Content(artists) | Container.Content(videos) | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
                 <include>View_NotTheseWindows</include>
+                <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_512]</visible>
                 <viewtype label="$LOCALIZE[31474]">list</viewtype>
                 <include content="View_Forced">
                 <param name="string" value="$LOCALIZE[31474]" />
@@ -143,6 +144,7 @@
           <visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(actors) | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
           <pagecontrol>60</pagecontrol>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_51]</visible>
           <viewtype label="$LOCALIZE[31358]">icon</viewtype>
           <include content="View_Forced">
             <param name="string" value="$LOCALIZE[31358]" />
@@ -169,6 +171,7 @@
           <visible>Container.Content(seasons) | Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(episodes) | Container.Content(videos) | Container.Content(artists) | Container.Content(images) | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
           <pagecontrol>60</pagecontrol>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_52]</visible>
           <viewtype label="$LOCALIZE[31359]">icon</viewtype>
           <include content="View_Forced">
             <param name="string" value="$LOCALIZE[31359]" />
@@ -198,6 +201,7 @@
           <pagecontrol>60</pagecontrol>
           <visible>[!Container.Content(movies) + !Container.Content(tvshows) + !Container.Content(seasons) + !Container.Content(songs) + !Container.Content(videos) + !Container.Content(episodes) + !Container.Content(sets) + !Container.Content(actors) + !Container.Content(images)] | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_53]</visible>
           <viewtype label="$LOCALIZE[31360]">icon</viewtype>
           <include content="View_Forced">
             <param name="string" value="$LOCALIZE[31360]" />
@@ -225,6 +229,7 @@
           <pagecontrol>60</pagecontrol>
           <visible>[!Container.Content(movies) + !Container.Content(tvshows) + !Container.Content(seasons) + !Container.Content(songs) + !Container.Content(videos) + !Container.Content(episodes) + !Container.Content(sets) + !Container.Content(actors) + !Container.Content(images)] | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_503]</visible>
           <viewtype label="$LOCALIZE[31397]">icon</viewtype>
           <include content="View_Forced">
             <param name="string" value="$LOCALIZE[31397]" />
@@ -251,6 +256,7 @@
           <visible>Container.Content(tvshows) | Container.Content(movies) | Container.Content(sets)</visible>
           <pagecontrol>60</pagecontrol>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_54]</visible>
           <viewtype label="$LOCALIZE[31370]">icon</viewtype>
           <include content="View_Forced">
             <param name="string" value="$LOCALIZE[31370]" />
@@ -284,6 +290,7 @@
           <focusposition>0</focusposition>
           <movement>6</movement>
           <visible>Container.Content(movies) | Container.Content(episodes) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_55]</visible>
           <viewtype label="$LOCALIZE[31161]">showcase</viewtype>
           <include>View_Movement_Vertical</include>
           <onleft>55</onleft>
@@ -342,6 +349,7 @@
           <height>470</height>
           <focusposition>0</focusposition>
           <movement>2</movement>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_509]</visible>
           <viewtype label="$LOCALIZE[31467]">showcase panel</viewtype>
           <include>View_Movement_Vertical</include>
           <pagecontrol>60</pagecontrol>
@@ -396,6 +404,7 @@
           <height>470</height>
           <focusposition>0</focusposition>
           <movement>2</movement>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_56]</visible>
           <viewtype label="$LOCALIZE[31361]">showcase</viewtype>
           <include>View_Movement_Vertical</include>
           <pagecontrol>60</pagecontrol>
@@ -407,11 +416,13 @@
           </include>
           <visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(episodes) | Container.Content(videos) | Container.Content(artists) | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
           <include>View_NotTheseWindows</include>
-          <include content="View_Posters_Layout">
+          <include condition="!Skin.HasSetting(ViewMode.LandscapeShowcase.LandscapePoster)" content="View_Posters_Layout">
             <param name="id" value="56" />
             <param name="orientation" value="horizontal" />
             <param name="landscape" default="true" />
           </include>
+          <onfocus condition="Skin.HasSetting(ViewMode.LandscapeShowcase.LandscapePoster)">RunScript(special://skin/resources/scripts/landscape_tags.py,56)</onfocus>
+          <include condition="Skin.HasSetting(ViewMode.LandscapeShowcase.LandscapePoster)">View_Posters_LandscapePosterShowcase_Layout</include>
         </control>
         <include content="Object_Info" condition="Skin.HasSetting(DisableNetflixView)">
           <param name="id" value="56" />
@@ -433,6 +444,37 @@
       </control>
     </control>
   </include>
+  <include name="View_Posters_LandscapePosterShowcase_Layout">
+    <orientation>horizontal</orientation>
+    <itemlayout width="widget_poster_width" height="widget_poster_height">
+      <include content="Widget_Items_ItemLayout">
+        <param name="id" value="56" />
+        <param name="poster" value="true" />
+      </include>
+    </itemlayout>
+    <focusedlayout width="widget_poster_width" height="widget_poster_height" condition="!Control.HasFocus(56)">
+      <include content="Widget_Items_FocusedLayout">
+        <param name="id" value="56" />
+        <param name="poster" value="true" />
+      </include>
+    </focusedlayout>
+    <focusedlayout width="640" height="widget_poster_height" infoupdate="100" condition="Control.HasFocus(56) + true">
+      <include content="Widget_Items_FocusedLayout">
+        <param name="id" value="56" />
+        <param name="cardtags" value="true" />
+        <param name="landscapewide" value="true" />
+      </include>
+    </focusedlayout>
+    <focusedlayout width="widget_landscapewide_width" height="widget_poster_height" infoupdate="100" condition="Control.HasFocus(56) + false">
+      <include content="Widget_Items_FocusedLayout">
+        <param name="id" value="56" />
+        <param name="cardtags" value="true" />
+        <param name="landscapenetflix" value="true" />
+        <param name="suppressclearlogo" value="true" />
+      </include>
+    </focusedlayout>
+  </include>
+
   <include name="View_Posters_SquareShowcase">
     <control type="group">
       <visible>Control.IsVisible(57)</visible>
@@ -446,6 +488,7 @@
           <height>484</height>
           <focusposition>0</focusposition>
           <movement>4</movement>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_57]</visible>
           <viewtype label="$LOCALIZE[31362]">showcase</viewtype>
           <include>View_Movement_Vertical</include>
           <pagecontrol>60</pagecontrol>
@@ -513,6 +556,7 @@
           <height>poster_height</height>
           <focusposition>0</focusposition>
           <movement>0</movement>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_58]</visible>
           <viewtype label="$LOCALIZE[31363]">icon</viewtype>
           <include>View_Movement_Vertical</include>
           <pagecontrol>60</pagecontrol>
@@ -588,6 +632,7 @@
         <control type="wraplist" id="59">
           <visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(artists) | $EXP[Exp_IsPluginAdvancedLauncher]</visible>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_59]</visible>
           <viewtype label="$LOCALIZE[31231]">icon</viewtype>
           <include content="View_Forced">
             <param name="string" value="$LOCALIZE[31231]" />
@@ -702,6 +747,7 @@
           <left>60</left>
           <visible>!Container.Content(episodes)</visible>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_511]</visible>
           <viewtype label="$LOCALIZE[31473]">icon</viewtype>
           <scrolltime tween="sine" easing="out">500</scrolltime>
 	  <orientation>horizontal</orientation>
@@ -782,6 +828,7 @@
           <left>60</left>
           <visible>!Container.Content(episodes)</visible>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_510]</visible>
           <viewtype label="$LOCALIZE[31472]">icon</viewtype>
           <scrolltime tween="sine" easing="out">500</scrolltime>
 	  <orientation>horizontal</orientation>
@@ -859,7 +906,7 @@
       <include>Animation_Right</include>
       <animation effect="slide" end="250,0" time="500" condition="Control.HasFocus(400) | Control.HasFocus(401)">Conditional</animation>
       <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="50" time="600" condition="Control.HaFocus(506)">Conditional</animation>
+      <animation effect="fade" start="0" end="100" delay="50" time="600" condition="Control.HasFocus(506)">Conditional</animation>
       <texture background="true">$VAR[Image_MainMenu_fanart_aurahub]</texture>
       <fadetime>500</fadetime>
       <top>-60</top>
@@ -903,6 +950,7 @@
           <left>40</left>
           <visible>!Container.Content(episodes)</visible>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_506]</visible>
           <viewtype label="$LOCALIZE[31480]">icon</viewtype>
           <include>Animation_FocusBounce_Small</include>
           <scrolltime tween="sine" easing="out">500</scrolltime>
@@ -1033,7 +1081,7 @@
       <include>Animation_Right</include>
       <animation effect="slide" end="250,0" time="500" condition="Control.HasFocus(400) | Control.HasFocus(401)">Conditional</animation>
       <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="50" time="600" condition="Control.HaFocus(505)">Conditional</animation>
+      <animation effect="fade" start="0" end="100" delay="50" time="600" condition="Control.HasFocus(505)">Conditional</animation>
       <texture background="true">$VAR[Image_MainMenu_fanart_aurahub]</texture>
       <fadetime>500</fadetime>
       <top>-60</top>
@@ -1079,6 +1127,7 @@
 	  <movement>5</movement>
           <visible>!Container.Content(episodes)</visible>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_505]</visible>
           <viewtype label="$LOCALIZE[31469]">icon</viewtype>
           <include>Animation_FocusBounce_Small</include>
           <scrolltime tween="sine" easing="out">500</scrolltime>
@@ -1238,6 +1287,7 @@
 	  <onleft>507</onleft>
           <visible>Container.Content(seasons)</visible>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_507]</visible>
           <viewtype label="$LOCALIZE[31470]">icon</viewtype>
           <include>Animation_FocusBounce_Small</include>
           <include content="View_Forced">
@@ -1499,6 +1549,7 @@
           <left>30</left>
           <visible>Container.Content(seasons)</visible>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_504]</visible>
           <viewtype label="$LOCALIZE[31468]">icon</viewtype>
           <include>Animation_FocusBounce_Small</include>
           <include content="View_Forced">
@@ -1776,6 +1827,7 @@
           <focusposition>1</focusposition>
           <movement>2</movement>
           <include>View_NotTheseWindows</include>
+          <visible>!$EXP[AuraFlixViewtypeRulesActive] | $EXP[AuraFlixView_502]</visible>
           <viewtype label="$LOCALIZE[31385]">icon</viewtype>
           <include content="View_Forced">
             <param name="string" value="$LOCALIZE[31385]" />
@@ -3145,7 +3197,7 @@
         <bordersize>10</bordersize>
         <texture diffuse="diffuse/widgetlandscape.png" background="true" fallback="DefaultFanartFallback.jpg">$VAR[Image_Fanart]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>!String.Contains(ListItem.Path,plugin.video.youtube)</visible>
+        <visible>![String.Contains(ListItem.Path,plugin.video.youtube) | String.Contains(ListItem.Path,tmdbm.trailers)]</visible>
       </control>
 <!--
         <control type="image">
@@ -3155,7 +3207,7 @@
 	 <centerleft>50%</centerleft>
          <texture background="true" diffuse="diffuse/widgetlandscape.png">$VAR[Image_Poster]</texture>
          <aspectratio scalediffuse="false">keep</aspectratio>
-        <visible>!String.Contains(ListItem.Path,plugin.video.youtube)</visible>
+        <visible>![String.Contains(ListItem.Path,plugin.video.youtube) | String.Contains(ListItem.Path,tmdbm.trailers)]</visible>
         <visible>String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape)) | String.Contains(ListItem.Art(fanart),w1280None)</visible>
         </control>
 -->
@@ -3163,7 +3215,7 @@
         <bordersize>10</bordersize>
         <texture fallback="DefaultFanartFallback.jpg" diffuse="diffuse/widgetlandscape.png" background="true">$INFO[ListItem.Icon]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>String.Contains(ListItem.Path,plugin.video.youtube)</visible>
+        <visible>[String.Contains(ListItem.Path,plugin.video.youtube) | String.Contains(ListItem.Path,tmdbm.trailers)]</visible>
       </control>
         <control type="image">
           <centertop>55%</centertop>

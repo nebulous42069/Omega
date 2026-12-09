@@ -85,7 +85,9 @@
 				<orientation>horizontal</orientation>
 				<!-- <autoscroll time="3000">!Control.HasFocus(11)</autoscroll> -->
 				<scrolltime easing="inout" tween="sine">300</scrolltime>
-				<onclick>RunScript(plugin.video.themoviedb.helper,add_path=plugin://plugin.video.themoviedb.helper/?info=details&amp;type=person&amp;query=$INFO[Container(11).ListItem.Label],call_auto=1190,prevent_del,delay=0.35)</onclick>
+				<include content="Defs_TMDBPersonClick">
+				  <param name="item" value="Container(11).ListItem" />
+				</include>
 				<itemlayout height="330" width="231">
 					<control type="group">
 						<left>30</left>
@@ -131,14 +133,13 @@
 				<content target="video">plugin://plugin.video.themoviedb.helper/?info=cast&amp;type=$VAR[osdcasttype]&amp;query=$VAR[osdcast]</content>
 			</control>
 			<control type="label">
-				<include content="ItemLeft" condition="![Skin.HasSetting(SmallOSDVideo) + Window.IsVisible(fullscreenvideo) + !Window.IsActive(fullscreeninfo)]">
+				<include content="left" condition="![Skin.HasSetting(SmallOSDVideo) + Window.IsVisible(fullscreenvideo) + !Window.IsActive(fullscreeninfo)]">
 					<param name="left" value="460"/>
 				</include>
-				<include content="ItemLeft" condition="[Skin.HasSetting(SmallOSDVideo) + Window.IsVisible(fullscreenvideo) + !Window.IsActive(fullscreeninfo)]">
+				<include content="left" condition="[Skin.HasSetting(SmallOSDVideo) + Window.IsVisible(fullscreenvideo) + !Window.IsActive(fullscreeninfo)]">
 					<param name="left" value="30"/>
 				</include>
 				<top>372</top>
-				<left>200</left>
 				<align>center</align>
 				<height>41</height>
 				<font>font12</font>

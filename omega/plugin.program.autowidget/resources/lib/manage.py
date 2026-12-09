@@ -9,7 +9,6 @@ from resources.lib.common import utils
 
 _addon_data = settings.get_addon_info("profile")
 _userdata = "special://profile/"
-_skin_shortcuts = settings.get_addon_info("profile", addon="script.skinshortcuts")
 
 
 def clean(widget_id=None, notify=False, all=False):
@@ -17,6 +16,12 @@ def clean(widget_id=None, notify=False, all=False):
         for widget in find_defined_widgets():
             clean(widget_id=widget["id"])
         return find_defined_widgets()
+
+    if widget_id:
+        widget = get_widget_by_id(widget_id)
+        # The skin's generated widget references may be unavailable during startup.
+        if widget and widget.get("action") == "merged" and get_group_by_id(widget.get("group")):
+            return False
 
     files = []
     dialog = xbmcgui.Dialog()
@@ -36,19 +41,28 @@ def clean(widget_id=None, notify=False, all=False):
             )
             if xbmcvfs.exists(path):
                 files.append(path)
-    if _skin_shortcuts and xbmcvfs.exists(_skin_shortcuts):
-        for xml in xbmcvfs.listdir(_skin_shortcuts)[1]:
-            ext = xml.split(".")
-            if ext[-1] in ["xml", "properties"]:
-                path = os.path.join(_skin_shortcuts, xml)
-                files.append(path)
+    skin_shortcuts = settings.get_addon_info("profile", addon="script.skinshortcuts")
+    if skin_shortcuts and xbmcvfs.exists(skin_shortcuts):
+        for filename in xbmcvfs.listdir(skin_shortcuts)[1]:
+            if filename.endswith((".xml", ".properties", ".userdata.json")):
+                files.append(os.path.join(skin_shortcuts, filename))
+
+    # Skin Shortcuts generates the live widget URLs in the active skin's
+    # resolution folders, such as 1080i.
+    skin_root = "special://skin/"
+    for folder in xbmcvfs.listdir(skin_root)[0]:
+        path = os.path.join(
+            skin_root, folder, "script-skinshortcuts-includes.xml"
+        )
+        if xbmcvfs.exists(path):
+            files.append(path)
 
     removed = 0
 
     if widget_id:
         found = False
         for file in files:
-            if widget_id in utils.read_file(file):
+            if widget_id in (utils.read_file(file) or ""):
                 found = True
                 utils.log("{} found in {}; not cleaning".format(widget_id, file))
                 break
@@ -66,7 +80,7 @@ def clean(widget_id=None, notify=False, all=False):
             found = True
         else:
             for file in files:
-                if widget["id"] in utils.read_file(file):
+                if widget["id"] in (utils.read_file(file) or ""):
                     found = True
                     utils.log("{} found in {}; not cleaning".format(widget["id"], file))
                     break

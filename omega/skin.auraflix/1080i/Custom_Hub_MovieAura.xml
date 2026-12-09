@@ -4,8 +4,11 @@
   <onload condition="Control.IsVisible(300)">SetFocus(5055)</onload>
   <onunload>ClearProperty(TMDBHelper.WidgetContainer,Home)</onunload>
   <onunload>ClearProperty(spothubscroll,home)</onunload>
+  <onload condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3920) + String.IsEqual(Window(Home).Property(AuraFlix.HubChain.RestoreWindow),3920)">RunScript(special://skin/resources/scripts/hub_chain.py,restore,3920)</onload>
+  <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
   <controls>
     <include>Global_Background</include>
+    <include>AuraFlix_WidgetTrailerPreview</include>
    <control type="group">
     <animation effect="slide" end="0,-40" time="0" condition="Skin.HasSetting(AuraHubSpacingSmall)">Conditional</animation>
     <control type="group">
@@ -25,6 +28,8 @@
    </control>
    </control>
     <control type="button" id="5051">
+      <ondown condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3920) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next))">RunScript(special://skin/resources/scripts/hub_chain.py,down,3920)</ondown>
+      <onup condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3920)">RunScript(special://skin/resources/scripts/hub_chain.py,up,3920)</onup>
      <centerleft>50%</centerleft>
      <centertop>50%</centertop>
      <width>700</width>
@@ -33,18 +38,23 @@
      <textcolor>white</textcolor>
      <focusedcolor>White</focusedcolor>
      <texturefocus colordiffuse="$VAR[ColorHighlight]" border="16">common/white.png</texturefocus>
-     <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=aurahubmovies)</onclick>
-     <visible>!Integer.IsGreater(Container(5055).NumItems,0) + !Container(5055).IsUpating</visible>
+     <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,aurahubmovies)</onclick>
+     <visible>!Integer.IsGreater(Container(5055).NumItems,0) + !Container(5055).IsUpdating</visible>
     </control>
     <control type="button" id="5555">
      <onright>5055</onright>
      <onfocus>SetFocus(5055)</onfocus>
     </control>
     <control type="button" id="5050">
-     <onfocus condition="!Integer.IsGreater(Container(5055).NumItems,0) + !Container(5055).IsUpating">SetFocus(5051)</onfocus>
-     <onfocus condition="Integer.IsGreater(Container(5055).NumItems,0) | [!Integer.IsGreater(Container(5055).NumItems,0) + Container(5055).IsUpating]">SetFocus(5055)]</onfocus>
+     <onfocus condition="!Integer.IsGreater(Container(5055).NumItems,0) + !Container(5055).IsUpdating">SetFocus(5051)</onfocus>
+     <onfocus condition="Integer.IsGreater(Container(5055).NumItems,0) | [!Integer.IsGreater(Container(5055).NumItems,0) + Container(5055).IsUpdating]">SetFocus(5055)]</onfocus>
     </control> 
    <control type="grouplist" id="5055">
+      <ondown condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3920) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next))">RunScript(special://skin/resources/scripts/hub_chain.py,down,3920)</ondown>
+      <onup condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3920)">RunScript(special://skin/resources/scripts/hub_chain.py,up,3920)</onup>
+        <onup condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3920)] + [!String.IsEmpty(Window(Home).Property(AuraFlix.HubReturnRow))]">SetProperty(AuraFlix.HubReturnPending,true,Home)</onup>
+        <onup condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3920)] + [!String.IsEmpty(Window(Home).Property(AuraFlix.HubReturnRow))]">ActivateWindow(Home)</onup>
+        <onup condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3920)] + [String.IsEmpty(Window(Home).Property(AuraFlix.HubReturnRow))]">5055</onup>
         <include>Animation_Right</include>
         <animation effect="slide" end="270,0" time="500" condition="Control.HasFocus(401) | Control.HasFocus(300)">Conditional</animation>
         <include condition="Skin.HasSetting(AuraHubSpacingSmall)">AuraHub_Small_top</include>
@@ -59,7 +69,8 @@
         <onleft condition="Skin.HasSetting(DisableSubMenuVert) + !Skin.HasSetting(DisableMainMenuHubs)">SetFocus(401,2)</onleft>
         <onleft condition="Skin.HasSetting(DisableMainMenuHubs)">SetFocus(300,$INFO[Window(Home).Property(MainMenuPosition)])</onleft>
         <include>skinshortcuts-template-aurahubmovies</include>
-    </control>
+    
+      <ondown condition="![String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3920) + !String.IsEmpty(Window(Home).Property(AuraFlix.HubChain.Next))]">5055</ondown></control>
         <include content="mainmenu_hub" condition="Skin.HasSetting(DisableMainMenuHubs)">
           <param name="id" value="300" />
         </include>

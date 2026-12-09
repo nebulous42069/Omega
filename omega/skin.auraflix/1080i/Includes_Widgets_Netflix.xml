@@ -21,22 +21,22 @@
 
             <onunfocus condition="$PARAM[submenu]">SetProperty(listposition,0,home)</onunfocus>
             <onunfocus condition="$PARAM[submenu]">SetProperty(landscapeposition,0,home)</onunfocus>
-            <onback condition="Window.IsActive(2111) | Window.IsActive(2112) | Window.IsActive(2113)| Window.IsActive(2114) | Window.IsActive(2115)| Window.IsActive(2116) | Window.IsActive(2117) | Window.IsVisible(4010) | Window.IsVisible(4020)">505</onback>
-            <onback condition="!Integer.IsEqual(Container($PARAM[id]).Position,0) | Container($PARAM[id]).HasPrevious">Control.Move($PARAM[id],$INFO[Container($PARAM[id]).CurrentItem,-,])</onback>
-            <onback condition="!Integer.IsEqual(Container($PARAM[id]).Position,0) | Container($PARAM[id]).HasPrevious">Control.Move($PARAM[id],1)</onback>
-            <onback condition="Integer.IsEqual(Container($PARAM[id]).Position,0) + !Container($PARAM[id]).HasPrevious">SetFocus(302)</onback>
-            <onback condition="Integer.IsEqual(Container($PARAM[id]).Position,0) + !Container($PARAM[id]).HasPrevious">SetFocus(300)</onback>
+            <onback condition="$EXP[NetflixListHubs]">505</onback>
+            <onback condition="![$EXP[NetflixListHubs]] + [!Integer.IsEqual(Container($PARAM[id]).Position,0) | Container($PARAM[id]).HasPrevious]">Control.Move($PARAM[id],$INFO[Container($PARAM[id]).CurrentItem,-,])</onback>
+            <onback condition="![$EXP[NetflixListHubs]] + [!Integer.IsEqual(Container($PARAM[id]).Position,0) | Container($PARAM[id]).HasPrevious]">Control.Move($PARAM[id],1)</onback>
+            <onback condition="![$EXP[NetflixListHubs]] + [Integer.IsEqual(Container($PARAM[id]).Position,0) + !Container($PARAM[id]).HasPrevious]">SetFocus(302)</onback>
+            <onback condition="![$EXP[NetflixListHubs]] + [Integer.IsEqual(Container($PARAM[id]).Position,0) + !Container($PARAM[id]).HasPrevious]">SetFocus(300)</onback>
         </definition>
     </include>
 
     <include name="Widgets">
-        <include condition="Skin.HasSetting(DisableNetflixHomeSidemenu)">nosidemenu_widget_control</include>
+        <include condition="true">nosidemenu_widget_control</include>
         <control type="group">
-            <visible allowhiddenfocus="true">!$EXP[Exp_HideFurniture]</visible>
+            <visible allowhiddenfocus="true">!$EXP[Exp_HideFurniture] | [Window.IsActive(Home) + ControlGroup(330).HasFocus + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]</visible>
             <include>Animation_FadeInOut</include>
 
             <control type="group">
-        <animation effect="slide" end="320,0" delay="0" time="400" condition="Skin.HasSetting(DisableMenuVertFull) + [Control.HasFocus(300) | Control.HasFocus(302)]">Conditional</animation>
+        <animation effect="slide" end="320,0" delay="0" time="400" condition="false + [Control.HasFocus(300) | Control.HasFocus(302)]">Conditional</animation>
 
 <!--                <include>Animation_Right</include> -->
                 <include>Defs_InfoDialog_Visible</include>
@@ -56,38 +56,20 @@
                         <top>0</top>
                         <bottom>0</bottom>
 		       <control type="group">
-                        <include condition="Skin.HasSetting(DisableNetflixHome) + !Skin.HasSetting(DisableNetflixHomeAlt) + !Skin.HasSetting(DisableNetflixHomeMixed)">Object_Home_Netflix</include>
+                        <visible>!$EXP[AuraFlixHorizontalSpotlightBackground]</visible>
+                        <include condition="true + true + true">Object_Home_Netflix</include>
 	            </control>
 			  <control type="group">
-                        <include condition="Skin.HasSetting(DisableNetflixHome) + Skin.HasSetting(DisableNetflixHomeAlt) + !Skin.HasSetting(DisableNetflixHomeMixed)">Object_Home_Netflix_Alt</include>
+                        <visible>!$EXP[AuraFlixHorizontalSpotlightBackground]</visible>
+                        <include condition="true + false + true">Object_Home_Netflix_Alt</include>
                     </control>
                        <control type="group">
-                        <include condition="Skin.HasSetting(DisableNetflixHomeMixed) + Skin.HasSetting(DisableNetflixHome) + !Skin.HasSetting(DisableNetflixHomeAlt)">Object_Home_Netflix_Mixed</include>
+                        <visible>!$EXP[AuraFlixHorizontalSpotlightBackground]</visible>
+                        <include condition="false + true + true">Object_Home_Netflix_Mixed</include>
                     </control>
 
-	<control type="group">
-		<visible>Control.HasFocus(300) | Control.HasFocus(30222) | ControlGroup(505).HasFocus | ControlGroup(506).HasFocus | Control.HasFocus(1505) | Control.HasFocus(1506)</visible>
-	<control type="group">
-       	 	<include condition="Skin.HasSetting(EnableSpotlight)">Spotlight_Movies_Widget</include>
-        	<include condition="Skin.HasSetting(EnableSpotlight)">Spotlight_Tvshows_Widget</include>
-                <include condition="Skin.HasSetting(EnableSpotlight)">Spotlight_Tvshows_Info</include>
-                <include condition="Skin.HasSetting(EnableSpotlight)">Spotlight_Movies_Info</include>
-            </control>
-           <control type="group">
-        	<left>130</left>
-        	<top>390</top> 
-        	<animation effect="slide" end="0,-10" time="10" condition="String.IsEmpty(Container(1505).ListItem.Art(clearlogo))">Conditional</animation>
-        	<animation effect="slide" end="0,40" time="0" condition="String.IsEqual(Container(1505).ListItem.DBType,episode)">Conditional</animation>
-        	<include condition="Skin.HasSetting(EnableSpotlight)">Spotlight_Tvshows_buttons</include>
-            </control>
-           <control type="group">
-        	<left>130</left>
-        	<top>390</top>
-        	<animation effect="slide" end="0,-10" time="10" condition="String.IsEmpty(Container(1506).ListItem.Art(clearlogo))">Conditional</animation>
-        	<include condition="Skin.HasSetting(EnableSpotlight)">Spotlight_Movies_buttons</include>
-           </control>
-       </control>
-	
+        <include condition="false">Netflix_Home_Spotlight_Info</include>
+
 	<include>main_menu_title</include>
 
         <include condition="!Skin.HasSetting(DisableNetflixLargeWidget)" content="Widgets_Grouplist_Large">
@@ -107,6 +89,13 @@
                 <param name="submenu" value="$PARAM[submenu]" />
         </include>
 
+
+        <include content="AuraFlix_Spotlight_Card" condition="true">
+            <param name="placementvisible" value="!ControlGroup(330).HasFocus" />
+            <param name="left" value="66" />
+        </include>
+        <include condition="true">Netflix_Home_Spotlight_Info</include>
+
                         <control type="button" id="9966">
                             <onleft>300</onleft>
                             <onright>300</onright>
@@ -117,21 +106,23 @@
                             <height>1</height>
                             <top>-1000</top>
                             <onclick>ActivateWindow(Weather)</onclick>
-                            <visible>[String.IsEqual(Container(300).ListItem.Property(widget),Weather) | String.IsEqual(Container(300).ListItem.Property(widgetType),Weather Widget)] + !String.IsEmpty(Weather.Plugin)</visible>
+                            <visible>[String.IsEqual(Container(17002).ListItem.Property(widget),Weather) | [String.IsEqual(Container(17002).ListItem.Property(homeWidgetType),Weather Widget) | [String.IsEmpty(Container(17002).ListItem.Property(homeWidgetType)) + String.IsEqual(Container(17002).ListItem.Property(widgetType),Weather Widget)]]] + !String.IsEmpty(Weather.Plugin)</visible>
                             <animation effect="fade" end="0" condition="true">Conditional</animation>
                         </control>
 			<control type="group">
         		<include>WidgetHubScroll</include>
-			<visible>String.IsEqual(Container(300).ListItem.Property(widgethubscroll),true)</visible>
+			<visible>String.IsEqual(Container(17002).ListItem.Property(widgethubscroll),true)</visible>
 			</control>
                         <control type="group">
-                            <visible>[String.IsEqual(Container(300).ListItem.Property(widget),Weather) | String.IsEqual(Container(300).ListItem.Property(widgetType),Weather Widget)] + !String.IsEmpty(Weather.Plugin)</visible>
+                            <visible>[String.IsEqual(Container(17002).ListItem.Property(widget),Weather) | [String.IsEqual(Container(17002).ListItem.Property(homeWidgetType),Weather Widget) | [String.IsEmpty(Container(17002).ListItem.Property(homeWidgetType)) + String.IsEqual(Container(17002).ListItem.Property(widgetType),Weather Widget)]]] + !String.IsEmpty(Weather.Plugin)</visible>
                             <include>Weather</include>
                         </control>
                         <control type="group">
-                            <visible>String.IsEqual(Container(300).ListItem.Property(widget),Settings) | String.IsEqual(Container(300).ListItem.Property(widgetType),Settings Widget)</visible>
+                            <visible>String.IsEqual(Container(17002).ListItem.Property(widget),Settings) | [String.IsEqual(Container(17002).ListItem.Property(homeWidgetType),Settings Widget) | [String.IsEmpty(Container(17002).ListItem.Property(homeWidgetType)) + String.IsEqual(Container(17002).ListItem.Property(widgetType),Settings Widget)]]</visible>
               <include condition="Skin.HasSetting(SettingsNew)">Widget_Settings</include>
-              <include condition="!Skin.HasSetting(SettingsNew)">Widget_Settings_New</include>
+              <include condition="!Skin.HasSetting(SettingsNew)" content="Settings_CompactScreen">
+                <param name="top" value="30" />
+              </include>
                         </control>
                     </control>
                 </control>
@@ -139,11 +130,38 @@
         </control>
     </include>
 
+    <include name="Netflix_Home_Spotlight_Info">
+	<control type="group">
+		<visible>Control.HasFocus(300) | Control.HasFocus(30222) | ControlGroup(505).HasFocus | ControlGroup(506).HasFocus | Control.HasFocus(1505) | Control.HasFocus(1506)</visible>
+	<control type="group">
+       	 	<include>Spotlight_Movies_Widget</include>
+        	<include>Spotlight_Tvshows_Widget</include>
+                <include condition="!$EXP[AuraFlixVerticalSpotlight]">Spotlight_Tvshows_Info</include>
+                <include condition="!$EXP[AuraFlixVerticalSpotlight]">Spotlight_Movies_Info</include>
+            </control>
+           <control type="group">
+        	<left>130</left>
+        	<include condition="true + true">spotlightfull_buttons_horizontal_top</include>
+                <include condition="![true + true]">spotlightfull_buttons_top</include> 
+        	<animation effect="slide" end="0,-10" time="10" condition="String.IsEmpty(Container(1505).ListItem.Art(clearlogo))">Conditional</animation>
+        	<animation effect="slide" end="0,40" time="0" condition="![true + true] + String.IsEqual(Container(1505).ListItem.DBType,episode)">Conditional</animation>
+        	<include condition="!$EXP[AuraFlixVerticalSpotlight]">Spotlight_Tvshows_buttons</include>
+            </control>
+           <control type="group">
+        	<left>130</left>
+        	<include condition="true + true">spotlightfull_buttons_horizontal_top</include>
+                <include condition="![true + true]">spotlightfull_buttons_top</include>
+        	<animation effect="slide" end="0,-10" time="10" condition="String.IsEmpty(Container(1506).ListItem.Art(clearlogo))">Conditional</animation>
+        	<include condition="!$EXP[AuraFlixVerticalSpotlight]">Spotlight_Movies_buttons</include>
+           </control>
+       </control>
+    </include>
+
     <include name="Widget_Settings">
         <control type="group">
             <top>view_top</top>
-        <animation effect="slide" end="60,0" condition="Skin.HasSetting(DisableNetflixHomeSidemenu)">Conditional</animation>
-        <animation effect="slide" end="90,-50" condition="!Skin.HasSetting(DisableNetflixHomeSidemenu)">Conditional</animation>
+        <animation effect="slide" end="60,0" condition="true">Conditional</animation>
+        <animation effect="slide" end="90,-50" condition="false">Conditional</animation>
             <right>view_pad</right>
             <bottom>view_pad</bottom>
             <control type="grouplist">
@@ -300,7 +318,7 @@
                         <description>Customise Home Menu</description>
                         <label>$LOCALIZE[31753]</label> <!-- Customize Home -->
                         <label2>Menu • Submenu • Widgets</label2>
-                        <onclick>RunScript(script.skinshortcuts,type=manage&amp;group=mainmenu)</onclick>
+                        <onclick>RunScript(special://skin/resources/scripts/edit_shortcuts.py,mainmenu)</onclick>
                         <icon>special://skin/extras/icons/tags.png</icon>
                     </item>
                     
@@ -424,6 +442,7 @@
                     <include content="Defs_BusySpinner">
                         <param name="label" value="$LOCALIZE[31138]..." />
                     </include>
+                    <visible>![Window.IsVisible(Home) + Control.IsVisible(9327)]</visible>
                     <visible>Container($PARAM[id]).IsUpdating + !Integer.IsGreater(Container($PARAM[id]).NumItems,0)</visible>
                 </control>
             </control>
@@ -435,6 +454,7 @@
                 <height>widget_poster_spacer</height>
                 <visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | Container(300).OnNext | Container(300).OnPrevious | String.IsEmpty(Window(Home).Property(WidgetLoading))]</visible>
                 <include content="Widget_Items" condition="!$PARAM[submenu]">
+                    <param name="deferWidgetPath" value="$PARAM[deferWidgetPath]" />
                     <param name="id" value="$PARAM[id]" />
                     <param name="target" value="$PARAM[target]" />
                     <param name="content" value="$PARAM[content]" />
@@ -483,6 +503,7 @@
 
 
     <include name="Widget">
+        <param name="deferWidgetPath" default="false" />
         <param name="submenu" default="false" />
         <param name="genres" default="false" />
         <param name="studios" default="false" />
@@ -509,6 +530,8 @@
 
         <definition>
             <control type="group" id="2$PARAM[id]">
+              <animation effect="fade" start="100" end="0" time="100" reversible="true" condition="![Window.IsVisible(10138) + String.IsEqual(Window(Home).Property(AuraFlix.WidgetTrailerRequest),$PARAM[id])] + Window.IsVisible(Home) + true + true + [$EXP[AuraFlixMovieSpotlightConfigured] | $EXP[AuraFlixTVSpotlightConfigured]] + ControlGroup(330).HasFocus + !Control.HasFocus(3001) + !Control.HasFocus(30223) + !String.IsEqual(Window(Home).Property(AuraFlix.ChannelRowFocused),true) + !Control.HasFocus($PARAM[id])">Conditional</animation>
+
                 <visible>$PARAM[visible]</visible>
                 <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
                 <include condition="$PARAM[landscapepanelcondition] + !Skin.HasSetting(DisableNetflixSmallWidget) + Window.IsVisible(Home)">netflix_landscape_panel_top</include>
@@ -517,7 +540,7 @@
                 <include condition="$PARAM[landscapepanelcondition] + !Skin.HasSetting(DisableNetflixSmallWidget) + !Window.IsVisible(Home)">netflix_landscape_panel_height_hub</include>
                 <include condition="!$PARAM[landscapepanelcondition] + !Skin.HasSetting(DisableNetflixSmallWidget) + !Window.IsVisible(Home)">netflix_largewidgets_height_hub</include>
                 <include condition="Skin.HasSetting(DisableNetflixSmallWidget)">netflix_smallwidgets_top</include>
-		<animation effect="slide" end="0,-40" time="0" condition="!Window.IsVisible(Home) + !Window.IsVisible(3810) + !Window.IsVisible(3820)">Conditional</animation>
+		<animation effect="slide" end="0,-40" time="0" condition="!Window.IsVisible(Home) + !$EXP[TVNetflixHubVisible] + !$EXP[MovieNetflixHubVisible]">Conditional</animation>
 		<animation effect="slide" end="0,-40" time="0" condition="Window.IsVisible(DialogVideoInfo.xml)">Conditional</animation>
                 <include content="Widget_Label">
                     <param name="id" value="$PARAM[id]" />
@@ -532,7 +555,7 @@
                 <texture background="true">special://skin/media/dialogs/loading_poster_netflix.png</texture>
                 <aspectratio>keep</aspectratio>
                 <visible>$PARAM[postercondition]</visible>
-                <visible>!Window.IsVisible(Home) + !Window.IsVisible(1138) + !Window.IsVisible(3910) + !Window.IsVisible(3920) + !Window.IsVisible(3810) + !Window.IsVisible(3820)</visible>
+                <visible>!Window.IsVisible(Home) + !Window.IsVisible(1138) + !Window.IsVisible(3910) + !Window.IsVisible(3920) + !$EXP[TVNetflixHubVisible] + !$EXP[MovieNetflixHubVisible]</visible>
                 <visible>!Integer.IsGreater(Container($PARAM[id]).NumItems,0) + Container($PARAM[id]).IsUpdating</visible>
            </control>
             <control type="image" id="35055">
@@ -542,7 +565,7 @@
                 <texture background="true">special://skin/media/dialogs/loading_landscape_netflix.png</texture>
                 <aspectratio>keep</aspectratio>
                 <visible>!$PARAM[postercondition]</visible>
-                <visible>!Window.IsVisible(Home) + !Window.IsVisible(1138) + !Window.IsVisible(3910) + !Window.IsVisible(3920) + !Window.IsVisible(3810) + !Window.IsVisible(3820)</visible>
+                <visible>!Window.IsVisible(Home) + !Window.IsVisible(1138) + !Window.IsVisible(3910) + !Window.IsVisible(3920) + !$EXP[TVNetflixHubVisible] + !$EXP[MovieNetflixHubVisible]</visible>
                 <visible>!Integer.IsGreater(Container($PARAM[id]).NumItems,0) +  Container($PARAM[id]).IsUpdating</visible>
            </control>
                 <control type="group">
@@ -554,22 +577,28 @@
                     <include content="Defs_BusySpinner">
                         <param name="label" value="$LOCALIZE[31138]..." />
                     </include>
+                    <visible>![Window.IsVisible(Home) + Control.IsVisible(9327)]</visible>
                     <visible>[Container($PARAM[id]).IsUpdating + !Integer.IsGreater(Container($PARAM[id]).NumItems,0)] | [Window.IsVisible(1138) + Container($PARAM[id]).IsUpdating]</visible>
                 </control>
             </control>
             <control type="$PARAM[controltype]" id="$PARAM[id]">
+
+              <animation effect="fade" start="100" end="0" time="100" reversible="true" condition="![Window.IsVisible(10138) + String.IsEqual(Window(Home).Property(AuraFlix.WidgetTrailerRequest),$PARAM[id])] + Window.IsVisible(Home) + true + true + [$EXP[AuraFlixMovieSpotlightConfigured] | $EXP[AuraFlixTVSpotlightConfigured]] + ControlGroup(330).HasFocus + !Control.HasFocus(3001) + !Control.HasFocus(30223) + !String.IsEqual(Window(Home).Property(AuraFlix.ChannelRowFocused),true) + !Control.HasFocus($PARAM[id])">Conditional</animation>
+              <onleft condition="Window.IsActive(4010) | Window.IsActive(4020) | Window.IsActive(2112) | Window.IsActive(2114) | Window.IsActive(2118)">505</onleft>
+              <onleft condition="![Window.IsActive(4010) | Window.IsActive(4020) | Window.IsActive(2112) | Window.IsActive(2114)] + Window.IsVisible(Home) + true">$PARAM[id]</onleft>
+              <onfocus condition="Window.IsActive(Home)">SetProperty(AuraFlix.WidgetTrailerRow,$PARAM[id],Home)</onfocus>
 	                <animation effect="fade" start="100" end="0" condition="Window.IsVisible(1138) + Container($PARAM[id]).IsUpdating">Conditional</animation>
 			<onback condition="ControlGroup(5600).HasFocus">9000</onback>
 			<scrolltime tween="linear">400</scrolltime>
-			<include condition="!$PARAM[landscapepanelcondition] + [Window.IsVisible(Home) | Window.IsVisible(3810) | Window.IsVisible(3820)]">netflix_largewidgets_top</include>
-      <include condition="$PARAM[landscapepanelcondition] + [Window.IsVisible(Home) | Window.IsVisible(3810) | Window.IsVisible(3820)]">netflix_landscape_panel_top_2</include>
-      <include condition="$PARAM[landscapepanelcondition] + [!Window.IsVisible(Home) | !Window.IsVisible(3810) | !Window.IsVisible(3820)]">netflix_landscape_panel_top_2_hub</include>
+			<include condition="!$PARAM[landscapepanelcondition] + [Window.IsVisible(Home) | $EXP[TVNetflixHubVisible] | $EXP[MovieNetflixHubVisible]]">netflix_largewidgets_top</include>
+      <include condition="$PARAM[landscapepanelcondition] + [Window.IsVisible(Home) | $EXP[TVNetflixHubVisible] | $EXP[MovieNetflixHubVisible]]">netflix_landscape_panel_top_2</include>
+      <include condition="$PARAM[landscapepanelcondition] + [!Window.IsVisible(Home) | !$EXP[TVNetflixHubVisible] | !$EXP[MovieNetflixHubVisible]]">netflix_landscape_panel_top_2_hub</include>
 			<movement>$PARAM[movement]</movement>
 			<include condition="$PARAM[submenu] + !Skin.HasSetting(SubmenuLabel)">Widget_Items_Submenu_Height</include>
 			<include condition="$PARAM[submenu] + Skin.HasSetting(SubmenuLabel)">Widget_Items_Submenu_Big_Height</include>
-			<include condition="!$PARAM[landscapepanelcondition] + !Skin.HasSetting(DisableNetflixLargeWidget) | Window.IsVisible(1138) | Window.IsVisible(3910) | Window.IsVisible(3920) | Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020) | Window.IsVisible(3820) | Window.IsVisible(2118)">Widget_Items_menu_Big_Height</include>
-      <include condition="$PARAM[landscapepanelcondition] + Window.IsVisible(Home) + !Skin.HasSetting(DisableNetflixLargeWidget) | Window.IsVisible(1138) | Window.IsVisible(3910) | Window.IsVisible(3920) | Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020) | Window.IsVisible(3820) | Window.IsVisible(2118)">netflix_landscape_panel_height_2</include>
-      <include condition="$PARAM[landscapepanelcondition] + !Window.IsVisible(Home) + !Skin.HasSetting(DisableNetflixLargeWidget) | Window.IsVisible(1138) | Window.IsVisible(3910) | Window.IsVisible(3920) | Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020) | Window.IsVisible(3820) | Window.IsVisible(2118)">netflix_landscape_panel_height_2_hub</include>
+			<include condition="!$PARAM[landscapepanelcondition] + !Skin.HasSetting(DisableNetflixLargeWidget) | Window.IsVisible(1138) | Window.IsVisible(3910) | Window.IsVisible(3920) | Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020) | $EXP[MovieNetflixHubVisible] | Window.IsVisible(2118)">Widget_Items_menu_Big_Height</include>
+      <include condition="$PARAM[landscapepanelcondition] + Window.IsVisible(Home) + !Skin.HasSetting(DisableNetflixLargeWidget) | Window.IsVisible(1138) | Window.IsVisible(3910) | Window.IsVisible(3920) | Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020) | $EXP[MovieNetflixHubVisible] | Window.IsVisible(2118)">netflix_landscape_panel_height_2</include>
+      <include condition="$PARAM[landscapepanelcondition] + !Window.IsVisible(Home) + !Skin.HasSetting(DisableNetflixLargeWidget) | Window.IsVisible(1138) | Window.IsVisible(3910) | Window.IsVisible(3920) | Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020) | $EXP[MovieNetflixHubVisible] | Window.IsVisible(2118)">netflix_landscape_panel_height_2_hub</include>
 			<include condition="!$PARAM[postercondition] + Skin.HasSetting(DisableNetflixSmallWidget) + !Window.IsVisible(1138) + !Window.IsVisible(3910) + !Window.IsVisible(3920) + ![Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020) | Window.IsVisible(2118)]">Widget_Items_menu_Small_Height</include>
                         <include condition="$PARAM[postercondition] + Skin.HasSetting(DisableNetflixSmallWidget) + !Window.IsVisible(1138) + !Window.IsVisible(3910) + !Window.IsVisible(3920) + ![Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020) | Window.IsVisible(2118)]">Widget_Items_menu_Small_Height_poster</include>
 	
@@ -577,6 +606,7 @@
 
 			<visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | Container(300).OnNext | Container(300).OnPrevious | String.IsEmpty(Window(Home).Property(WidgetLoading))]</visible>
 			<include content="Widget_Items" condition="!$PARAM[submenu]">
+			    <param name="deferWidgetPath" value="$PARAM[deferWidgetPath]" />
 			    <param name="id" value="$PARAM[id]" />
 			    <param name="target" value="$PARAM[target]" />
 			    <param name="content" value="$PARAM[content]" />
@@ -706,7 +736,7 @@
                 </control>
 			<control type="label">
 			    <left>5</left>
-			    <visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(DisableWidgetPlot) + Skin.HasSetting(DisableWidgetIMDB) + ![Window.IsVisible(Home) + Skin.HasSetting(DisableNetflixHome)] + Window.IsVisible(Home)</visible>
+			    <visible>Control.HasFocus($PARAM[id]) + Skin.HasSetting(DisableWidgetPlot) + Skin.HasSetting(DisableWidgetIMDB) + ![Window.IsVisible(Home) + true] + Window.IsVisible(Home)</visible>
 			    <textcolor>main_fg_70</textcolor>
 			    <height>20</height>
 			    <top>10</top>
@@ -894,6 +924,7 @@
 	    </include>
 
 	    <include name="Widget_Items">
+		<param name="deferWidgetPath" default="false" />
 		<param name="submenu" default="false" />
 		<param name="aspect" default="" />
 		<param name="sortby" default="" />
@@ -973,12 +1004,13 @@
 
 
             <include condition="!$PARAM[search] + !$PARAM[mylist1]" content="Widget_ContentInclude">
+                <param name="deferWidgetPath" value="$PARAM[deferWidgetPath]" />
                 <param name="target" value="$PARAM[target]" />
                 <param name="sortby" value="$PARAM[sortby]" />
                 <param name="sortorder" value="$PARAM[sortorder]" />
                 <param name="widgetContent" value="$PARAM[widgetContent]" />
                 <param name="content" value="$PARAM[content]" />
-                <param name="limit" value="$VAR[Label_WidgetItemLimit]" />
+                <param name="limit" value="$VAR[WidgetItemLimit]" />
                 <param name="id" value="$PARAM[id]" />
                 <param name="mylist1" value="$PARAM[mylist1]" />
             </include>
@@ -988,7 +1020,7 @@
                 <param name="sortorder" value="$PARAM[sortorder]" />
                 <param name="widgetContent" value="$PARAM[widgetContent]" />
                 <param name="content" value="$PARAM[content]" />
-                <param name="limit" value="$VAR[Label_WidgetItemLimit]" />
+                <param name="limit" value="$VAR[WidgetItemLimit]" />
                 <param name="id" value="$PARAM[id]" />
                 <param name="mylist1" value="$PARAM[mylist1]" />
             </include>
@@ -1001,7 +1033,7 @@
                 <param name="sortorder" value="$PARAM[sortorder]" />
                 <param name="widgetContent" value="$PARAM[widgetContent]" />
                 <param name="content" value="$PARAM[content]" />
-                <param name="limit" value="$VAR[Label_WidgetItemLimit]" />
+                <param name="limit" value="$VAR[WidgetItemLimit]" />
                 <param name="id" value="$PARAM[id]" />
 	        <param name="path" value="$PARAM[path]" />
         	<param name="path2" value="$PARAM[path2]" />
@@ -1011,7 +1043,7 @@
 	    </include>
 
     <include name="Widget_ContentInclude_Search">
-    <content target="$PARAM[target]" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" limit="$PARAM[limit]">$PARAM[path]$INFO[Skin.String(CustomSearchTerm)]$PARAM[path2]</content>
+    <content target="$PARAM[target]" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" limit="$PARAM[limit]">$PARAM[path]$VAR[SearchString]$PARAM[path2]</content>
         <content>
             <item>
                 <label>$LOCALIZE[31373]...</label>
@@ -1024,8 +1056,26 @@
     </include>
 
 
+  <include name="Widget_DirectoryPath">
+    <definition>
+      <content target="$PARAM[target]" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" limit="$PARAM[limit]">$PARAM[directoryPath]</content>
+    </definition>
+  </include>
     <include name="Widget_ContentInclude">
-<content target="$PARAM[target]" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" limit="$PARAM[limit]">$PARAM[widgetContent]</content>
+<include condition="!$PARAM[deferWidgetPath]" content="Widget_DirectoryPath">
+  <param name="directoryPath" value="$PARAM[widgetContent]" />
+  <param name="target" value="$PARAM[target]" />
+  <param name="sortby" value="$PARAM[sortby]" />
+  <param name="sortorder" value="$PARAM[sortorder]" />
+  <param name="limit" value="$PARAM[limit]" />
+</include>
+<include condition="$PARAM[deferWidgetPath]" content="Widget_DirectoryPath">
+  <param name="directoryPath" value="$INFO[Window(Home).Property(AuraFlix.WidgetPath.$PARAM[id])]" />
+  <param name="target" value="$PARAM[target]" />
+  <param name="sortby" value="$PARAM[sortby]" />
+  <param name="sortorder" value="$PARAM[sortorder]" />
+  <param name="limit" value="$PARAM[limit]" />
+</include>
         <content>
             <item>
                 <label>$LOCALIZE[31373]...</label>
@@ -1040,7 +1090,7 @@
 
 
     <include name="Widget_ContentInclude_mylist1">
-<content target="$PARAM[target]" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" limit="$PARAM[limit]"><include>skinshortcuts-group-$PARAM[widgetContent]</include></content>
+<content target="$PARAM[target]" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" limit="$PARAM[limit]"><include>skinshortcuts-$PARAM[widgetContent]</include></content>
     </include>
 
 
@@ -1286,7 +1336,7 @@
                     <texture background="true" diffuse="diffuse/widgetsquare.png">$INFO[ListItem.Icon]</texture>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <visible>!String.Contains(ListItem.Icon,/extras/icons/) + !String.Contains(ListItem.Icon,Default)</visible>
-                    <visible>String.IsEmpty(ListItem.ChannelName) + String.IsEmpty(ListItem.ChannelNumber) + !String.Contains(ListItem.FileNameAndPath,channelid)</visible>
+                    <visible>String.IsEmpty(ListItem.ChannelName) + String.IsEmpty(ListItem.ChannelNumberLabel) + !String.Contains(ListItem.FileNameAndPath,channelid)</visible>
                 </control>
                 <control type="image">
                     <top>0</top>
@@ -1296,7 +1346,7 @@
                     <texture background="true" colordiffuse="$PARAM[color]" diffuse="diffuse/widgetsquare.png">$INFO[ListItem.Icon]</texture>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <visible>!String.Contains(ListItem.Icon,/extras/icons/) + String.Contains(ListItem.Icon,Default)</visible>
-                    <visible>String.IsEmpty(ListItem.ChannelName) + String.IsEmpty(ListItem.ChannelNumber) + !String.Contains(ListItem.FileNameAndPath,channelid)</visible>
+                    <visible>String.IsEmpty(ListItem.ChannelName) + String.IsEmpty(ListItem.ChannelNumberLabel) + !String.Contains(ListItem.FileNameAndPath,channelid)</visible>
                 </control>
                 <control type="image">
                     <top>0</top>
@@ -1306,7 +1356,7 @@
                     <texture background="true" diffuse="diffuse/widgetsquare.png">$INFO[ListItem.Icon]</texture>
                     <aspectratio scalediffuse="false">keep</aspectratio>
                     <visible>!String.Contains(ListItem.Icon,/extras/icons/)</visible>
-                    <visible>!String.IsEmpty(ListItem.ChannelName) | !String.IsEmpty(ListItem.ChannelNumber) | String.Contains(ListItem.FileNameAndPath,channelid)</visible>
+                    <visible>!String.IsEmpty(ListItem.ChannelName) | !String.IsEmpty(ListItem.ChannelNumberLabel) | String.Contains(ListItem.FileNameAndPath,channelid)</visible>
                 </control>
                 <control type="image">
                     <top>47</top>
@@ -1334,7 +1384,7 @@
                     <texture background="true" diffuse="diffuse/widgetsquare.png">$INFO[ListItem.Icon]</texture>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <visible>!String.Contains(ListItem.Icon,/extras/icons/) + !String.Contains(ListItem.Icon,Default)</visible>
-                    <visible>String.IsEmpty(ListItem.ChannelName) + String.IsEmpty(ListItem.ChannelNumber) + !String.Contains(ListItem.FileNameAndPath,channelid)</visible>
+                    <visible>String.IsEmpty(ListItem.ChannelName) + String.IsEmpty(ListItem.ChannelNumberLabel) + !String.Contains(ListItem.FileNameAndPath,channelid)</visible>
                 </control>
                 <control type="image">
                     <top>0</top>
@@ -1364,7 +1414,7 @@
                     <texture background="true" colordiffuse="$PARAM[color]" diffuse="diffuse/widgetsquare.png">$INFO[ListItem.Icon]</texture>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                     <visible>!String.Contains(ListItem.Icon,/extras/icons/) + String.Contains(ListItem.Icon,Default)</visible>
-                    <visible>String.IsEmpty(ListItem.ChannelName) + String.IsEmpty(ListItem.ChannelNumber) + !String.Contains(ListItem.FileNameAndPath,channelid)</visible>
+                    <visible>String.IsEmpty(ListItem.ChannelName) + String.IsEmpty(ListItem.ChannelNumberLabel) + !String.Contains(ListItem.FileNameAndPath,channelid)</visible>
                 </control>
                 <control type="image">
                     <top>0</top>
@@ -1374,7 +1424,7 @@
                     <texture background="true" diffuse="diffuse/widgetsquare.png">$INFO[ListItem.Icon]</texture>
                     <aspectratio scalediffuse="false">keep</aspectratio>
                     <visible>!String.Contains(ListItem.Icon,/extras/icons/)</visible>
-                    <visible>!String.IsEmpty(ListItem.ChannelName) | !String.IsEmpty(ListItem.ChannelNumber) | String.Contains(ListItem.FileNameAndPath,channelid)</visible>
+                    <visible>!String.IsEmpty(ListItem.ChannelName) | !String.IsEmpty(ListItem.ChannelNumberLabel) | String.Contains(ListItem.FileNameAndPath,channelid)</visible>
                 </control>
                 <control type="image">
                     <top>47</top>
@@ -1485,17 +1535,19 @@
 		    <include condition="$PARAM[category] + !$PARAM[studios] + !$PARAM[genres] + !$PARAM[text]">Widget_Items_Category</include>
                     <include condition="$PARAM[submenuwidget] + !$PARAM[studios] + !$PARAM[genres] + !$PARAM[text]">Widget_Items_SubmenuWidget</include>
                 </control>
-                <include>View_WatchedOverlay</include>
+                <include>Widget_Items_WatchedOverlay</include>
                 <control type="image">
                     <bordersize>10</bordersize>
                     <texture colordiffuse="PixelLines" border="20">common/outline.png</texture>
                 </control>
+                <include>Widget_Items_ProgressBar</include>
             </control>
         </definition>
     </include>
     
     <include name="selectbox_landscapedetails_height"><width>200</width></include>
     <include name="Widget_Items_FocusedLayout">
+        <param name="cardtags" default="false" />
         <param name="genres" default="false" />
         <param name="studios" default="false" />
         <param name="text" default="false" />
@@ -1563,10 +1615,14 @@
 		    <include condition="$PARAM[category] + !$PARAM[studios] + !$PARAM[genres] + !$PARAM[text]">Widget_Items_Category</include>
 	            <include condition="$PARAM[submenuwidget] + !$PARAM[studios] + !$PARAM[genres] + !$PARAM[text]">Widget_Items_SubmenuWidget</include>
                 </control>
-                <include>View_WatchedOverlay</include>
+                <include condition="$PARAM[cardtags] + !$PARAM[studios] + !$PARAM[genres] + !$PARAM[text]" content="Widget_Items_CardTags">
+                  <param name="id" value="$PARAM[id]" />
+                </include>
+                <include>Widget_Items_WatchedOverlay</include>
                 <control type="group">
                     <include>View_Selectbox</include>
                 </control>
+                <include>Widget_Items_ProgressBar</include>
             </control>
 
             <control type="group">

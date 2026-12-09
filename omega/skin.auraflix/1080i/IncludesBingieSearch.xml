@@ -2,7 +2,13 @@
 <!-- Titan BINGIE On-Screen keyboard and auto complete suggestions -->
 <includes>
     <!-- VARS -->
+    <expression name="AuraFlixHasSearchQuery">!String.IsEmpty(Window(1138).Property(AuraFlix.LiveSearch.Query)) | [!String.IsEqual(Window(1138).Property(AuraFlix.LiveSearch.Active),true) + !String.IsEmpty(Skin.String(CustomSearchTerm))]</expression>
+    <variable name="AuraFlixSearchHistoryMode">
+        <value condition="String.IsEqual(Window(1138).Property(AuraFlix.LiveSearch.Active),true) + !String.IsEqual(Window(1138).Property(AuraFlix.LiveSearch.Confirmed),true)">false</value>
+        <value>true</value>
+    </variable>
     <variable name="SearchString">
+        <value condition="String.IsEqual(Window(1138).Property(AuraFlix.LiveSearch.Active),true)">$INFO[Window(1138).Property(AuraFlix.LiveSearch.Query)]</value>
         <value condition="!String.IsEmpty(Skin.String(CustomSearchTerm))">$INFO[Skin.String(CustomSearchTerm)]</value>
     </variable>
 
@@ -58,6 +64,7 @@
                 <textureradioofffocus colordiffuse="grey">$PARAM[texture]</textureradioofffocus>
                 <textureradioonnofocus colordiffuse="white">$PARAM[texture]</textureradioonnofocus>
                 <textureradiooffnofocus colordiffuse="white">$PARAM[texture]</textureradiooffnofocus>
+                <onup>1008</onup>
                 <ondown>$PARAM[ondown]</ondown>
                 <onclick condition="$PARAM[force_refresh]">SetProperty(CustomSearch,1,home)</onclick>
                 <onclick>$PARAM[onclick]</onclick>
@@ -436,7 +443,7 @@
                             <aligny>top</aligny>
                             <align>left</align>
                             <aspectratio align="left" aligny="top">stretch</aspectratio>
-                            <colordiffuse>$VAR[ViewDetailsBorderFocusColor]</colordiffuse>
+                            <colordiffuse>$VAR[ColorHighlight]</colordiffuse>
 		            <texture colordiffuse="grey">diffuse/landscape.png</texture>
                             <visible>Control.HasFocus($PARAM[id]) | Control.IsVisible(500)</visible>
                         </control>

@@ -21,7 +21,7 @@
             <alttexturefocus colordiffuse="$VAR[ColorHighlight]" border="8">common/underline2.png</alttexturefocus>
             <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label]</label>
             <visible>!String.IsEqual(Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label,Container($PARAM[id]).ListItem.Label)</visible>
-	    <visible>[Skin.HasSetting(DisableNetflixHome) + [Control.HasFocus(300) | Control.HasFocus(302)]] | !Skin.HasSetting(DisableNetflixHome)</visible>
+	    <visible>[true + [Control.HasFocus(300) | Control.HasFocus(302)]] | false</visible>
         </control>
         <control type="togglebutton">
             <width>auto</width>
@@ -40,7 +40,7 @@
             <alttexturefocus colordiffuse="$VAR[ColorHighlight]" border="8">common/underline2.png</alttexturefocus>
             <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label]</label>
             <visible>String.IsEqual(Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label,Container($PARAM[id]).ListItem.Label)</visible>
-	    <visible>[Skin.HasSetting(DisableNetflixHome) + [Control.HasFocus(300) | Control.HasFocus(302)]] | !Skin.HasSetting(DisableNetflixHome)</visible>
+	    <visible>[true + [Control.HasFocus(300) | Control.HasFocus(302)]] | false</visible>
         </control>
     </include>
 
@@ -62,7 +62,7 @@
             <alttexturefocus colordiffuse="$VAR[ColorHighlight]" border="8">common/underline2.png</alttexturefocus>
             <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label]</label>
             <visible>!String.IsEqual(Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label,Container($PARAM[id]).ListItem.Label)</visible>
-	    <visible>[Skin.HasSetting(DisableNetflixHome) + [Control.HasFocus(300) | Control.HasFocus(302)]] | !Skin.HasSetting(DisableNetflixHome)</visible>
+	    <visible>[true + [Control.HasFocus(300) | Control.HasFocus(302)]] | false</visible>
         </control>
         <control type="togglebutton">
             <width>auto</width>
@@ -81,13 +81,13 @@
             <alttexturefocus colordiffuse="$VAR[ColorHighlight2]" border="8" diffuse="common/gradient-diffuse-horizontal.png">common/underline2.png</alttexturefocus>
             <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label]</label>
             <visible>String.IsEqual(Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Label,Container($PARAM[id]).ListItem.Label)</visible>
-	    <visible>[Skin.HasSetting(DisableNetflixHome) + [Control.HasFocus(300) | Control.HasFocus(302)]] | !Skin.HasSetting(DisableNetflixHome)</visible>
+	    <visible>[true + [Control.HasFocus(300) | Control.HasFocus(302)]] | false</visible>
         </control>
     </include>
 
    <include name="Topbar_Home_Dim">
         <control type="image">
-	<visible>!Skin.HasSetting(DisableNetflixHome)</visible>
+	<visible>false</visible>
             <height>240</height>
             <texture>common/gradient-top.png</texture>
             <visible>Container(330).HasPrevious</visible>
@@ -119,7 +119,7 @@
         </control>
 	</control>
    <control type="group">
-        <visible>Skin.HasSetting(DisableNetflixHome) + [[Control.HasFocus(300) |  Control.HasFocus(302)] + [Control.IsVisible(55) | Control.IsVisible(56)]]</visible>
+        <visible>true + [[Control.HasFocus(300) |  Control.HasFocus(302)] + [Control.IsVisible(55) | Control.IsVisible(56)]]</visible>
             <top>0</top>
             <left>0</left>
             <right>0</right>
@@ -182,7 +182,7 @@
                             <font>font_topbar</font>
                             <textcolor>main_fg_100</textcolor>
                             <label>$VAR[Label_Header_Content]</label>
-                            <visible>![Window.IsVisible(script-globalsearch.xml) | Window.IsVisible(Home)] | Window.IsVisible(script-script.extendedinfo-VideoList.xml)</visible>
+                            <visible>![Window.IsVisible(script-globalsearch.xml) | Window.IsVisible(Home)] | $EXP[DiggzPortalVideoListVisible]</visible>
                             <visible>!Control.HasFocus(300)</visible>
                         </control>
                         <control type="label">
@@ -214,7 +214,7 @@
                         <control type="group">
                             <visible>!Control.HasFocus(60)</visible>
                             <width>view_pad</width>
-                            <visible>![Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
+                            <visible>![$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
                             <visible>!Control.HasFocus(300) | Window.IsVisible(Home)</visible>
                             <visible>[String.IsEmpty(Window(10025).Property(PlayingBackgroundMedia)) + Player.HasMedia]</visible>
                             <include>Animation_FadeIn_Delay</include>
@@ -254,7 +254,7 @@
                             <label>$INFO[Player.Title]</label>
                             <visible>Player.HasMedia</visible>
                             <visible>[String.IsEmpty(Window(10025).Property(PlayingBackgroundMedia)) + Player.HasMedia]</visible>
-                            <visible>![Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
+                            <visible>![$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
                             <visible>!Control.HasFocus(300) | Window.IsVisible(Home)</visible>
                             <include>Animation_FadeIn_Delay</include>
                             <visible>!Control.HasFocus(60)</visible>
@@ -265,7 +265,7 @@
                             <textcolor>$VAR[ColorHighlight]</textcolor>
                             <label>  |  </label>
                             <visible>Player.HasMedia</visible>
-                            <visible>![Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
+                            <visible>![$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)]</visible>
                             <visible>!Control.HasFocus(300) | Window.IsVisible(Home)</visible>
                             <visible>!Control.HasFocus(60)</visible>
                         </control>
@@ -279,7 +279,7 @@
                                 <texture colordiffuse="main_fg_100">$INFO[Weather.FanartCode,resource://resource.images.weathericons.white/,.png]</texture>
                             </control>
                             <visible>Weather.IsFetched</visible>
-                            <visible>!Player.HasMedia | [Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
+                            <visible>!Player.HasMedia | [$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
                         </control>
                         <control type="label">
                             <visible>!Control.HasFocus(60)</visible>
@@ -288,7 +288,7 @@
                             <textcolor>main_fg_100</textcolor>
                             <label>$INFO[Weather.Temperature]</label>
                             <visible>Weather.IsFetched</visible>
-                            <visible>!Player.HasMedia | [Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
+                            <visible>!Player.HasMedia | [$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
                         </control>
                         <control type="label">
                             <visible>!Control.HasFocus(60)</visible>
@@ -298,7 +298,7 @@
                             <label>  |  </label>
                             <visible>!String.IsEmpty(Weather.Temperature)</visible>
                             <visible>Weather.IsFetched</visible>
-                            <visible>!Player.HasMedia | [Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
+                            <visible>!Player.HasMedia | [$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml) | Window.IsVisible(DialogAddonInfo.xml)] | [Control.HasFocus(300) + !Window.IsVisible(Home)]</visible>
                         </control>
                         <control type="label">
                             <width>auto</width>
@@ -352,7 +352,7 @@
     <include name="Topbar_Home_TextButtons">
         <control type="group">
             <visible>Control.HasFocus(302) | [Control.HasFocus(430) + Integer.IsGreater(Container(302).NumItems,0)]</visible>
-            <visible>Skin.HasSetting(HideSubmenuWidget)</visible>
+            <visible>$EXP[AuraFlixTopSubmenuAllowed]</visible>
             <animation type="Visible">
                 <effect type="fade" start="0" end="100" time="200" tween="sine" easing="in" delay="200" />
                 <effect type="slide" start="0,-30" end="0,0" time="250" tween="sine" easing="out" delay="200" />
@@ -483,7 +483,7 @@
             </control>
         </control>
         <control type="group">
-            <visible>[!Control.HasFocus(302) + ![Control.HasFocus(430) + Integer.IsGreater(Container(302).NumItems,0)]] | !Skin.HasSetting(HideSubmenuWidget)</visible>
+            <visible>[!Control.HasFocus(302) + ![Control.HasFocus(430) + Integer.IsGreater(Container(302).NumItems,0)]] | ![$EXP[AuraFlixTopSubmenuAllowed]]</visible>
             <animation type="Visible">
                 <effect type="fade" start="0" end="100" time="200" tween="sine" easing="in" delay="200" />
                 <effect type="slide" start="0,-30" end="0,0" time="250" tween="sine" easing="out" delay="200" />

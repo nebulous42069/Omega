@@ -25,7 +25,7 @@
 	        <animation effect="slide" end="0,40" time="0" condition="!Skin.HasSetting(DisableMiniOSDChannels) + VideoPlayer.Content(livetv)">Conditional</animation>	
                 <include condition="!VideoPlayer.Content(musicvideos)">OSD_VideoPosition</include>
                 <include condition="VideoPlayer.Content(musicvideos)">OSD_MusicPosition</include>
-                <itemgap>48</itemgap>
+                <itemgap>44</itemgap>
                 <onup condition="Control.IsVisible(5004)">SetFocus(5004)</onup>
                 <onup condition="!Control.IsVisible(5004) + String.IsEmpty(Window(Home).Property(OSDInfo))">SetProperty(OSDInfo,1,Home)</onup>
                 <onup condition="!Control.IsVisible(5004) + !String.IsEmpty(Window(Home).Property(OSDInfo))">ClearProperty(OSDInfo,Home)</onup>
@@ -47,7 +47,7 @@
 
         <control type="group">
             <include condition="String.IsEmpty(Window(Home).Property(OSDViewMode))">Animation_FadeIn</include>
-            <visible>Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) | Window.IsVisible(script-script.extendedinfo-DialogInfo.xml) | Window.IsVisible(DialogVideoInfo.xml)</visible>
+            <visible>$EXP[DiggzPortalDialogVideoInfoVisible] | $EXP[DiggzPortalDialogInfoVisible] | Window.IsVisible(DialogVideoInfo.xml)</visible>
             <include>Global_Background</include>
             <include>Topbar</include>
         </control>

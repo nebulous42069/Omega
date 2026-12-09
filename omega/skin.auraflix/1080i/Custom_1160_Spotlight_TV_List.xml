@@ -38,7 +38,7 @@
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31639]</label> <!-- TV List 1 -->
                             <label2>$INFO[Skin.String(spotlighttv1.label)]</label2>
-                            <onclick condition="String.IsEmpty(Skin.String(spotlighttv1.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=spotlighttv1.label&amp;skinWidgetTarget=spotlighttv1.target&amp;skinWidgetPath=spotlighttv1.path)</onclick>
+                            <onclick condition="String.IsEmpty(Skin.String(spotlighttv1.label))">RunScript(special://skin/resources/scripts/edit_shortcuts.py,skinstring,skinLabel=spotlighttv1.label,skinTarget=spotlighttv1.target,skinPath=spotlighttv1.path)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(spotlighttv1.label))">Skin.Reset(spotlighttv1.label)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(spotlighttv1.path))">Skin.Reset(spotlighttv1.path)</onclick>
                         </control>
@@ -46,7 +46,7 @@
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31640]</label> <!-- TV List 2 -->
                             <label2>$INFO[Skin.String(spotlighttv2.label)]</label2>
-                            <onclick condition="String.IsEmpty(Skin.String(spotlighttv2.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=spotlighttv2.label&amp;skinWidgetTarget=spotlighttv2.target&amp;skinWidgetPath=spotlighttv2.path)</onclick>
+                            <onclick condition="String.IsEmpty(Skin.String(spotlighttv2.label))">RunScript(special://skin/resources/scripts/edit_shortcuts.py,skinstring,skinLabel=spotlighttv2.label,skinTarget=spotlighttv2.target,skinPath=spotlighttv2.path)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(spotlighttv2.label))">Skin.Reset(spotlighttv2.label)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(spotlighttv2.path))">Skin.Reset(spotlighttv2.path)</onclick>
                         </control>
@@ -54,7 +54,7 @@
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31641]</label> <!-- TV List 3 -->
                             <label2>$INFO[Skin.String(spotlighttv3.label)]</label2>
-                            <onclick condition="String.IsEmpty(Skin.String(spotlighttv3.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=spotlighttv3.label&amp;skinWidgetTarget=spotlighttv3.target&amp;skinWidgetPath=spotlighttv3.path)</onclick>
+                            <onclick condition="String.IsEmpty(Skin.String(spotlighttv3.label))">RunScript(special://skin/resources/scripts/edit_shortcuts.py,skinstring,skinLabel=spotlighttv3.label,skinTarget=spotlighttv3.target,skinPath=spotlighttv3.path)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(spotlighttv3.label))">Skin.Reset(spotlighttv3.label)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(spotlighttv3.path))">Skin.Reset(spotlighttv3.path)</onclick>
                         </control>
@@ -62,7 +62,7 @@
                             <include>Dialog_Standard_ListButton</include>
                             <label>$LOCALIZE[31642]</label> <!-- TV List 4 -->
                             <label2>$INFO[Skin.String(spotlighttv4.label)]</label2>
-                            <onclick condition="String.IsEmpty(Skin.String(spotlighttv4.label))">RunScript(script.skinshortcuts,type=widgets&amp;showNone=true&amp;skinWidgetName=spotlighttv4.label&amp;skinWidgetTarget=spotlighttv4.target&amp;skinWidgetPath=spotlighttv4.path)</onclick>
+                            <onclick condition="String.IsEmpty(Skin.String(spotlighttv4.label))">RunScript(special://skin/resources/scripts/edit_shortcuts.py,skinstring,skinLabel=spotlighttv4.label,skinTarget=spotlighttv4.target,skinPath=spotlighttv4.path)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(spotlighttv4.label))">Skin.Reset(spotlighttv4.label)</onclick>
                             <onclick condition="!String.IsEmpty(Skin.String(spotlighttv4.path))">Skin.Reset(spotlighttv4.path)</onclick>
                         </control>

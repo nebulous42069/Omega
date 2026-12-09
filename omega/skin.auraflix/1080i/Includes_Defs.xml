@@ -22,7 +22,7 @@
     <value condition="System.HasAddon(plugin.video.imdb.trailers) + !String.IsEmpty(Container(1506).ListItem.IMDBNumber) + String.StartsWith(Container(1506).ListItem.IMDBNumber,tt)">plugin://plugin.video.imdb.trailers/?action=play_id&amp;imdb=$INFO[Container(1506).ListItem.IMDBNumber]&amp;season=$INFO[Container(1506).ListItem.Season]</value>
   </variable>
 
-  <!-- Safer ExtendedInfo lookup parameters. Prefer TMDb/IMDb/TVDb IDs and year so script.extendedinfo does not fall back to an ambiguous title search and broken select dialog. -->
+  <!-- Diggz Portal lookup parameters. Prefer provider IDs before falling back to title and year. -->
   <variable name="ExtendedInfo_Movie_ID_Param">
     <value condition="!String.IsEmpty(ListItem.Property(tmdb_id))">id=$INFO[ListItem.Property(tmdb_id)]</value>
     <value condition="!String.IsEmpty(ListItem.Property(id))">id=$INFO[ListItem.Property(id)]</value>
@@ -126,6 +126,9 @@
   </include>
   <include name="spotlightfull_buttons_aura_top">
     <top>-250</top>
+  </include>
+  <include name="spotlightfull_buttons_horizontal_top">
+    <top>464</top>
   </include>
   <include name="spotlightfull_buttons_top">
     <top>390</top>
@@ -289,23 +292,48 @@
         <value condition="Control.HasFocus(25)">$LOCALIZE[31715]</value> <!-- More Info -->
         <value condition="Control.HasFocus(34)">$LOCALIZE[31695]</value> <!-- Cast -->
     </variable>
+    <include name="Defs_TMDBPersonClick">
+        <param name="item" default="ListItem" />
+        <definition>
+            <onclick condition="System.AddonIsEnabled(plugin.video.themoviedb.helper) + !String.IsEmpty($PARAM[item].Property(tmdb_id))">RunScript(plugin.video.themoviedb.helper,add_tmdb=$INFO[$PARAM[item].Property(tmdb_id)],tmdb_type=person,call_auto=1190)</onclick>
+            <onclick condition="System.AddonIsEnabled(plugin.video.themoviedb.helper) + String.IsEmpty($PARAM[item].Property(tmdb_id)) + !String.IsEmpty($PARAM[item].Label)">RunScript(plugin.video.themoviedb.helper,add_query=$ESCINFO[$PARAM[item].Label],tmdb_type=person,call_auto=1190)</onclick>
+        </definition>
+    </include>
+
+    <variable name="TMDB_Person_Portrait">
+        <value condition="!String.IsEmpty(Container(9999).ListItemAbsolute(0).Art(poster))">$INFO[Container(9999).ListItemAbsolute(0).Art(poster)]</value>
+        <value condition="!String.IsEmpty(Container(9999).ListItemAbsolute(0).Art(thumb))">$INFO[Container(9999).ListItemAbsolute(0).Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+        <value>$INFO[ListItem.Art(thumb)]</value>
+    </variable>
+
     <variable name="Info_Cast_List01">
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(Container(9999).ListItemAbsolute(0).Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=stars_in_movies&amp;tmdb_type=person&amp;tmdb_id=$INFO[Container(9999).ListItemAbsolute(0).Property(tmdb_id)]</value>
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=stars_in_movies&amp;tmdb_type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
         <value condition="!Container(3100).IsUpdating + Integer.IsGreater(Container(3100).NumItems,0)">$INFO[Container(3100).ListItemAbsolute(1).FolderPath]</value>
         <value>videodb://</value>
     </variable>
     <variable name="Info_Cast_List02">
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(Container(9999).ListItemAbsolute(0).Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=stars_in_tvshows&amp;tmdb_type=person&amp;tmdb_id=$INFO[Container(9999).ListItemAbsolute(0).Property(tmdb_id)]</value>
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=stars_in_tvshows&amp;tmdb_type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
         <value condition="!Container(3100).IsUpdating + Integer.IsGreater(Container(3100).NumItems,0)">$INFO[Container(3100).ListItemAbsolute(2).FolderPath]</value>
         <value>videodb://</value>
     </variable>
     <variable name="Info_Cast_List03">
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(Container(9999).ListItemAbsolute(0).Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=crew_in_movies&amp;tmdb_type=person&amp;tmdb_id=$INFO[Container(9999).ListItemAbsolute(0).Property(tmdb_id)]</value>
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=crew_in_movies&amp;tmdb_type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
         <value condition="!Container(3100).IsUpdating + Integer.IsGreater(Container(3100).NumItems,0)">$INFO[Container(3100).ListItemAbsolute(3).FolderPath]</value>
         <value>videodb://</value>
     </variable>
     <variable name="Info_Cast_List04">
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(Container(9999).ListItemAbsolute(0).Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=crew_in_tvshows&amp;tmdb_type=person&amp;tmdb_id=$INFO[Container(9999).ListItemAbsolute(0).Property(tmdb_id)]</value>
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=crew_in_tvshows&amp;tmdb_type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
         <value condition="!Container(3100).IsUpdating + Integer.IsGreater(Container(3100).NumItems,0)">$INFO[Container(3100).ListItemAbsolute(4).FolderPath]</value>
         <value>videodb://</value>
     </variable>
     <variable name="Info_Cast_List05">
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(Container(9999).ListItemAbsolute(0).Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=images&amp;tmdb_type=person&amp;tmdb_id=$INFO[Container(9999).ListItemAbsolute(0).Property(tmdb_id)]</value>
+        <value condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[TMDBPersonItem] + !String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=images&amp;tmdb_type=person&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
         <value condition="!Container(3100).IsUpdating + Integer.IsGreater(Container(3100).NumItems,0)">$INFO[Container(3100).ListItemAbsolute(5).FolderPath]</value>
         <value>videodb://</value>
     </variable>
@@ -418,6 +446,8 @@
     </variable>
 
     <variable name="Info_Cast">
+        <value condition="String.IsEqual(ListItem.DBType,season) + !String.IsEmpty(ListItem.Property(tvshow.tmdb_id)) + !String.IsEmpty(ListItem.Season)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tvshow.tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;cacheonly=false</value>
+        <value condition="String.IsEqual(ListItem.DBType,season) + !String.IsEmpty(ListItem.TvShowTitle) + !String.IsEmpty(ListItem.Season)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TvShowTitle]&amp;season=$INFO[ListItem.Season]&amp;cacheonly=false</value>
         <value condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;cacheonly=false</value>
         <value condition="String.IsEqual(ListItem.DBType,movie) + String.IsEmpty(ListItem.Property(tmdb_id)) + !String.IsEmpty(ListItem.Property(TMDb_ID))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(TMDb_ID)]&amp;cacheonly=false</value>
         <value condition="String.IsEqual(ListItem.DBType,movie) + String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(ListItem.Property(TMDb_ID)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=movie&amp;tmdb_id=$INFO[Window(Home).Property(TMDbHelper.ListItem.tmdb_id)]&amp;cacheonly=false</value>
@@ -425,11 +455,11 @@
         <value condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.IMDBNumber) + String.StartsWith(ListItem.IMDBNumber,tt)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=movie&amp;imdb_id=$INFO[ListItem.IMDBNumber]&amp;cacheonly=false</value>
         <value condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.Title) + !String.IsEmpty(ListItem.Year)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=movie&amp;query=$INFO[ListItem.Title]&amp;year=$INFO[ListItem.Year]&amp;cacheonly=false</value>
         <value condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.Title)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=movie&amp;query=$INFO[ListItem.Title]&amp;cacheonly=false</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;aggregate=true&amp;cacheonly=false</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + String.IsEmpty(ListItem.Property(tmdb_id)) + !String.IsEmpty(ListItem.Property(TMDb_ID))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(TMDb_ID)]&amp;aggregate=true&amp;cacheonly=false</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(ListItem.Property(TMDb_ID)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(Home).Property(TMDbHelper.ListItem.tmdb_id)]&amp;aggregate=true&amp;cacheonly=false</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.TvShowTitle) + !String.IsEmpty(ListItem.Year)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TvShowTitle]&amp;year=$INFO[ListItem.Year]&amp;aggregate=true&amp;cacheonly=false</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.TvShowTitle)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TvShowTitle]&amp;aggregate=true&amp;cacheonly=false</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;aggregate=true&amp;cacheonly=false</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(tmdb_id)) + !String.IsEmpty(ListItem.Property(TMDb_ID))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(TMDb_ID)]&amp;aggregate=true&amp;cacheonly=false</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(ListItem.Property(TMDb_ID)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.tmdb_id))">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(Home).Property(TMDbHelper.ListItem.tmdb_id)]&amp;aggregate=true&amp;cacheonly=false</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.TvShowTitle) + !String.IsEmpty(ListItem.Year)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TvShowTitle]&amp;year=$INFO[ListItem.Year]&amp;aggregate=true&amp;cacheonly=false</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.TvShowTitle)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TvShowTitle]&amp;aggregate=true&amp;cacheonly=false</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(tvshow.tmdb_id)) + !String.IsEmpty(ListItem.Season) + !String.IsEmpty(ListItem.Episode)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tvshow.tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]&amp;cacheonly=false</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TVShow.TMDb_ID)) + !String.IsEmpty(ListItem.Season) + !String.IsEmpty(ListItem.Episode)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(Home).Property(TMDbHelper.ListItem.TVShow.TMDb_ID)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]&amp;cacheonly=false</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.TvShowTitle) + !String.IsEmpty(ListItem.Season) + !String.IsEmpty(ListItem.Episode)">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;query=$INFO[ListItem.TvShowTitle]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode]&amp;cacheonly=false</value>
@@ -439,10 +469,10 @@
     </variable>
 
     <variable name="Info_Youtube">
-        <value condition="!String.IsEmpty(ListItem.TvShowTitle) + System.HasAddon(plugin.video.youtube)">$INFO[ListItem.TvShowTitle,plugin://plugin.video.youtube/search/?q=,]</value>
-        <value condition="!String.IsEmpty(ListItem.Artist) + System.HasAddon(plugin.video.youtube)">$INFO[ListItem.Artist,plugin://plugin.video.youtube/search/?q=,]</value>
-        <value condition="!String.IsEmpty(ListItem.Title) + System.HasAddon(plugin.video.youtube)">$INFO[ListItem.Title,plugin://plugin.video.youtube/search/?q=,]</value>
-        <value condition="System.HasAddon(plugin.video.youtube)">$INFO[ListItem.Label,plugin://plugin.video.youtube/search/?q=,]</value>
+        <value condition="!String.IsEmpty(ListItem.TvShowTitle) + System.AddonIsEnabled(tmdbm.trailers)">$INFO[ListItem.TvShowTitle,plugin://tmdbm.trailers/?mode=search_results&amp;q=,]</value>
+        <value condition="!String.IsEmpty(ListItem.Artist) + System.AddonIsEnabled(tmdbm.trailers)">$INFO[ListItem.Artist,plugin://tmdbm.trailers/?mode=search_results&amp;q=,]</value>
+        <value condition="!String.IsEmpty(ListItem.Title) + System.AddonIsEnabled(tmdbm.trailers)">$INFO[ListItem.Title,plugin://tmdbm.trailers/?mode=search_results&amp;q=,]</value>
+        <value condition="System.AddonIsEnabled(tmdbm.trailers)">$INFO[ListItem.Label,plugin://tmdbm.trailers/?mode=search_results&amp;q=,]</value>
     </variable>
 
     <variable name="Info_FromDirector">
@@ -477,10 +507,10 @@
     </variable>
 
     <variable name="DefMovieDBMoviesContent">
-        <value condition="String.IsEqual(Window(1104).Property(content),1)">plugin://script.extendedinfo?info=topratedmovies</value>
-        <value condition="String.IsEqual(Window(1104).Property(content),2)">plugin://script.extendedinfo?info=popularmovies</value>
-        <value condition="String.IsEqual(Window(1104).Property(content),3)">plugin://script.extendedinfo?info=upcomingmovies</value>
-        <value>plugin://script.extendedinfo?info=incinemamovies</value>
+        <value condition="System.AddonIsEnabled(script.diggzportal) + String.IsEqual(Window(1104).Property(content),1)">plugin://script.diggzportal/?info=topratedmovies&amp;script=False</value>
+        <value condition="System.AddonIsEnabled(script.diggzportal) + String.IsEqual(Window(1104).Property(content),2)">plugin://script.diggzportal/?info=popularmovies&amp;script=False</value>
+        <value condition="System.AddonIsEnabled(script.diggzportal) + String.IsEqual(Window(1104).Property(content),3)">plugin://script.diggzportal/?info=upcomingmovies&amp;script=False</value>
+        <value condition="System.AddonIsEnabled(script.diggzportal)">plugin://script.diggzportal/?info=incinemamovies&amp;script=False</value>
     </variable>
     <include name="Defs_Shadow_Opaque">
         <left>-24</left>
@@ -636,7 +666,7 @@
     </include>
 
     <variable name="Defs_VideoInfo_StudioMovies">
-        <value condition="Container.Content(movies)">plugin://script.extendedinfo?info=studio&amp;&amp;studio=$INFO[ListItem.Studio]</value>
+        <value condition="System.AddonIsEnabled(script.diggzportal) + Container.Content(movies)">plugin://script.diggzportal/?info=studio&amp;studio=$INFO[ListItem.Studio]</value>
     </variable>
 
     <variable name="Defs_VideoInfo_Images">
@@ -731,34 +761,6 @@
         <onclick condition="String.IsEmpty(Window.Property(SetWidgets))">Close</onclick>
     </include>
 
-    <include name="Defs_SkinShortcuts_Widget">
-        <param name="visible" default="true" />
-        <definition>
-            <control type="togglebutton" id="312$PARAM[num]" description="Widget">
-                <width>100%</width>
-                <height>66</height>
-                <usealttexture>ControlGroup(9300).HasFocus(312$PARAM[num]) + ControlGroup(9400).HasFocus()</usealttexture>
-                <label>$VAR[Label_SkinShortcuts_Widget$PARAM[num]]</label>
-                <altlabel>[COLOR=Selected]$VAR[Label_SkinShortcuts_Widget$PARAM[num]][/COLOR]</altlabel>
-                <texturenofocus colordiffuse="dialog_fg_12" border="5">common/box.png</texturenofocus>
-                <alttexturenofocus colordiffuse="$VAR[ColorHighlight]" border="5">common/box.png</alttexturenofocus>
-                <align>left</align>
-                <onclick>SetProperty(widgetID,Widget$PARAM[num])</onclick>
-                <onclick>SendClick(312)</onclick>
-                <include>Dialog_Standard_Right_Buttons</include>
-                <visible>$PARAM[visible]</visible>
-                <visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
-                <visible>!String.IsEqual(Container(211).ListItem.Property(widget),Weather) + !String.IsEqual(Container(211).ListItem.Property(widget),Settings)</visible>
-                <onfocus>SetProperty(widgetName,widgetName.Widget$PARAM[num])</onfocus>
-                <onfocus>SetProperty(WidgetSort,WidgetSort.Widget$PARAM[num])</onfocus>
-                <onfocus>SetProperty(WidgetDirection,WidgetDirection.Widget$PARAM[num])</onfocus>
-                <onfocus>SetProperty(WidgetAspect,WidgetAspect.Widget$PARAM[num])</onfocus>
-                <onfocus>SetProperty(WidgetAspect_Item,$INFO[Container(211).ListItem.Property(WidgetAspect.Widget$PARAM[num])])</onfocus>
-                <onfocus>SetProperty(WidgetDirection_Item,$INFO[Container(211).ListItem.Property(WidgetDirection.Widget$PARAM[num])])</onfocus>
-                <onback condition="!String.IsEmpty(Window.Property(SetWidgets))">AlarmClock(reopen,RunScript(script.skinshortcuts,type=manage&amp;group=mainmenu),00:00,silent)</onback>
-            </control>
-        </definition>
-    </include>
 
     <include name="Defs_Settings_Arrows">
         <control type="image">
@@ -791,7 +793,7 @@
     </include>
 
     <include name="Defs_InfoDialog_Visible">
-        <visible>!Window.IsVisible(DialogVideoInfo.xml) + !Window.IsVisible(DialogMusicInfo.xml) + !Window.IsVisible(DialogAddonInfo.xml) + !Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) + !Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)</visible>
+        <visible>!Window.IsVisible(DialogVideoInfo.xml) + !Window.IsVisible(DialogMusicInfo.xml) + !Window.IsVisible(DialogAddonInfo.xml) + !$EXP[DiggzPortalDialogVideoInfoVisible] + !$EXP[DiggzPortalDialogInfoVisible]</visible>
     </include>
 
     <!-- Options Menu -->

@@ -43,7 +43,7 @@
                     <itemgap>0</itemgap>
                     <usecontrolcoords>true</usecontrolcoords>
                     <orientation>vertical</orientation>
-                    <visible>!Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) + !Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)</visible>
+                    <visible>!$EXP[DiggzPortalDialogVideoInfoVisible] + !$EXP[DiggzPortalDialogInfoVisible]</visible>
                     <control type="group">
                         <top>30</top>
                         <height>380</height>
@@ -237,7 +237,7 @@
         </control>
 
         <control type="group">
-            <visible>!Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml) + !Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)</visible>
+            <visible>!$EXP[DiggzPortalDialogVideoInfoVisible] + !$EXP[DiggzPortalDialogInfoVisible]</visible>
             <include>Object_PlotOverlay</include>
         </control>
 
@@ -246,7 +246,7 @@
             <description>Youtube</description>
             <label>31141</label>
             <onclick>Close</onclick>
-            <onclick>ActivateWindow(videos,plugin://plugin.video.youtube/search/?q=$INFO[ListItem.Artist],return)</onclick>
+            <onclick>ActivateWindow(videos,plugin://tmdbm.trailers/?mode=search_results&amp;q=$INFO[ListItem.Artist],return)</onclick>
             <onclick>SetFocus(50)</onclick>
             <include>Defs_Hidden_Button</include>
         </control>

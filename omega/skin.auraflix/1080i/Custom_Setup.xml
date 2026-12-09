@@ -27,7 +27,7 @@
         <width>300</width>
         <height>100</height>
         <bottom>180</bottom>
-        <left>600</left> 
+        <left>800</left> 
         <label>[CAPITALIZE][B]$LOCALIZE[31675][/B][/CAPITALIZE]</label> <!-- Run Wizard -->
         <align>center</align>
         <textcolor>grey</textcolor>
@@ -37,26 +37,7 @@
         <font>Reg28</font>
 	<onright>5052</onright>
         <onclick>SetProperty(RunWizard,1,Home)</onclick>
-        <onclick>ActivateWindow(1120)</onclick>
-	<visible>String.IsEmpty(Window(Home).Property(RunWizardHub))</visible>
-      </control>
-
-      <control type="button" id="5052">
-	<bottom>180</bottom>
-	<left>950</left>
-        <width>300</width>
-        <height>100</height>
-        <label>[CAPITALIZE][B]$LOCALIZE[31676][/B][/CAPITALIZE]</label> <!-- Manual Setup -->
-        <align>center</align>
-        <textcolor>grey</textcolor>
-        <focusedcolor>black</focusedcolor>
-        <texturefocus colordiffuse="d9ffffff" border="5">diffuse/panel.png</texturefocus>
-        <texturenofocus colordiffuse="darkgrey" border="5">diffuse/panel.png</texturenofocus>
-        <font>Reg28</font>
-	<onleft>5051</onleft>
-	<onclick condition="!Skin.HasSetting(FirstRunSetup)">Skin.ToggleSetting(FirstRunSetup)</onclick>
-        <onclick>Close</onclick>
-        <onclick>ActivateWindow(settings)</onclick>
+        <onclick>RunScript(special://skin/resources/scripts/xenon_setup.py)</onclick>
 	<visible>String.IsEmpty(Window(Home).Property(RunWizardHub))</visible>
       </control>
       <control type="button" id="5053">

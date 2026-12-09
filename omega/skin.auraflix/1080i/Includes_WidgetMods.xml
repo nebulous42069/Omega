@@ -41,35 +41,6 @@
             <texture background="true" diffuse="diffuse/widgetlandscape.png">$VAR[Widget_ClearLogo]</texture>
             <visible>!String.IsEqual(ListItem.DBType,episode) + $EXP[WidgetClearLogoOverlay]</visible>
       </control>
-          <control type="progress">
-            <left>30</left>
-            <bottom>20</bottom>
-            <description>progress bar</description>
-            <width>90%</width>
-            <height>9</height>
-            <align>center</align>
-            <texturebg colordiffuse="dimgrey" border="2">colors/color_white.png</texturebg>
-            <lefttexture></lefttexture>
-            <midtexture colordiffuse="red" border="2">colors/color_white.png</midtexture>
-            <righttexture></righttexture>
-            <info>ListItem.PercentPlayed</info>
-            <visible>String.IsEqual(ListItem.DBType,episode)</visible>
-          </control>
-          <control type="progress">
-            <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
-            <left>30</left>
-            <bottom>20</bottom>
-            <description>progress bar</description>
-            <width>90%</width>
-            <height>9</height>
-            <align>center</align>
-            <texturebg colordiffuse="red" border="2">colors/color_white.png</texturebg>
-            <lefttexture></lefttexture>
-            <midtexture colordiffuse="red" border="2">colors/color_white.png</midtexture>
-            <righttexture></righttexture>
-            <info>ListItem.PercentPlayed</info>
-            <visible>String.IsEqual(ListItem.DBType,episode)</visible>
-          </control>
 	<include>seemore</include>
       </control>
   </include>
@@ -78,16 +49,16 @@
     <control type="group">
       <control type="group">
         <control type="image">
-          <texture background="true" diffuse="diffuse/submenu.png">$INFO[ListItem.Property(background)]</texture>
-          <visible>!String.IsEmpty(ListItem.Property(background))</visible>
+          <texture background="true" diffuse="diffuse/submenu.png">$INFO[ListItem.Property(backgroundPath)]</texture>
+          <visible>!Window.IsVisible(Home) + !String.IsEmpty(ListItem.Property(backgroundPath))</visible>
         </control>
         <control type="image">
           <texture colordiffuse="69000000" background="true">diffuse/landscape.png</texture>
-          <visible>!String.IsEmpty(ListItem.Property(background))</visible>
+          <visible>!Window.IsVisible(Home) + !String.IsEmpty(ListItem.Property(backgroundPath))</visible>
         </control>
         <control type="image">
           <texture colordiffuse="79000000" background="true">diffuse/landscape.png</texture>
-          <visible>!String.IsEmpty(ListItem.Property(background))</visible>
+          <visible>!Window.IsVisible(Home) + !String.IsEmpty(ListItem.Property(backgroundPath))</visible>
         </control>
         <control type="label">
           <bottom>10</bottom>
@@ -187,13 +158,13 @@
       <control type="image">
         <texture fallback="DefaultFanartFallback.jpg" diffuse="diffuse/widgetlandscape.png" background="true">$INFO[ListItem.Icon]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>String.Contains(ListItem.Path,plugin://plugin.video.youtube)</visible>
+        <visible>[String.Contains(ListItem.Path,plugin://plugin.video.youtube) | String.Contains(ListItem.Path,plugin://tmdbm.trailers)]</visible>
       </control>
       <!-- Fanart Background -->
       <control type="image">
         <texture background="true" fallback="DefaultFanartFallback.jpg" diffuse="diffuse/widgetlandscape.png">$VAR[Image_Fanart]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>!String.Contains(ListItem.Path,plugin://plugin.video.youtube)</visible>
+        <visible>![String.Contains(ListItem.Path,plugin://plugin.video.youtube) | String.Contains(ListItem.Path,plugin://tmdbm.trailers)]</visible>
       </control>
       <control type="group">
         <visible>String.IsEqual(ListItem.DBType,episode) + [!String.IsEmpty(ListItem.Art(clearlogo)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo))] + !Skin.HasSetting(WidgetLabels)</visible>
@@ -427,7 +398,7 @@
         <width>50%</width>
         <texture fallback="DefaultFanartFallback.jpg" diffuse="diffuse/widgetlandscape.png" background="true">$VAR[Image_Fanart]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>!String.Contains(ListItem.Path,plugin://plugin.video.youtube)</visible>
+        <visible>![String.Contains(ListItem.Path,plugin://plugin.video.youtube) | String.Contains(ListItem.Path,plugin://tmdbm.trailers)]</visible>
       </control>
       <control type="image">
         <width>50%</width>
@@ -438,7 +409,7 @@
       <control type="image">
         <texture fallback="DefaultFanartFallback.jpg" diffuse="diffuse/widgetlandscape.png" background="true">$INFO[ListItem.Icon]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>String.Contains(ListItem.Path,plugin://plugin.video.youtube)</visible>
+        <visible>[String.Contains(ListItem.Path,plugin://plugin.video.youtube) | String.Contains(ListItem.Path,plugin://tmdbm.trailers)]</visible>
       </control>
       <!-- Add Clearlogo to landscape Image -->
       <control type="image">
@@ -576,12 +547,12 @@
         <width>50%</width>
         <texture fallback="DefaultFanartFallback.jpg" diffuse="diffuse/widgetlandscape.png" background="true">$VAR[Image_Fanart]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>!String.Contains(ListItem.Path,plugin://plugin.video.youtube)</visible>
+        <visible>![String.Contains(ListItem.Path,plugin://plugin.video.youtube) | String.Contains(ListItem.Path,plugin://tmdbm.trailers)]</visible>
       </control>
       <control type="image">
         <texture fallback="DefaultFanartFallback.jpg" diffuse="diffuse/widgetlandscape.png" background="true">$INFO[ListItem.Icon]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>String.Contains(ListItem.Path,plugin://plugin.video.youtube)</visible>
+        <visible>[String.Contains(ListItem.Path,plugin://plugin.video.youtube) | String.Contains(ListItem.Path,plugin://tmdbm.trailers)]</visible>
       </control>
       <!-- Add Clearlogo to landscape Image -->
       <control type="image">
@@ -680,17 +651,18 @@
   </include>
   <include name="Widget_Items_LandscapeNetflix">
     <param name="suppressclearlogo" default="false" />
+    <definition>
     <control type="group">
       <control type="image">
         <texture fallback="DefaultFanartFallback.jpg" diffuse="diffuse/widgetlandscape.png" background="true">$VAR[Image_Fanart]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>!String.Contains(ListItem.Path,plugin://plugin.video.youtube)</visible>
+        <visible>![String.Contains(ListItem.Path,plugin://plugin.video.youtube) | String.Contains(ListItem.Path,plugin://tmdbm.trailers)]</visible>
         <visible>!String.IsEmpty(ListItem.Art(landscape)) | [!String.IsEmpty(ListItem.Art(fanart)) + !String.Contains(ListItem.Art(fanart),plugin.video.themoviedb.helper/fanart.jpg)] | !String.IsEmpty(ListItem.Art(thumb))</visible>
       </control>
       <control type="image">
         <texture fallback="DefaultFanartFallback.jpg" diffuse="diffuse/widgetlandscape.png" background="true">$INFO[ListItem.Icon]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <visible>String.Contains(ListItem.Path,plugin://plugin.video.youtube)</visible>
+        <visible>[String.Contains(ListItem.Path,plugin://plugin.video.youtube) | String.Contains(ListItem.Path,plugin://tmdbm.trailers)]</visible>
       </control>
 	<control type="image">
 	  <height>99%</height>
@@ -778,6 +750,7 @@
       </control>
       <include>seemore</include>
     </control>
+    </definition>
   </include>
   <!-- Start LandscapeWide Widget -->
   <include name="Widget_Items_LandscapeBanner">
@@ -868,7 +841,7 @@
       <!-- Start Add label below widget  -->
       <control type="group">
         <top>400</top>
-        <visible>![Skin.HasSetting(DisableAuraHomeLayout) + Window.IsVisible(Home)] + Window.IsVisible(Home) + Skin.HasSetting(WidgetLabelsBelow)</visible>
+        <visible>![true + Window.IsVisible(Home)] + Window.IsVisible(Home) + Skin.HasSetting(WidgetLabelsBelow)</visible>
         <control type="label">
           <align>center</align>
           <textcolor>white</textcolor>
@@ -1037,7 +1010,7 @@
         <width min="150" max="470">auto</width>
         <scroll>true</scroll>
         <label>$INFO[ListItem.Plot]</label>
-        <visible>!Skin.HasSetting(DisableAuraHomeLayout)</visible>
+        <visible>false</visible>
       </control>
       <control type="textbox">
         <height>200</height>
@@ -1051,7 +1024,7 @@
         <width min="150" max="470">auto</width>
         <scroll>true</scroll>
         <label>$INFO[ListItem.Plot]</label>
-        <visible>Skin.HasSetting(DisableAuraHomeLayout)</visible>
+        <visible>true</visible>
       </control>
       <include>seemore</include>
     </definition>
@@ -1410,4 +1383,93 @@
     </definition>	
   </include>
 
+
+  <include name="Widget_Items_CardTags">
+    <definition>
+      <control type="group">
+        <bottom>18</bottom>
+        <height>74</height>
+        <left>10</left>
+        <right>10</right>
+        <visible>!String.IsEqual(ListItem.DBType,episode) + Control.HasFocus($PARAM[id]) + !Container($PARAM[id]).IsUpdating</visible>
+        <visible>[[!String.IsEmpty(Window.Property(AuraFlix.CardTags.$PARAM[id].Text)) + String.IsEqual(ListItem.DBType,Window.Property(AuraFlix.CardTags.$PARAM[id].Type)) + String.IsEqual(ListItem.Title,Window.Property(AuraFlix.CardTags.$PARAM[id].Title)) + String.IsEqual(ListItem.Year,Window.Property(AuraFlix.CardTags.$PARAM[id].Year)) + [[!String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEqual(ListItem.Property(tmdb_id),Window.Property(AuraFlix.CardTags.$PARAM[id].ProviderId))] | [String.IsEmpty(ListItem.Property(tmdb_id)) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(ListItem.UniqueID(tmdb),Window.Property(AuraFlix.CardTags.$PARAM[id].LibraryId))] | [String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(ListItem.FileNameAndPath,Window.Property(AuraFlix.CardTags.$PARAM[id].Path))]]]] | !String.IsEmpty(ListItem.Genre)</visible>
+        <control type="image">
+          <texture diffuse="diffuse/widgetlandscape.png">auraflix-home/card-tags-fade.png</texture>
+        </control>
+        <include content="LandscapeCardTagLabel">
+          <param name="text" value="$INFO[Window.Property(AuraFlix.CardTags.$PARAM[id].Text)]" />
+          <param name="visible" value="[!String.IsEmpty(Window.Property(AuraFlix.CardTags.$PARAM[id].Text)) + String.IsEqual(ListItem.DBType,Window.Property(AuraFlix.CardTags.$PARAM[id].Type)) + String.IsEqual(ListItem.Title,Window.Property(AuraFlix.CardTags.$PARAM[id].Title)) + String.IsEqual(ListItem.Year,Window.Property(AuraFlix.CardTags.$PARAM[id].Year)) + [[!String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEqual(ListItem.Property(tmdb_id),Window.Property(AuraFlix.CardTags.$PARAM[id].ProviderId))] | [String.IsEmpty(ListItem.Property(tmdb_id)) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(ListItem.UniqueID(tmdb),Window.Property(AuraFlix.CardTags.$PARAM[id].LibraryId))] | [String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(ListItem.FileNameAndPath,Window.Property(AuraFlix.CardTags.$PARAM[id].Path))]]]" />
+        </include>
+        <include content="LandscapeCardTagLabel">
+          <param name="text" value="$INFO[ListItem.Genre]" />
+          <param name="visible" value="![[!String.IsEmpty(Window.Property(AuraFlix.CardTags.$PARAM[id].Text)) + String.IsEqual(ListItem.DBType,Window.Property(AuraFlix.CardTags.$PARAM[id].Type)) + String.IsEqual(ListItem.Title,Window.Property(AuraFlix.CardTags.$PARAM[id].Title)) + String.IsEqual(ListItem.Year,Window.Property(AuraFlix.CardTags.$PARAM[id].Year)) + [[!String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEqual(ListItem.Property(tmdb_id),Window.Property(AuraFlix.CardTags.$PARAM[id].ProviderId))] | [String.IsEmpty(ListItem.Property(tmdb_id)) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(ListItem.UniqueID(tmdb),Window.Property(AuraFlix.CardTags.$PARAM[id].LibraryId))] | [String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(ListItem.FileNameAndPath,Window.Property(AuraFlix.CardTags.$PARAM[id].Path))]]]]" />
+        </include>
+      </control>
+      <control type="label">
+        <description>Card keyword diagnostic</description>
+        <left>22</left>
+        <right>22</right>
+        <top>12</top>
+        <height>30</height>
+        <font>font_widget_plot</font>
+        <textcolor>white</textcolor>
+        <shadowcolor>black</shadowcolor>
+        <label>$PARAM[id] | $INFO[ListItem.Title]$INFO[ListItem.Property(tmdb_id), | TMDb ] | card</label>
+        <visible>!String.IsEqual(ListItem.DBType,episode) + Skin.HasSetting(LogHomeWidgets) + Control.HasFocus($PARAM[id])</visible>
+      </control>
+      <control type="label">
+        <description>Matched card metadata source</description>
+        <left>22</left>
+        <right>22</right>
+        <top>42</top>
+        <height>30</height>
+        <font>font_widget_plot</font>
+        <textcolor>white</textcolor>
+        <shadowcolor>black</shadowcolor>
+        <label>$INFO[Window.Property(AuraFlix.CardTags.$PARAM[id].Source), Showing ]$INFO[Window.Property(AuraFlix.CardTags.$PARAM[id].Title), for ]</label>
+        <visible>!String.IsEqual(ListItem.DBType,episode) + Skin.HasSetting(LogHomeWidgets) + Control.HasFocus($PARAM[id]) + [!String.IsEmpty(Window.Property(AuraFlix.CardTags.$PARAM[id].Text)) + String.IsEqual(ListItem.DBType,Window.Property(AuraFlix.CardTags.$PARAM[id].Type)) + String.IsEqual(ListItem.Title,Window.Property(AuraFlix.CardTags.$PARAM[id].Title)) + String.IsEqual(ListItem.Year,Window.Property(AuraFlix.CardTags.$PARAM[id].Year)) + [[!String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEqual(ListItem.Property(tmdb_id),Window.Property(AuraFlix.CardTags.$PARAM[id].ProviderId))] | [String.IsEmpty(ListItem.Property(tmdb_id)) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(ListItem.UniqueID(tmdb),Window.Property(AuraFlix.CardTags.$PARAM[id].LibraryId))] | [String.IsEmpty(ListItem.Property(tmdb_id)) + String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(ListItem.FileNameAndPath,Window.Property(AuraFlix.CardTags.$PARAM[id].Path))]]]</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="LandscapeCardTagLabel">
+    <definition>
+      <control type="label">
+        <left>22</left>
+        <right>22</right>
+        <bottom>12</bottom>
+        <height>36</height>
+        <aligny>center</aligny>
+        <font>font_widget_plot</font>
+        <textcolor>white</textcolor>
+        <shadowcolor>black</shadowcolor>
+        <label>$PARAM[text]</label>
+        <visible>$PARAM[visible]</visible>
+      </control>
+    </definition>
+  </include>
+
+  <expression name="WidgetHasPlaybackProgress">Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</expression>
+
+  <include name="Widget_Items_WatchedOverlay">
+    <control type="group">
+      <visible>!$EXP[WidgetHasPlaybackProgress] | ListItem.IsPlaying</visible>
+      <include>View_WatchedOverlay</include>
+    </control>
+  </include>
+
+  <include name="Widget_Items_ProgressBar">
+    <control type="progress">
+      <description>Widget playback progress</description>
+      <left>14</left>
+      <right>14</right>
+      <bottom>13</bottom>
+      <height>5</height>
+      <texturebg colordiffuse="ff686868">colors/color_white.png</texturebg>
+      <lefttexture />
+      <midtexture colordiffuse="ffe50914">colors/color_white.png</midtexture>
+      <righttexture />
+      <info>ListItem.PercentPlayed</info>
+      <visible>!Skin.HasSetting(DisableWatchedOverlay) + $EXP[WidgetHasPlaybackProgress]</visible>
+    </control>
+  </include>
 </includes>

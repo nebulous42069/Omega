@@ -9,7 +9,7 @@
             <include>Animation_FadeOut</include>
             <control type="grouplist" id="9000">
                 <include>OSD_MusicPosition</include>
-                <itemgap>32</itemgap>
+                <itemgap>28</itemgap>
                 <orientation>horizontal</orientation>
                 <usecontrolcoords>true</usecontrolcoords>
                 <include>OSD_Controls</include>
