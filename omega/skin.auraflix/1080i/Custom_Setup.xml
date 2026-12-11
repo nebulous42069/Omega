@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <window id="5111">
     <defaultcontrol always="true">5051</defaultcontrol>
+    <onload condition="!Skin.HasSetting(FirstRunSetup) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.StartupMinimumElapsed)) + !System.HasAlarm(DiggzFlixSetupStartupMinimum)">AlarmClock(DiggzFlixSetupStartupMinimum,SetProperty(Xenon2.Setup.StartupMinimumElapsed,true,Home),00:00:55,silent)</onload>
+    <onload condition="!Skin.HasSetting(FirstRunSetup) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.StartupWaitExpired)) + !System.HasAlarm(DiggzFlixSetupStartupLimit)">AlarmClock(DiggzFlixSetupStartupLimit,SetProperty(Xenon2.Setup.StartupWaitExpired,true,Home),00:01:15,silent)</onload>
     <controls>
         <control type="image">
             <include>Dimensions_Fullscreen</include>
@@ -11,9 +13,22 @@
             <include>Dimensions_Fullscreen</include>
             <texture background="true">special://skin/fanart.jpg</texture>
         </control>
+        <control type="label">
+            <description>Startup wait message</description>
+            <visible>String.IsEmpty(Window(Home).Property(Xenon2.Setup.Launching)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.Running)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.ApplyingFlavor)) + ![Skin.HasSetting(FirstRunSetup) | !String.IsEmpty(Window(Home).Property(Xenon2.Setup.StartupWaitExpired)) | [!String.IsEmpty(Window(Home).Property(Xenon2.Setup.StartupMinimumElapsed)) + !Window.IsVisible(DialogExtendedProgressBar.xml) + !System.HasActiveModalDialog]]</visible>
+            <centerleft>50%</centerleft>
+            <bottom>180</bottom>
+            <width>1000</width>
+            <height>100</height>
+            <font>font_tiny_bold</font>
+            <textcolor>ffededed</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>Please wait. Kodi is starting...</label>
+        </control>
         <control type="button" id="5051">
-            <visible>String.IsEmpty(Window(Home).Property(Xenon2.Setup.Launching)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.Running)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.ApplyingFlavor))</visible>
-            <enable>String.IsEmpty(Window(Home).Property(Xenon2.Setup.Launching)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.Running)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.ApplyingFlavor))</enable>
+            <visible>String.IsEmpty(Window(Home).Property(Xenon2.Setup.Launching)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.Running)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.ApplyingFlavor)) + [Skin.HasSetting(FirstRunSetup) | !String.IsEmpty(Window(Home).Property(Xenon2.Setup.StartupWaitExpired)) | [!String.IsEmpty(Window(Home).Property(Xenon2.Setup.StartupMinimumElapsed)) + !Window.IsVisible(DialogExtendedProgressBar.xml) + !System.HasActiveModalDialog]]</visible>
+            <enable>String.IsEmpty(Window(Home).Property(Xenon2.Setup.Launching)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.Running)) + String.IsEmpty(Window(Home).Property(Xenon2.Setup.ApplyingFlavor)) + [Skin.HasSetting(FirstRunSetup) | !String.IsEmpty(Window(Home).Property(Xenon2.Setup.StartupWaitExpired)) | [!String.IsEmpty(Window(Home).Property(Xenon2.Setup.StartupMinimumElapsed)) + !Window.IsVisible(DialogExtendedProgressBar.xml) + !System.HasActiveModalDialog]]</enable>
             <centerleft>50%</centerleft>
             <bottom>180</bottom>
             <width>300</width>

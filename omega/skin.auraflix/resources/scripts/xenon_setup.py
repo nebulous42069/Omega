@@ -444,10 +444,8 @@ def install_one(addon_id, monitor, timeout=180, addon_name=None, available=None)
     return 'Ready' if details and details.get('enabled') else 'Installed; not enabled'
 
 
-def initial_choices(catalog):
-    return {branch: [entry['id'] for entry in entries
-                     if status(entry['id']) is not None]
-            for branch, entries in catalog.items()}
+def initial_choices(entries):
+    return [entry['id'] for entry in entries if status(entry['id']) is not None]
 
 
 def available_choices(entries, available):
@@ -1258,12 +1256,11 @@ def run(flavor_only=False):
         home.clearProperty(SETUP_LAUNCHING)
         xbmc.log('DiggzFlix Setup: wizard session started.', xbmc.LOGINFO)
         prepare_ui()
+        xbmc.log('DiggzFlix Setup: wizard UI files ready.', xbmc.LOGINFO)
         catalog = CATALOG
         choices = {'free': [], 'debrid': []}
+        initialized_modes = set()
         mode, stage = 'free', 'source'
-        # A new session reflects actual installed add-ons, never saved selections.
-        # Disabled add-ons are installed too; installation can enable them later.
-        choices = initial_choices(catalog)
         monitor = xbmc.Monitor()
         auth_index = 0
         flavor_index = 0
@@ -1275,6 +1272,7 @@ def run(flavor_only=False):
         if resume:
             mode, stage = resume['mode'], 'tracking'
             choices = resume['choices']
+            initialized_modes.update(choices)
             flavor_id = resume.get('flavor_id', flavor_id)
         while not monitor.abortRequested():
             window_type = {'flavor': FlavorWizard, 'authorize': AuthorizationWizard,
@@ -1282,6 +1280,11 @@ def run(flavor_only=False):
                            'playback': PlaybackWizard}.get(stage, Wizard)
             visible_catalog = catalog
             if stage == 'addons':
+                # Query installed add-ons only after the user chooses a mode.
+                if mode not in initialized_modes:
+                    xbmc.log('DiggzFlix Setup: checking installed add-ons for ' + mode, xbmc.LOGINFO)
+                    choices[mode] = initial_choices(catalog[mode])
+                    initialized_modes.add(mode)
                 entries = available_choices(catalog[mode], repository_addons())
                 visible_catalog = {**catalog, mode: entries}
                 visible_ids = {entry['id'] for entry in entries}
@@ -1299,6 +1302,7 @@ def run(flavor_only=False):
                     xbmcgui.Dialog().ok('Could not load local flavors', str(exc))
                     stage = 'source' if flavor_only else ('authorize' if mode == 'debrid' else 'addons')
                     continue
+            xbmc.log('DiggzFlix Setup: opening wizard page ' + stage, xbmc.LOGINFO)
             window = window_type('wizard.xml', ROOT, 'Default', '1080i')
             window.configure(stage, mode, choices, visible_catalog)
             window.auth_index = tracking_index if stage == 'tracking' else auth_index
