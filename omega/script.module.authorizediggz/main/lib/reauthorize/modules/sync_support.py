@@ -17,6 +17,7 @@ _real_addon = xbmcaddon.Addon
 # Their own sign-in code saves it with Kodi's settings API.
 _TRAKT_ACTION_USERNAME_ADDONS = frozenset({
     'plugin.video.absolution',
+    'plugin.video.blacklodge',
     'plugin.video.homelander',
     'plugin.video.nightwing',
     'plugin.video.quicksilver',
@@ -70,13 +71,21 @@ def reached():
     return sorted(getattr(_state, 'reached', ()))
 
 
+def verified(addon_id):
+    _ensure()
+    _state.reached.add(addon_id)
+
+
 def declared_settings(addon):
     """Read the installed add-on's setting definitions without copying them."""
     path = os.path.join(xbmcvfs.translatePath(addon.getAddonInfo('path')), 'resources', 'settings.xml')
     try:
         return {node.get('id'): node.get('type', '').lower()
                 for node in ET.parse(path).getroot().iter('setting') if node.get('id')}
-    except (OSError, ET.ParseError):
+    except ET.ParseError:
+        warning(addon.getAddonInfo('id'), 'invalid resources/settings.xml; repair or update the receiving add-on')
+        return {}
+    except OSError:
         return None
 
 
@@ -160,7 +169,7 @@ class _Addon:
                 xbmc.log('[Diggz Account Manager] %s did not save %s. Open the add-on once and retry.' %
                          (self.id, key), xbmc.LOGWARNING)
                 raise RuntimeError('Setting readback did not match')
-            _state.reached.add(self.id)
+            verified(self.id)
         except IncompatibleSetting:
             raise
         except Exception:
@@ -330,6 +339,12 @@ def extra(tag):
             put(aid, [('trakt.client_id', var.client_am), ('trakt.client_secret', var.secret_am),
                       ('trakt.user', get('trakt.username')), ('trakt.token', get('trakt.token')),
                       ('trakt.refresh', get('trakt.refresh'))])
+        put('plugin.video.blacklodge', [
+            ('trakt.client_id', var.client_am), ('trakt.client_secret', var.secret_am),
+            ('trakt.user', get('trakt.username')), ('trakt.token', get('trakt.token')),
+            ('trakt.refresh', get('trakt.refresh')),
+            ('trakt.authed', 'yes'), ('trakt.authed2', 'yes'), ('trakt.authed3', 'yes'),
+        ])
         put('plugin.video.thechains', [('trakt_client_id', var.client_am), ('trakt_client_secret', var.secret_am)])
         if installed('plugin.video.thearchives'):
             path = xbmcvfs.translatePath('special://home/addons/plugin.video.thearchives/resources/lib/util/dev_api.py')
@@ -345,6 +360,11 @@ def extra(tag):
             failed(aniverse_sync.ADDON_ID)
             xbmc.log('[Diggz Account Manager] AniVerse %s sync failed (%s).' %
                      (tag, type(exc).__name__), xbmc.LOGWARNING)
+    if tag == 'easy':
+        put('plugin.video.thechains', [
+            ('easynews.user', '' if wipe else get('easynews.username')),
+            ('easynews.password', '' if wipe else get('easynews.password')),
+        ], wipe)
     if tag not in ('easyd', 'debridlink'):
         from reauthorize.modules.sync import salts_sync
         salts_sync.send(tag)
@@ -366,7 +386,11 @@ def extra(tag):
     elif tag == 'meta':
         value = get('mdb.api.key')
         if value or wipe:
-            put('plugin.video.seren', [('mdblist.apikey', value), ('mdblist.username', get('mdb.username'))], wipe)
+            put('plugin.video.seren', [
+                ('mdblist.apikey', '' if wipe else value),
+                ('mdblist.username', '' if wipe else get('mdb.username')),
+                ('mdblist.enabled', 'false' if wipe else 'true'),
+            ], wipe)
         value = get('tmdb.api.key')
         if value or wipe:
             put('plugin.video.prism', [('tmdb.apikey', value)], wipe)

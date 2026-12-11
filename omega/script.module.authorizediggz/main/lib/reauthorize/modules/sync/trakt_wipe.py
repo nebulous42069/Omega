@@ -44,6 +44,7 @@ _ALSO_BLANK = {
     'script.diggzportal': ('trakt_slug', 'trakt_user_name', 'trakt_oauth_client'),
     'plugin.video.umbrella': ('trakt.authed.clientid',),
     'plugin.video.madtitansports': ('trakt.user_id',),
+    'plugin.video.blacklodge': ('trakt.authed', 'trakt.authed2', 'trakt.authed3'),
     'plugin.video.moria': ('trakt.user', 'trakt.token', 'trakt.refresh'),
 }
 

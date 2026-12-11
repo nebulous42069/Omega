@@ -14,7 +14,14 @@ SETTINGS = {
     "plugin.video.aniverse": {
         "torbox_api_key": "torbox.token"
     },
+    "plugin.video.blacklodge": {
+        "trakt.user": "trakt.username",
+        "trakt.token": "trakt.token",
+        "trakt.refresh": "trakt.refresh",
+    },
     "plugin.video.salts": {
+        "linksnappy_username": "linksnappy.username",
+        "linksnappy_password": "linksnappy.password",
         "realdebrid_token": "realdebrid.token",
         "realdebrid_client_id": "realdebrid.client_id",
         "realdebrid_client_secret": "realdebrid.secret",

@@ -12,6 +12,7 @@ import xbmcvfs
 from reauthorize.modules import control, importer, sync_support, tmdbh_compat
 
 PREFERENCE = 'tracking.preferred'
+PENDING = 'tracking.pending'
 PROVIDERS = ('trakt', 'mdblist', 'simkl', 'punchplay')
 LABELS = ('Trakt', 'MDBList', 'Simkl', 'PunchPlay')
 TMDB_HELPER = 'plugin.video.themoviedb.helper'
@@ -24,9 +25,13 @@ def _enabled(addon_id):
 
 
 def _helper_fields(addon, provider):
-    if provider not in ('trakt', 'mdblist'):
+    provider_id = {
+        'trakt': tmdbh_compat.TRAKT,
+        'mdblist': tmdbh_compat.MDBLIST,
+        'simkl': tmdbh_compat.SIMKL,
+    }.get(provider)
+    if not provider_id:
         return (), 'selected provider is unavailable'
-    provider_id = tmdbh_compat.TRAKT if provider == 'trakt' else tmdbh_compat.MDBLIST
     if not _enabled(provider_id):
         return (), 'enable the %s provider module' % LABELS[PROVIDERS.index(provider)]
     receiver = xbmcaddon.Addon(provider_id)
@@ -36,12 +41,17 @@ def _helper_fields(addon, provider):
             ready = isinstance(token, dict) and bool(token.get('access_token'))
         except ValueError:
             ready = False
+    elif provider == 'mdblist':
+        ready = importer._is_value(receiver.getSetting('apikey'))
     else:
-        ready = bool(receiver.getSetting('apikey').strip())
+        ready = tmdbh_compat.simkl_present()
     if not ready:
+        if provider == 'mdblist':
+            return (), 'sync the MDBList API key to its provider module first'
         return (), 'sync the selected service to its provider module first'
     schema = sync_support.declared_settings(addon) or {}
-    fields = tuple(('sync_provider_' + feature, provider) for feature in FEATURES
+    features = ('watched', 'watchlist') if provider == 'simkl' else FEATURES
+    fields = tuple(('sync_provider_' + feature, provider) for feature in features
                    if schema.get('sync_provider_' + feature) == 'string')
     return fields, 'no supported provider settings in this version'
 
@@ -54,9 +64,20 @@ def _pov_fields(addon, provider):
     if node is None or node.get('type') != 'enum' or node.get('values') != 'POV|Trakt|MDBList':
         return (), 'no supported watched-status setting in this version'
     keys = ('trakt.token', 'trakt_user') if provider == 'trakt' else ('mdblist.token', 'mdblist_user')
-    if not all(addon.getSetting(key).strip() for key in keys):
+    if not _has_fields(addon, keys):
         return (), 'sync the selected service to POV first'
     return (('watched_indicators', str(PROVIDERS.index(provider) + 1)),), ''
+
+
+def _blacklodge_fields(addon, provider):
+    if provider != 'trakt':
+        return (), 'only Trakt is supported'
+    if not _has_fields(addon, ('trakt.token', 'trakt.refresh', 'trakt.user')):
+        return (), 'sync Trakt to Blacklodge first'
+    selector = _settings_xml(addon).find(".//setting[@id='indicators.alt']")
+    if selector is None or selector.get('lvalues') != '32314|32315':
+        return (), 'no verified tracker selector in this version'
+    return (('indicators.alt', '1'),), ''
 
 
 def _gratis_fields(addon, provider):
@@ -177,14 +198,15 @@ def _apply_redlight(provider):
         'punchplay': ('4', ('punchplay.token',)),
     }[provider]
     field = 'watched_indicators'
+    if not redlight_db.available():
+        return 'open Red Light once to initialize its settings'
     rows = _redlight_rows(field, *keys)
     if field not in rows:
         return 'open Red Light once to initialize its settings'
     if not all(importer._is_value(rows.get(key)) for key in keys):
         return 'sync the selected service to Red Light first'
-    label = LABELS[PROVIDERS.index(provider)]
-    changed = redlight_db.push([(field, value), (field + '_name', label)], reload_settings=False)
-    if str(_redlight_rows(field).get(field)) != value:
+    changed = redlight_db.push([(field, value)], reload_settings=False)
+    if _redlight_rows(field).get(field) != value:
         raise RuntimeError('Provider setting did not save')
     # The settings panel reads a Home window property. Republish it even if
     # the database already had the requested provider from an earlier apply.
@@ -193,26 +215,38 @@ def _apply_redlight(provider):
     return 'updated' if changed else 'refreshed'
 
 
-def apply(provider):
+def apply(provider, targets=None, pending=None):
     results = []
+    if pending is None:
+        pending = []
     for addon_id, name, fields_for in (
         (TMDB_HELPER, 'TMDb Helper', _helper_fields), (POV, 'POV', _pov_fields),
         ('plugin.video.gratisred', 'Gratis Red', _gratis_fields),
         ('plugin.video.genocide', 'Genocide', _genocide_fields),
         ('plugin.video.thecrew', 'The Crew', _crew_fields),
+        ('plugin.video.blacklodge', 'Blacklodge', _blacklodge_fields),
         ('plugin.video.tmdbmovies', 'TMDb Movies', _movies_fields),
         ('plugin.video.umbrella', 'Umbrella', _umbrella_fields),
         ('plugin.video.redlight', 'Red Light', None),
     ):
+        if targets is not None and addon_id not in targets:
+            continue
         if not _enabled(addon_id):
+            if targets is not None:
+                pending.append(addon_id)
             continue
         try:
             if fields_for is None:
-                results.append('%s · %s' % (name, _apply_redlight(provider)))
+                status = _apply_redlight(provider)
+                if status.startswith(('open ', 'sync ')):
+                    pending.append(addon_id)
+                results.append('%s · %s' % (name, status))
                 continue
             addon = xbmcaddon.Addon(addon_id)
             fields, reason = fields_for(addon, provider)
             if not fields:
+                if reason.startswith(('sync ', 'enable ', 'authorize ')):
+                    pending.append(addon_id)
                 results.append('%s · %s' % (name, reason))
                 continue
             changed = []
@@ -233,10 +267,30 @@ def apply(provider):
                 xbmc.executebuiltin('RunPlugin(plugin://plugin.video.tmdbmovies/?mode=clear_provider_cache)')
             results.append('%s · %s' % (name, 'updated' if changed else 'already set or disabled'))
         except Exception as exc:
+            pending.append(addon_id)
             xbmc.log('[Diggz Account Manager] Tracking preference failed for %s (%s).' %
                      (addon_id, type(exc).__name__), xbmc.LOGWARNING)
             results.append('%s · could not verify all settings. See kodi.log.' % name)
     return results
+
+
+def _apply_and_save(provider, targets=None):
+    pending = []
+    results = apply(provider, targets=targets, pending=pending)
+    control.setSetting(PENDING, json.dumps(pending) if pending else '')
+    return results
+
+
+def retry_pending():
+    provider = control.setting(PREFERENCE)
+    if provider not in authorized_providers():
+        return
+    try:
+        targets = json.loads(control.setting(PENDING) or '[]')
+    except ValueError:
+        return
+    if isinstance(targets, list) and targets:
+        _apply_and_save(provider, targets)
 
 
 def authorized_providers():
@@ -265,7 +319,7 @@ def apply_from_wizard():
             return
         provider = providers[pick]
     control.setSetting(PREFERENCE, provider)
-    for result in apply(provider):
+    for result in _apply_and_save(provider):
         xbmc.log('[Diggz Account Manager] Xenon setup tracking preference: ' + result, xbmc.LOGINFO)
 
 
@@ -285,6 +339,6 @@ def choose_and_apply():
                         nolabel='Cancel', yeslabel='Apply'):
         return
     control.setSetting(PREFERENCE, provider)
-    results = apply(provider)
+    results = _apply_and_save(provider)
     dialog.ok('Preferred tracking service', '[CR]'.join(results) if results else
               'Preference saved. Enable a compatible add-on and apply it again.')

@@ -95,20 +95,15 @@ def _store(token):
 
 
 def _send_and_back_up(api_key_added=False, back_up=True):
+    from reauthorize.modules.sync_all import run_all_syncs
+    tags = ('mdbo', 'meta') if api_key_added or (not back_up and control.setting('mdb.api.key')) else ('mdbo',)
+    result = None
     try:
-        from reauthorize.modules.sync import mdblist_oauth_sync
-        mdblist_oauth_sync.push()
-    except Exception as e:
-        _log('could not send the sign-in to the add-ons: %s' % e)
-    if api_key_added:
-        try:
-            from reauthorize.modules.sync import meta_sync
-            meta_sync.Auth().meta_auth()
-            control.setSetting('sync.meta.service', 'true')
-        except Exception as e:
-            _log('could not send the API key to the add-ons: %s' % e)
+        result = run_all_syncs(include_trakt=False, only=tags)
+    except Exception as exc:
+        _log('could not sync MDBList (%s)' % type(exc).__name__)
     if not back_up:
-        return
+        return result
     try:
         from reauthorize.modules import vault, server
         vault.backup()
@@ -171,8 +166,13 @@ def sign_in():
     _log('signed in%s' % (' as %s' % name if name else ''))
     # No backup here: the button's automatic backup (default.py, autosave) makes it and says so,
     # or says why not. A renewal in the background still backs up by itself.
-    _send_and_back_up(api_key_added=_offer_api_key(), back_up=False)
-    control.notification(title='MDBList', message='Signed in. Sent to your MDBList add-ons.')
+    result = _send_and_back_up(api_key_added=_offer_api_key(), back_up=False)
+    if result is not None and result.has_issues:
+        from reauthorize.modules.sync_all import show_result
+        show_result(result)
+    else:
+        message = 'Signed in and synced.' if result is not None else 'Signed in. Add-on sync could not be verified.'
+        control.notification(title='MDBList', message=message)
     return True
 
 

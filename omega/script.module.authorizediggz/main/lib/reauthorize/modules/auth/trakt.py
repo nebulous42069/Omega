@@ -228,10 +228,8 @@ class Trakt():
 		try:
 			# db/trakt_db.py reads the token when it is first imported: without this, a renewal made
 			# hours into a Kodi session re-sent the OLD token to Gears (sync_all.refresh_sync_modules).
-			from reauthorize.modules.sync_all import refresh_sync_modules
-			refresh_sync_modules()
-			from reauthorize.modules.sync import trakt_sync
-			trakt_sync.Auth().trakt_auth()
+			from reauthorize.modules.sync_all import run_all_syncs
+			run_all_syncs(only=('trakt',))
 		except Exception as e:
 			xbmc.log('[Diggz Account Manager Trakt] could not send the renewed token to the add-ons: %s' % e, xbmc.LOGINFO)
 		try:
@@ -290,6 +288,9 @@ class Trakt():
 		Diggz Account Manager's own and is sent to every add-on again. One that belongs to an add-on's own
 		app is simply refused, which changes nothing. True if a working copy was adopted.
 		"""
+		expected = control.setting('trakt.username').strip().casefold()
+		if not expected:
+			return False
 		for refresh in self.addon_refresh_tokens():
 			response = self._exchange(refresh)
 			if response is None or response.status_code != 200:
@@ -299,6 +300,17 @@ class Trakt():
 			except Exception:
 				continue
 			if isinstance(token, dict) and 'access_token' in token and 'refresh_token' in token:
+				try:
+					identity = requests.get(self.api_endpoint % 'users/me', headers={
+						'Authorization': 'Bearer ' + token['access_token'],
+						'trakt-api-key': self.client_id, 'trakt-api-version': '2',
+					}, timeout=15)
+					identity.raise_for_status()
+					username = identity.json()['username'].strip().casefold()
+				except (requests.exceptions.RequestException, ValueError, KeyError, AttributeError, TypeError):
+					continue
+				if username != expected:
+					continue
 				self._store(token)
 				xbmc.log('[Diggz Account Manager Trakt] renewal recovered from a working copy in an add-on - sending it to every add-on', xbmc.LOGINFO)
 				self._resend()

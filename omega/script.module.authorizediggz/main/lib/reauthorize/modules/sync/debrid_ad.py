@@ -347,11 +347,6 @@ class Auth:
                                 addon.setSetting("alldebrid.username", your_ad_username)
                                 addon.setSetting("alldebrid.token", your_ad_token)
 
-                                d_use = ("true")
-                                addon.setSetting("debrid_use", d_use)
-                                
-                                d_select = ("2")
-                                addon.setSetting("debrid_select", d_select)
         except:
                 sync_support.failed('plugin.video.thechains')
                 xbmc.log('%s: Chains All-Debrid Failed!' % var.amgr, xbmc.LOGINFO)

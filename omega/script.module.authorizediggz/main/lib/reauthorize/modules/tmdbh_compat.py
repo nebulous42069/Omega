@@ -100,12 +100,15 @@ def sync_trakt(token_json, client_id, client_secret):
     # adopt that grant after confirming the account identity.
     if not changed and existing.get('refresh_token') and bundle_expiry(existing) > bundle_expiry(incoming):
         return False
+    from reauthorize.modules import sync_support
     if existing == incoming and not changed:
+        sync_support.verified(TRAKT)
         return True
     addon.setSetting('token', token_json)
     if addon.getSetting('token') != token_json:
         raise IOError('TMDb Helper Trakt token did not save')
     addon.setSetting('credentials_migrated', 'true')
+    sync_support.verified(TRAKT)
     clear_trakt_session()
     return True
 
@@ -115,6 +118,8 @@ def sync_mdblist(api_key):
     addon.setSetting('apikey', api_key)
     if addon.getSetting('apikey') != api_key:
         raise IOError('TMDb Helper MDbList API key did not save')
+    from reauthorize.modules import sync_support
+    sync_support.verified(MDBLIST)
     # Prevent migration from restoring an old key after an intentional wipe.
     if installed('plugin.video.themoviedb.helper'):
         xbmcaddon.Addon('plugin.video.themoviedb.helper').setSetting('mdblist_apikey', '')
@@ -233,6 +238,8 @@ def sync_simkl(bundle):
         addon.setSetting('authorization', json.dumps(bundle))
         if read_bundle(SIMKL, 'authorization') != bundle:
             raise IOError('SIMKL authorization did not save')
+    from reauthorize.modules import sync_support
+    sync_support.verified(SIMKL)
     return True
 
 

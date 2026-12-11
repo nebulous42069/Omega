@@ -19,6 +19,7 @@ your_rd_token = accountmgr.getSetting("realdebrid.token")
 your_rd_client_id = accountmgr.getSetting("realdebrid.client_id")
 your_rd_refresh = accountmgr.getSetting("realdebrid.refresh")
 your_rd_secret = accountmgr.getSetting("realdebrid.secret")
+your_rd_expiry = accountmgr.getSetting("realdebrid.expires")
 
 
 from reauthorize.modules import sync_support
@@ -28,6 +29,7 @@ class Auth:
         sync_support.put('plugin.video.seren', [
             ('rd.username', your_rd_username),
             ('rd.auth', your_rd_token),
+            ('rd.expiry', '' if control.wiping() else your_rd_expiry),
             ('rd.client_id', your_rd_client_id),
             ('rd.refresh', your_rd_refresh),
             ('rd.secret', your_rd_secret),
@@ -317,20 +319,14 @@ class Auth:
                         
 
                 if xbmcvfs.exists(var.chk_chains):
-                        chk_auth_chains = xbmcaddon.Addon('plugin.video.thechains').getSetting("rd.auth")
-                        if sync_support.needs('plugin.video.thechains', [('rd.auth',your_rd_token),('rd.client_id',your_rd_client_id),('rd.refresh',your_rd_refresh),('rd.secret',your_rd_secret)]):
-
-                                addon = xbmcaddon.Addon("plugin.video.thechains")
-                                addon.setSetting("rd.auth", your_rd_token)
-                                addon.setSetting("rd.client_id", your_rd_client_id)
-                                addon.setSetting("rd.refresh", your_rd_refresh)
-                                addon.setSetting("rd.secret", your_rd_secret)
-
-                                d_use = ("true")
-                                addon.setSetting("debrid_use", d_use)
-                                
-                                d_select = ("0")
-                                addon.setSetting("debrid_select", d_select)
+                        wipe = control.wiping()
+                        sync_support.put('plugin.video.thechains', [
+                            ('rd.auth', '' if wipe else your_rd_token),
+                            ('rd.client_id', '' if wipe else your_rd_client_id),
+                            ('rd.refresh', '' if wipe else your_rd_refresh),
+                            ('rd.secret', '' if wipe else your_rd_secret),
+                            ('rd.expiry', '0' if wipe else your_rd_expiry),
+                        ], wipe=wipe)
         except:
                 sync_support.failed('plugin.video.thechains')
                 xbmc.log('%s: Chains Real-Debrid Failed!' % var.amgr, xbmc.LOGINFO)
@@ -686,8 +682,10 @@ class Auth:
         try:
                 if xbmcvfs.exists(var.chk_prism):
                         chk_auth_prism = xbmcaddon.Addon('plugin.video.prism').getSetting("rd.auth")
-                        if sync_support.needs('plugin.video.prism', [('rd.auth',your_rd_token),('rd.refresh',your_rd_refresh),('rd.client_id',your_rd_client_id),('rd.secret',your_rd_secret)]):
+                        if sync_support.needs('plugin.video.prism', [('rd.auth',your_rd_token),('rd.refresh',your_rd_refresh),('rd.client_id',your_rd_client_id),('rd.secret',your_rd_secret),('rd.expiry',your_rd_expiry),('rd.username',your_rd_username)]):
                                 addon = xbmcaddon.Addon("plugin.video.prism")
+                                addon.setSetting("rd.username", '' if control.wiping() else your_rd_username)
+                                addon.setSetting("rd.expiry", '' if control.wiping() else (your_rd_expiry or '0'))
                                 addon.setSetting("rd.auth", your_rd_token)
                                 addon.setSetting("rd.refresh", your_rd_refresh)
                                 addon.setSetting("rd.client_id", your_rd_client_id)

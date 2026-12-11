@@ -28,6 +28,7 @@ import os
 import re
 import sqlite3
 import time
+import tempfile
 
 import xbmc
 import xbmcaddon
@@ -169,8 +170,9 @@ def _redlight_rows(*ids):
         try:
             for sid in ids:
                 row = conn.execute('SELECT setting_value FROM settings WHERE setting_id = ?', (sid,)).fetchone()
-                value = row[0] if row else ''
-                rows[sid] = '' if value in (None, '0', 'empty_setting') else str(value)
+                if row:
+                    value = row[0]
+                    rows[sid] = '' if value in (None, '0', 'empty_setting') else str(value)
         finally:
             conn.close()
     except Exception:
@@ -249,6 +251,8 @@ def _sync_umbrella(account, held, only_missing):
     if _umbrella_client(path) != ours:
         raise RuntimeError('Umbrella MDBList application ID verification failed')
     if access and held == (account['token'], account['refresh']):
+        from reauthorize.modules import sync_support
+        sync_support.verified(UMBRELLA)
         if saved != digest:
             accountmgr.setSetting(_UMBRELLA_SESSION, digest)
         return patched
@@ -294,10 +298,9 @@ def _account():
 
 
 def _set(addon_id, pairs):
-    addon = xbmcaddon.Addon(addon_id)
-    for sid, value in pairs:
-        if addon.getSetting(sid) != value:
-            addon.setSetting(sid, value)
+    from reauthorize.modules import sync_support
+    if not sync_support.put(addon_id, pairs, wipe=True):
+        raise RuntimeError('MDBList credential bundle did not save')
 
 
 LIFETIME = 2592000          # MDBList sign-ins last 30 days
@@ -387,10 +390,38 @@ def _clear(addon_id):
                           ('mdblist_client_id', '')])
 
 
+_RECEIVERS = 'mdblist.managed.receivers'
+
+
+def _managed_receivers():
+    try:
+        value = json.loads(accountmgr.getSetting(_RECEIVERS) or '{}')
+        return value if isinstance(value, dict) else {}
+    except ValueError:
+        return {}
+
+
+def _can_replace(addon_id, held, account):
+    access, refresh = held
+    return (not (access or refresh) or access == account['token']
+            or (refresh and refresh == account['refresh'])
+            or _session_digest(access, refresh) == _managed_receivers().get(addon_id))
+
+
+def _remember_receiver(addon_id, account):
+    managed = _managed_receivers()
+    digest = _session_digest(account['token'], account['refresh'])
+    if managed.get(addon_id) != digest:
+        managed[addon_id] = digest
+        accountmgr.setSetting(_RECEIVERS, json.dumps(managed))
+
+
 def push_addons(only_missing=False):
     """Send the account sign-in to every ready add-on in ADDONS that does not hold it. How many got it."""
     a = _account()
-    if not a['token']:
+    from reauthorize.modules import sync_support
+    if not (a['token'] and a['refresh'] and a['expires']):
+        sync_support.warning('receivers', 'MDBList OAuth grant is missing a token, refresh token or expiry')
         return 0
     sent = 0
     for addon_id in ADDONS:
@@ -402,14 +433,18 @@ def push_addons(only_missing=False):
                 if not _sync_umbrella(a, held, only_missing):
                     continue
             else:
-                if addon_id == PORTAL and held[0] == a['token']:
-                    _write(addon_id, a)  # repair incomplete bundles without rotating identity
-                    continue
-                if held[0] == a['token'] or (only_missing and held[0]):
+                if addon_id != PORTAL and not _can_replace(addon_id, held, a):
+                    sync_support.warning(addon_id, 'existing MDBList sign-in retained')
                     continue
                 _write(addon_id, a)
+                if addon_id != PORTAL:
+                    if _held(addon_id) != (a['token'], a['refresh']):
+                        raise RuntimeError('MDBList credential readback did not match')
+                    _remember_receiver(addon_id, a)
+                    sync_support.verified(addon_id)
             sent += 1
-            _log('sign-in sent to %s' % addon_id)
+            if held != (a['token'], a['refresh']):
+                _log('sign-in sent to %s' % addon_id)
         except Exception as e:
             from reauthorize.modules import sync_support
             sync_support.failed(addon_id)
@@ -511,28 +546,55 @@ def push():
     if not token:
         return False
     sent = push_addons() > 0
+    return _push_scrobbler() or sent
+
+
+def _push_scrobbler():
     if not installed():
-        return sent
-    _swap_id(True)
-    try:
-        expires_at = int(float(accountmgr.getSetting('mdblist.oauth.expires') or 0))
-    except (TypeError, ValueError):
-        expires_at = 0
+        return False
+    from reauthorize.modules import sync_support
+    account = _account()
+    token = account['token']
+    if not (token and account['refresh'] and account['expires']):
+        return False
+    held = _read_tokens()
+    pair = (held.get('access_token', ''), held.get('refresh_token', ''))
+    if not _can_replace(SCROBBLER, pair, account):
+        sync_support.warning(SCROBBLER, 'existing MDBList sign-in retained')
+        return False
+    if not _swap_id(True):
+        sync_support.warning(SCROBBLER, 'could not verify the MDBList OAuth client')
+        return False
     path = _token_file()
+    payload = {'access_token': token, 'refresh_token': account['refresh'], 'expires_at': account['expires']}
     try:
         xbmcvfs.mkdirs(os.path.dirname(path))
-        with open(path, 'w', encoding='utf-8') as f:
-            json.dump({'access_token': token,
-                       'refresh_token': accountmgr.getSetting('mdblist.oauth.refresh'),
-                       'expires_at': expires_at}, f)
-    except Exception as e:
-        _log('could not write the Scrobbler\'s sign-in: %s' % e)
+        changed = held != payload
+        if changed:
+            fd, temporary = tempfile.mkstemp(prefix='.mdblist-', dir=os.path.dirname(path))
+            try:
+                with os.fdopen(fd, 'w', encoding='utf-8') as stream:
+                    json.dump(payload, stream)
+                os.replace(temporary, path)
+            finally:
+                if os.path.exists(temporary):
+                    os.remove(temporary)
+        if _read_tokens() != payload:
+            raise RuntimeError('Scrobbler credential readback did not match')
+        _remember_receiver(SCROBBLER, account)
+        sync_support.verified(SCROBBLER)
+    except Exception as exc:
+        sync_support.failed(SCROBBLER)
+        _log('could not write the Scrobbler sign-in (%s)' % type(exc).__name__)
         return False
     try:
-        xbmcaddon.Addon(SCROBBLER).setSetting('oauth_status', 'Connected')
+        addon = xbmcaddon.Addon(SCROBBLER)
+        if addon.getSetting('oauth_status') != 'Connected':
+            addon.setSetting('oauth_status', 'Connected')
     except Exception:
         pass
-    _log('sign-in sent to the MDBList Scrobbler')
+    if changed:
+        _log('sign-in sent to the MDBList Scrobbler')
     return True
 
 
@@ -541,15 +603,7 @@ def ensure():
     if not accountmgr.getSetting('mdblist.oauth.token'):
         return False
     added = push_addons(only_missing=True) > 0
-    if not installed():
-        return added
-    held = _read_tokens()
-    if held.get('access_token'):
-        if held.get('access_token') == accountmgr.getSetting('mdblist.oauth.token'):
-            _swap_id(True)
-        # A changed pair may have been renewed independently. Do not overwrite it on startup.
-        return added
-    return push()
+    return _push_scrobbler() or added
 
 
 def wipe(token=None):

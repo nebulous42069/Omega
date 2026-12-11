@@ -118,9 +118,6 @@ class Auth:
                                         addon.setSetting("trakt.refresh", your_refresh)
                                         addon.setSetting("trakt.expires", your_expires)
                                         addon.setSetting("trakt_indicators_active", 'true')
-                                        if (accountmgr.getSetting('tracking.preferred') != 'mdblist'
-                                                or addon.getSetting("watched_indicators") != '2'):
-                                            addon.setSetting("watched_indicators", '1')
                 except:
                         sync_support.failed('plugin.video.pov')
                         xbmc.log('%s: POV Trakt Failed!' % var.amgr, xbmc.LOGINFO)
@@ -306,6 +303,11 @@ class Auth:
                                     
 
                         if xbmcvfs.exists(var.chk_chains):
+                                if not xbmcaddon.Addon('plugin.video.thechains').preflight([
+                                    ('trakt_access_token', your_token), ('trakt_refresh_token', your_refresh),
+                                    ('trakt_expires_at', your_expires),
+                                ]):
+                                    raise sync_support.IncompatibleSetting('The Chains Trakt settings are unavailable')
                                 chk_auth_chains = xbmcaddon.Addon('plugin.video.thechains').getSetting("trakt_access_token")
                                 if True:  # Repair the complete Trakt bundle.
                                             

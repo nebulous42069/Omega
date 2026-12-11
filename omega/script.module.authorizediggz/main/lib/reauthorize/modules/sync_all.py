@@ -77,6 +77,8 @@ def _try(label, result, fn):
         sync_support.failed()
         xbmc.log('[Diggz Account Manager] %s sync failed (%s).' % (name, type(exc).__name__), xbmc.LOGERROR)
     finally:
+        if not (sync_support.reached() or sync_support.errors() or sync_support.warnings()):
+            sync_support.warning('receivers', 'no receiving authorization was verified')
         for aid, reason in sync_support.warnings():
             result.details.append((name, aid, reason))
             xbmc.log('[Diggz Account Manager] %s / %s: %s' % (name, aid, reason), xbmc.LOGWARNING)
@@ -85,10 +87,11 @@ def _try(label, result, fn):
             xbmc.log('[Diggz Account Manager] %s / %s: write or verification failed' % (name, aid), xbmc.LOGERROR)
         if sync_support.errors():
             result.append(name)
+        if (sync_support.errors() or not sync_support.reached()) and label not in _wipe_tags:
             flag = {'trakt':'tk','meta':'meta','rd':'rd','pm':'pm','ad':'ad','torbox':'torbox','easyd':'easyd','offc':'offc','easy':'easy','filep':'filep','linksnappy':'linksnappy','lastfm':'lastfm','yt':'yt'}.get(label)
             if flag:
                 control.setSetting('sync.%s.service' % flag, '')
-        elif not sync_support.warnings():
+        if sync_support.reached() and not (sync_support.warnings() or sync_support.errors()):
             result.completed.append(name)
         control.set_wiping(False)
 
@@ -157,7 +160,11 @@ def _run_sync_locked(include_trakt, wipe, only, portal_explicit):
     _only_tags = set(only)
     redlight_db.begin_batch()
     try:
-        return _sync_each(include_trakt, wipe, portal_explicit)
+        result = _sync_each(include_trakt, wipe, portal_explicit)
+        if not wipe and (not only or _only_tags.intersection(('mdbo', 'meta', 'trakt', 'simkl', 'punchplay'))):
+            from reauthorize.modules.tracking_preference import retry_pending
+            retry_pending()
+        return result
     finally:
         _wipe_tags = ()
         _only_tags = ()

@@ -120,11 +120,11 @@ class Auth:
     # Prism versions without a writable OffCloud setting cannot receive a key.
         try:
             if xbmcvfs.exists(var.chk_prism):
-                addon = xbmcaddon.Addon('plugin.video.prism')
-                if addon.schema is None or addon.schema.get('oc.token', 'action') != 'action':
-                    if sync_support.needs('plugin.video.prism', [('oc.token', your_token)]):
-                        addon.setSetting('oc.token', your_token)
-                        addon.set_optional('offcloud.enabled', 'true' if your_token else 'false')
+                wipe = control.wiping()
+                sync_support.put('plugin.video.prism', [
+                    ('oc.token', '' if wipe else your_token),
+                    ('offcloud.enabled', 'true' if your_token and not wipe else 'false'),
+                ], wipe=wipe)
         except Exception:
             sync_support.failed('plugin.video.prism')
             xbmc.log('%s: Prism OffCloud Failed!' % var.amgr, xbmc.LOGINFO)

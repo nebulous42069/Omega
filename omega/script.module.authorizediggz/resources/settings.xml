@@ -150,6 +150,7 @@
 	<category label="Tracking &amp; Accounts">
 
         <setting id="tracking.preferred" type="text" label="" default="" visible="false" />
+        <setting id="tracking.pending" type="text" label="" default="" visible="false" />
         <setting type="action" label="Choose preferred tracking service" option="close" action="RunScript(script.module.authorizediggz, action=trackingPreference)" />
 
 		<setting type="lsep" label="Trakt" />
@@ -192,6 +193,7 @@
 
 		<setting type="lsep" label="MDBList (scrobbling, watchlist, ratings)" />
 		<setting id="mdblist.oauth.token" type="text" visible="false" label="" default="" />
+        <setting id="mdblist.managed.receivers" type="text" label="" default="" visible="false" />
 		<setting id="mdblist.oauth.refresh" type="text" visible="false" label="" default="" />
 		<setting id="mdblist.oauth.expires" type="text" visible="false" label="" default="" />
 		<setting id="mdblist.oauth.username" type="text" visible="false" label="" default="" />

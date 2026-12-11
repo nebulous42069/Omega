@@ -23,7 +23,7 @@ from libs.common import var
 from reauthorize.modules import control, sync_support
 
 _RELOAD = ('RunPlugin(plugin://plugin.video.redlight/?mode=sync_settings'
-           '&silent=true&load_properties=false&force=true)')
+           '&silent=true&load_properties=true&force=true)')
 
 _batch = False
 _pending = False
@@ -52,9 +52,7 @@ def push(values, require_first=True, *, reload_settings=True):
     conn = sqlite3.connect(var.redlight_settings_db, timeout=3)
     try:
         with conn:
-            required = [values[0][0]] if require_first and values else []
-            if values and values[0][0] == 'tb.token':
-                required.append('tb.enabled')
+            required = [sid for sid, value in values if value]
             for sid in required:
                 if conn.execute('SELECT 1 FROM settings WHERE setting_id=?', (sid,)).fetchone() is None:
                     sync_support.warning('plugin.video.redlight', 'incompatible; missing database setting: ' + sid)
@@ -73,6 +71,8 @@ def push(values, require_first=True, *, reload_settings=True):
         raise
     finally:
         conn.close()
+    if required:
+        sync_support.verified('plugin.video.redlight')
     if changed and reload_settings:
         _request_reload()
     return changed

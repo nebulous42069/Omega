@@ -340,11 +340,6 @@ class Auth:
                                 addon = xbmcaddon.Addon("plugin.video.thechains")
                                 addon.setSetting("premiumize.token", your_pm_token)
 
-                                d_use = ("true")
-                                addon.setSetting("debrid_use", d_use)
-                                
-                                d_select = ("1")
-                                addon.setSetting("debrid_select", d_select)
         except:
                 sync_support.failed('plugin.video.thechains')
                 xbmc.log('%s: Chains Premiumize Failed!' % var.amgr, xbmc.LOGINFO)

@@ -291,22 +291,33 @@ def push(force=False):
     left alone; one holding a sign-in of its own (it has a refresh token) is replaced only with
     force (the sign-in button, "Sync Add-ons"). How many add-ons were written.
     """
+    from reauthorize.modules import sync_support
     a = _account()
     if not a['token']:
         return 0
+    if sync_support.installed('plugin.video.salts'):
+        sync_support.warning('plugin.video.salts', 'sign in inside SALTS; its PunchPlay client requires a local refresh token')
     sent = 0
     for addon_id in ADDONS:
         try:
             if not _ready(addon_id):
                 continue
             held, own_refresh = _held(addon_id)
-            if held == a['token'] or (own_refresh and not force):
+            if held == a['token']:
+                sync_support.verified(addon_id)
+                continue
+            if own_refresh and not force:
+                sync_support.warning(addon_id, 'existing PunchPlay sign-in retained')
                 continue
             _write(addon_id, a)
+            if _held(addon_id)[0] != a['token']:
+                raise RuntimeError('PunchPlay credential readback did not match')
+            sync_support.verified(addon_id)
             sent += 1
             _log('sign-in sent to %s' % addon_id)
         except Exception as e:
-            _log('could not send the sign-in to %s: %s' % (addon_id, e))
+            sync_support.failed(addon_id)
+            _log('could not send the sign-in to %s (%s)' % (addon_id, type(e).__name__))
     return sent
 
 

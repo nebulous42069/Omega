@@ -368,9 +368,9 @@ def _push_trakt_once():
     if accountmgr.getSetting('trakt.auto_push.consent') == 'false':
         return
     try:
-        from reauthorize.modules.sync import trakt_sync, trakt_select
-        trakt_sync.Auth().trakt_auth()
-        if trakt_select.installed_addons():
+        from reauthorize.modules.sync_all import run_all_syncs
+        result = run_all_syncs(only=('trakt',))
+        if 'Trakt' in result.completed:
             accountmgr.setSetting('sync.tk.service', 'true')
             accountmgr.setSetting('api.service', 'true')
         accountmgr.setSetting('trakt.all_push.done', 'true')
@@ -837,6 +837,8 @@ else:
         _push_trakt_once()
         _refresh_simkl()
         _link_simkl()
+        from reauthorize.modules.tracking_preference import retry_pending
+        retry_pending()
         _step('new add-ons')
         _link_new_addons(at_start=True)
         _resend_after_settings_repair(repaired_addons)   # with no sign-ins, the restore's sync does it

@@ -16,6 +16,11 @@ DEBRID = {
         'realdebrid_refresh': 'realdebrid.refresh',
         'realdebrid_token': 'realdebrid.token',
     }),
+    'pm': ('premiumize', {'premiumize_token': 'premiumize.token'}),
+    'linksnappy': ('linksnappy', {
+        'linksnappy_username': 'linksnappy.username',
+        'linksnappy_password': 'linksnappy.password',
+    }),
     'ad': ('alldebrid', {'alldebrid_token': 'alldebrid.token'}),
     'torbox': ('torbox', {'torbox_token': 'torbox.token'}),
     'easyd': ('easydebrid', {'easydebrid_token': 'easydebrid.token'}),
@@ -87,6 +92,10 @@ def send_trakt(token, refresh, expiry):
         return
     from libs.common import var
     try:
+        addon = sync_support.addon_api(xbmcaddon).Addon(ADDON_ID)
+        if not addon.preflight([('trakt_access_token', token), ('trakt_refresh_token', refresh),
+                                ('trakt_expires', expiry), ('trakt_enabled', 'true')]):
+            return
         sync_support.patch_constants(var.path_salts, {
             'CLIENT_ID': var.client_am, 'CLIENT_SECRET': var.secret_am,
         })
