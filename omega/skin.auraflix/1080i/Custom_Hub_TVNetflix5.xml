@@ -6,6 +6,7 @@
   <onunload>ClearProperty(spothubscroll,home)</onunload>
   <onload condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3814) + String.IsEqual(Window(Home).Property(AuraFlix.HubChain.RestoreWindow),3814)">RunScript(special://skin/resources/scripts/hub_chain.py,restore,3814)</onload>
   <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
+  <onload>RunScript(special://skin/resources/scripts/hub_widget_loading.py,13814,netflixhubtv5,rows)</onload>
   <controls>
      <include>Object_Home_Netflix</include>
      <include condition="Skin.HasSetting(DisableMainMenuHubs) | Skin.HasSetting(DisableSubMenuVert)">object_menuhub_includes</include>

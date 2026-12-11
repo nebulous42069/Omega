@@ -204,6 +204,8 @@ MAIN_MENU = 'skin.auraflix.userdata.json'
 MENU_FILE = SHORTCUTS_DIR + MAIN_MENU
 WIZARD_PATH = 'special://skin/resources/scripts/xenon_setup.py'
 BUILD_MENU = 'type=buildxml'
+APPLYING_FLAVOR = 'Xenon2.Setup.ApplyingFlavor'
+SETUP_LAUNCHING = 'Xenon2.Setup.Launching'
 MAX_FLAVOR_MEMBER_SIZE = 8 * 1024 * 1024
 
 
@@ -635,7 +637,7 @@ def reauthorize_ready():
 def launch_authorization(entry, monitor, timeout=1800):
     """Await the Diggz Account Manager action's completion, without opening add-on settings."""
     if entry['action'] not in ({service['action'] for service in SERVICES + TRACKING_SERVICES}
-                               | {'wizardRestore', 'wizardStatus', 'wizardTrackingPreference'}
+                               | {'wizardStatus', 'wizardTrackingPreference'}
                                | PLAYBACK_ACTIONS):
         raise ValueError('Unknown Diggz Account Manager action')
     job = str(time.time_ns())
@@ -721,70 +723,6 @@ def authorization_status(service_id, values):
         return True
     keys = SERVICE_CREDENTIALS.get(service_id, ())
     return bool(keys) and all(credential_present(values.get(key)) for key in keys)
-
-
-def check_saved_logins(monitor):
-    """Let users skip optional recovery before starting any backup work."""
-    if monitor.abortRequested():
-        return False
-    choice = xbmcgui.Dialog().select('Saved logins', [
-        'Continue without restoring',
-        'Check backups and restore saved logins',
-        'Return to add-on selections'])
-    if choice == 0:
-        xbmc.log('DiggzFlix Setup: user skipped optional backup recovery before launch.', xbmc.LOGINFO)
-        return True
-    if choice != 1:
-        return False
-    window = xbmcgui.Window(10000)
-    job = None
-    state = ''
-    while not monitor.abortRequested():
-        progress = xbmcgui.DialogProgressBG()
-        result = False
-        try:
-            if not reauthorize_ready():
-                state = 'unavailable'
-            else:
-                # Retry a pending job by waiting again, never by starting a
-                # second restore that could queue behind the same action lock.
-                if job is None or state == 'error':
-                    job = 'backup' + str(time.time_ns())
-                    name = 'Xenon.ReAuthorize.Job.' + job
-                    window.clearProperty(name)
-                    xbmc.executebuiltin('RunScript(%s,action=wizardRestore,job=%s,wizard=true)' % (REAUTHORIZE_ID, job))
-                progress.create('Saved login check', 'Checking saved logins (up to 90 seconds). Recovery choices appear if the check cannot finish.')
-                deadline = time.monotonic() + 90
-                while not monitor.abortRequested() and time.monotonic() < deadline:
-                    state = window.getProperty(name)
-                    if state in ('done', 'error'):
-                        result = state == 'done'
-                        break
-                    if monitor.waitForAbort(0.25):
-                        return False
-        except Exception:
-            state = 'error'
-            xbmc.log('DiggzFlix Setup: backup check exception\n' + traceback.format_exc(), xbmc.LOGERROR)
-        finally:
-            progress.close()
-        if monitor.abortRequested():
-            return False
-        if result:
-            window.clearProperty(name)
-            return True
-        xbmc.log('DiggzFlix Setup: backup check incomplete (state=%s); offering recovery choices.' % (state or 'no completion signal'), xbmc.LOGWARNING)
-        choice = xbmcgui.Dialog().select('Saved login check could not finish', [
-            'Continue setup without waiting for restore',
-            'Retry / wait another 90 seconds',
-            'Return to add-on selections'])
-        if choice == 0:
-            # True means the optional check was handled, not that a restore
-            # succeeded. A pending embedded action may still finish later.
-            xbmc.log('DiggzFlix Setup: user continued without a confirmed restore; a pending check may still finish.', xbmc.LOGINFO)
-            return True
-        if choice != 1:
-            return False
-    return False
 
 
 class AuthorizationWizard(Wizard):
@@ -1063,6 +1001,8 @@ class FlavorWizard(Wizard):
                 return
             self.flavor_index = index
             self.result = 'apply_flavor'
+            home = xbmcgui.Window(10000)
+            home.setProperty(APPLYING_FLAVOR, home.getProperty('Xenon2.Setup.Running'))
             self.close()
         elif cid == 301:
             self.result = 'back'
@@ -1076,7 +1016,10 @@ class TrackingWizard(AuthorizationWizard):
         super().onInit()
         job = getattr(self, 'handoff_job', '')
         if job:
-            xbmcgui.Window(10000).setProperty('Xenon2.Setup.TrackingReady.' + job, 'true')
+            home = xbmcgui.Window(10000)
+            home.setProperty('Xenon2.Setup.TrackingReady.' + job, 'true')
+            if home.getProperty(APPLYING_FLAVOR) == job:
+                home.clearProperty(APPLYING_FLAVOR)
             xbmc.log('DiggzFlix Setup: final Tracking page initialized.', xbmc.LOGINFO)
 
 
@@ -1208,16 +1151,18 @@ def resume_tracking():
     except Exception as exc:
         xbmc.log('DiggzFlix Setup: tracking handoff failed: ' + str(exc), xbmc.LOGERROR)
         xbmcgui.Dialog().notification('DiggzFlix Setup', 'Menus saved. Open DiggzFlix Setup again to continue Tracking setup.')
+    finally:
+        if home.getProperty(APPLYING_FLAVOR) == JOB:
+            home.clearProperty(APPLYING_FLAVOR)
 
 
 resume_tracking()
 '''
 
 
-def schedule_tracking_resume(mode, choices, flavor_id):
+def schedule_tracking_resume(mode, choices, flavor_id, job):
     os.makedirs(PROFILE, exist_ok=True)
     checkpoint = os.path.join(PROFILE, 'tracking-handoff.json')
-    job = uuid.uuid4().hex
     with open(checkpoint + '.tmp', 'w', encoding='utf-8') as stream:
         json.dump({'mode': mode, 'choices': choices, 'flavor_id': flavor_id,
                    'job': job}, stream)
@@ -1229,6 +1174,7 @@ def schedule_tracking_resume(mode, choices, flavor_id):
         stream.write('WIZARD_PATH = ' + repr(WIZARD_PATH) + '\n')
         stream.write('BUILD_MENU = ' + repr(BUILD_MENU) + '\n')
         stream.write('JOB = ' + repr(job) + '\n')
+        stream.write('APPLYING_FLAVOR = ' + repr(APPLYING_FLAVOR) + '\n')
         stream.write(RESUME_HELPER)
     xbmc.executebuiltin('RunScript("%s")' % helper_path)
 
@@ -1293,19 +1239,23 @@ def run(flavor_only=False):
     try:
         acquired = session.acquire()
     except OSError as exc:
+        home.clearProperty(SETUP_LAUNCHING)
         xbmc.log('DiggzFlix Setup: could not acquire session lock: %s' % type(exc).__name__, xbmc.LOGERROR)
         xbmcgui.Dialog().ok('DiggzFlix Setup', 'Could not open the wizard session lock. Check the Kodi log.')
         return
     if not acquired:
+        home.clearProperty(SETUP_LAUNCHING)
         xbmc.log('DiggzFlix Setup: launch blocked because another wizard session still holds the session lock.', xbmc.LOGWARNING)
         xbmcgui.Dialog().notification('DiggzFlix Setup', 'A setup session is already running.')
         return
     token = uuid.uuid4().hex
     resume = None
+    tracking_scheduled = False
     try:
         if home.getProperty(lock):
             xbmc.log('DiggzFlix Setup: recovered a stale running flag; OS session lock is free.', xbmc.LOGINFO)
         home.setProperty(lock, token)
+        home.clearProperty(SETUP_LAUNCHING)
         xbmc.log('DiggzFlix Setup: wizard session started.', xbmc.LOGINFO)
         prepare_ui()
         catalog = CATALOG
@@ -1320,7 +1270,6 @@ def run(flavor_only=False):
         flavor_catalog = {}
         flavor_id = xbmc.getInfoLabel('Skin.String(Xenon2.Setup.Flavor)')
         tracking_index = 0
-        recovery_checked = False
         playback_presets = [0] * len(PLAYBACK_PRESETS)
         resume = None if flavor_only else load_tracking_resume()
         if resume:
@@ -1398,16 +1347,8 @@ def run(flavor_only=False):
             elif result == 'playback_continue':
                 if playback_available and not apply_playback_presets(playback_presets, monitor):
                     continue
-                if not recovery_checked:
-                    recovery_checked = check_saved_logins(monitor)
-                    if not recovery_checked:
-                        continue
                 stage = 'authorize' if mode == 'debrid' else 'flavor'
             elif result == 'flavor':
-                if stage == 'addons' and not recovery_checked:
-                    recovery_checked = check_saved_logins(monitor)
-                    if not recovery_checked:
-                        continue
                 stage = 'flavor'
             elif result == 'apply_flavor':
                 flavor_id = flavors[flavor_index]['id']
@@ -1416,19 +1357,18 @@ def run(flavor_only=False):
                     flavor = flavors[flavor_index]
                     apply_flavor(flavor, refresh=flavor_only)
                 except (OSError, ValueError, SyntaxError, ET.ParseError) as exc:
+                    if home.getProperty(APPLYING_FLAVOR) == token:
+                        home.clearProperty(APPLYING_FLAVOR)
                     xbmc.log('DiggzFlix Setup: could not apply Home menus\n' + traceback.format_exc(), xbmc.LOGERROR)
                     xbmcgui.Dialog().ok('Could not apply Home menus', str(exc))
                     stage = 'flavor'
                     continue
                 # A separate script owns the refresh and reopens only the final page.
                 if not flavor_only:
-                    schedule_tracking_resume(mode, choices, flavor_id)
+                    schedule_tracking_resume(mode, choices, flavor_id, token)
+                    tracking_scheduled = True
                 break
             elif result == 'authorize':
-                if not recovery_checked:
-                    recovery_checked = check_saved_logins(monitor)
-                    if not recovery_checked:
-                        continue
                 stage = 'authorize'
             elif result == 'view_status':
                 if not launch_authorization({'action': 'wizardStatus'}, monitor):
@@ -1488,6 +1428,8 @@ def run(flavor_only=False):
         try:
             if resume and resume.get('job'):
                 home.clearProperty('Xenon2.Setup.TrackingReady.' + resume['job'])
+            if not tracking_scheduled and home.getProperty(APPLYING_FLAVOR) == token:
+                home.clearProperty(APPLYING_FLAVOR)
             if home.getProperty(lock) == token:
                 home.clearProperty(lock)
         finally:

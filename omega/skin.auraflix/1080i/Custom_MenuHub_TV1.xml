@@ -3,7 +3,10 @@
   <defaultcontrol always="true">505</defaultcontrol>
   <onunload>ClearProperty(TMDBHelper.WidgetContainer,Home)</onunload>
   <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
+  <onload condition="Skin.HasSetting(EnableAuraTV1)">RunScript(special://skin/resources/scripts/hub_widget_loading.py,12113,x1103,rows)</onload>
+  <onload condition="!Skin.HasSetting(EnableAuraTV1)">RunScript(special://skin/resources/scripts/hub_widget_loading.py,12113,x1103,category)</onload>
   <controls>
+    <include>AuraFlix_Hub_Widget_Warmup</include>
   <include condition="!Skin.HasSetting(EnableAuraTV1)" content="menuhub_window">
     <param name="skinshortcut" value="x1103" />
   </include>

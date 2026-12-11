@@ -6,7 +6,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import xbmc
 import xbmcgui
 
-from home_widget_loading import PROPERTY_PREFIX, widget_rows
+from home_widget_loading import PROPERTY_PREFIX, SPOTLIGHT_READY, widget_rows
 
 
 PREFIX = "AuraFlix.MenuSpotlight."
@@ -59,16 +59,16 @@ def stable_trending_source(path, media):
     return urlunsplit(url._replace(query=urlencode(query)))
 
 
-def selected_source():
-    if info(f"{HOME_ITEM}.Property(widgetspotlight)").lower() != "true":
+def selected_source(item=HOME_ITEM):
+    if info(f"{item}.Property(widgetspotlight)").lower() != "true":
         return "", "", ""
-    media = TYPES.get(info(f"{HOME_ITEM}.Property(widgetSpotlighttype)").lower())
+    media = TYPES.get(info(f"{item}.Property(widgetSpotlighttype)").lower())
     if not media:
         return "", "", ""
-    path = info(f"{HOME_ITEM}.Property(widgetPath.spotlight)")
-    label = info(f"{HOME_ITEM}.Property(widgetLabel.spotlight)")
+    path = info(f"{item}.Property(widgetPath.spotlight)")
+    label = info(f"{item}.Property(widgetLabel.spotlight)")
     if not path:
-        key = setting_key(HOME_ITEM)
+        key = setting_key(item)
         if key:
             path = skin_string(key + ".path")
             label = skin_string(key + ".label")
@@ -87,7 +87,20 @@ def selected_source():
             stable = stable_trending_source(path, media)
             if stable != path:
                 return media, stable, label
-    return "", "", ""
+    legacy = "spotlightmovies" if media == "Movie" else "spotlighttvshows"
+    path = skin_string(legacy + ".path")
+    label = skin_string(legacy + ".label")
+    if label in ("Spotlight Movies", "Spotlight TV"):
+        control = 34450 if media == "Movie" else 34449
+        path = info(f"Control.GetLabel({control})")
+    return (media, path, label) if path else ("", "", "")
+
+
+def bind_source(window, media, path, label):
+    update_property(window, "Label", label)
+    update_property(window, "MoviePath", path if media == "Movie" else "")
+    update_property(window, "TVPath", path if media == "TV" else "")
+    update_property(window, "ChannelPath", path if media == "Channel" else "")
 
 
 def debug_state(window):
@@ -170,11 +183,8 @@ def watch(window):
             # Modal dialogs can make the Home list's info labels read as empty.
             # Leave the bound source in place until Home can resolve it again.
             if home and dialog == 9999 and not window.getProperty("AuraFlix.SpotlightTrailerRequest"):
-                media, path, label = selected_source()
-                update_property(window, "Label", label)
-                update_property(window, "MoviePath", path if media == "Movie" else "")
-                update_property(window, "TVPath", path if media == "TV" else "")
-                update_property(window, "ChannelPath", path if media == "Channel" else "")
+                if window.getProperty(SPOTLIGHT_READY):
+                    bind_source(window, *selected_source())
             if xbmc.getCondVisibility("Skin.HasSetting(LogHomeWidgets)"):
                 now = monotonic()
                 if now >= next_debug:

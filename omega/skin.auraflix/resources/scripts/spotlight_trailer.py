@@ -45,7 +45,8 @@ def restore_title(container, path):
         for step in (offset, -offset):
             if trailer_path(container, step) == path:
                 xbmc.executebuiltin(f'Control.Move({container},{step})')
-                xbmc.log('AuraFlix: restored Spotlight title after widget refresh', xbmc.LOGINFO)
+                if xbmc.getCondVisibility("Skin.HasSetting(LogHomeWidgets)"):
+                    xbmc.log('AuraFlix: restored Spotlight title after widget refresh', xbmc.LOGINFO)
                 return True
     return False
 
@@ -154,7 +155,8 @@ def play_preview(path, container, ready, home, monitor, token):
                         restore_attempted = True
                         restore_title(container, path)
                     if monotonic() - selection_lost_at >= PLAYBACK_FOCUS_GRACE:
-                        xbmc.log('AuraFlix: Spotlight title unavailable after widget refresh', xbmc.LOGINFO)
+                        if xbmc.getCondVisibility("Skin.HasSetting(LogHomeWidgets)"):
+                            xbmc.log('AuraFlix: Spotlight title unavailable after widget refresh', xbmc.LOGINFO)
                         player.stop()
                         return False
                 was_updating = updating

@@ -503,6 +503,7 @@
 
 
     <include name="Widget">
+        <param name="hubWidget" default="false" />
         <param name="deferWidgetPath" default="false" />
         <param name="submenu" default="false" />
         <param name="genres" default="false" />
@@ -533,7 +534,7 @@
               <animation effect="fade" start="100" end="0" time="100" reversible="true" condition="![Window.IsVisible(10138) + String.IsEqual(Window(Home).Property(AuraFlix.WidgetTrailerRequest),$PARAM[id])] + Window.IsVisible(Home) + true + true + [$EXP[AuraFlixMovieSpotlightConfigured] | $EXP[AuraFlixTVSpotlightConfigured]] + ControlGroup(330).HasFocus + !Control.HasFocus(3001) + !Control.HasFocus(30223) + !String.IsEqual(Window(Home).Property(AuraFlix.ChannelRowFocused),true) + !Control.HasFocus($PARAM[id])">Conditional</animation>
 
                 <visible>$PARAM[visible]</visible>
-                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+                <visible>[!String.IsEmpty(Window().Property(AuraFlix.WidgetPriming.$PARAM[id])) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.$PARAM[id]))] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
                 <include condition="$PARAM[landscapepanelcondition] + !Skin.HasSetting(DisableNetflixSmallWidget) + Window.IsVisible(Home)">netflix_landscape_panel_top</include>
                 <include condition="$PARAM[landscapepanelcondition] + !Skin.HasSetting(DisableNetflixSmallWidget) + Window.IsVisible(Home)">netflix_landscape_panel_height</include>
                 <include condition="$PARAM[landscapepanelcondition] + !Skin.HasSetting(DisableNetflixSmallWidget) + !Window.IsVisible(Home)">netflix_landscape_panel_top_hub</include>
@@ -604,9 +605,10 @@
 	
                 <onclick condition="!Skin.HasSetting(EnableShowInfo) + [[String.IsEqual(ListItem.DBType,episode) + !Skin.HasSetting(ShowInfo.Episodes)] | [String.IsEqual(ListItem.DBType,tvshow) + !Skin.HasSetting(ShowInfo.TV)] | [String.IsEqual(ListItem.DBType,movie) + !Skin.HasSetting(ShowInfo.Movies)]]">Action(Info)</onclick>
 
-			<visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | Container(300).OnNext | Container(300).OnPrevious | String.IsEmpty(Window(Home).Property(WidgetLoading))]</visible>
+			<visible>$PARAM[visible] + [[!String.IsEmpty(Window().Property(AuraFlix.WidgetPriming.$PARAM[id])) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.$PARAM[id]))] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | Container(300).OnNext | Container(300).OnPrevious | String.IsEmpty(Window(Home).Property(WidgetLoading))]</visible>
 			<include content="Widget_Items" condition="!$PARAM[submenu]">
-			    <param name="deferWidgetPath" value="$PARAM[deferWidgetPath]" />
+			    <param name="hubWidget" value="$PARAM[hubWidget]" />
+                <param name="deferWidgetPath" value="$PARAM[deferWidgetPath]" />
 			    <param name="id" value="$PARAM[id]" />
 			    <param name="target" value="$PARAM[target]" />
 			    <param name="content" value="$PARAM[content]" />
@@ -924,7 +926,8 @@
 	    </include>
 
 	    <include name="Widget_Items">
-		<param name="deferWidgetPath" default="false" />
+		<param name="hubWidget" default="false" />
+        <param name="deferWidgetPath" default="false" />
 		<param name="submenu" default="false" />
 		<param name="aspect" default="" />
 		<param name="sortby" default="" />
@@ -1004,6 +1007,7 @@
 
 
             <include condition="!$PARAM[search] + !$PARAM[mylist1]" content="Widget_ContentInclude">
+                <param name="hubWidget" value="$PARAM[hubWidget]" />
                 <param name="deferWidgetPath" value="$PARAM[deferWidgetPath]" />
                 <param name="target" value="$PARAM[target]" />
                 <param name="sortby" value="$PARAM[sortby]" />
@@ -1069,8 +1073,15 @@
   <param name="sortorder" value="$PARAM[sortorder]" />
   <param name="limit" value="$PARAM[limit]" />
 </include>
-<include condition="$PARAM[deferWidgetPath]" content="Widget_DirectoryPath">
+<include condition="$PARAM[deferWidgetPath] + !$PARAM[hubWidget]" content="Widget_DirectoryPath">
   <param name="directoryPath" value="$INFO[Window(Home).Property(AuraFlix.WidgetPath.$PARAM[id])]" />
+  <param name="target" value="$PARAM[target]" />
+  <param name="sortby" value="$PARAM[sortby]" />
+  <param name="sortorder" value="$PARAM[sortorder]" />
+  <param name="limit" value="$PARAM[limit]" />
+</include>
+<include condition="$PARAM[deferWidgetPath] + $PARAM[hubWidget]" content="Widget_DirectoryPath">
+  <param name="directoryPath" value="$INFO[Window().Property(AuraFlix.WidgetPath.$PARAM[id])]" />
   <param name="target" value="$PARAM[target]" />
   <param name="sortby" value="$PARAM[sortby]" />
   <param name="sortorder" value="$PARAM[sortorder]" />

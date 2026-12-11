@@ -234,7 +234,8 @@ def watch():
                             requested = playing_file = None
                             home.clearProperty(ACTIVE)
                         elif left_preview:
-                            xbmc.log(f"AuraFlix widget trailer: focus departed (row {requested[1]})", xbmc.LOGDEBUG)
+                            if xbmc.getCondVisibility("Skin.HasSetting(LogHomeWidgets)"):
+                                xbmc.log(f"AuraFlix widget trailer: focus departed (row {requested[1]})", xbmc.LOGDEBUG)
                             player.sample("stop-on-focus-departure")
                             player.stop()
                             requested = playing_file = None
@@ -242,11 +243,13 @@ def watch():
                         elif not playing_file:
                             playing_file = file_name
                             home.setProperty(ACTIVE, requested[1])
-                            xbmc.log(f"AuraFlix widget trailer: video started (row {requested[1]})", xbmc.LOGDEBUG)
+                            if xbmc.getCondVisibility("Skin.HasSetting(LogHomeWidgets)"):
+                                xbmc.log(f"AuraFlix widget trailer: video started (row {requested[1]})", xbmc.LOGDEBUG)
                 elif playing_file or now >= deadline:
                     player.sample("preview-ended" if playing_file else "startup-timeout")
                     if not playing_file:
-                        xbmc.log(f"AuraFlix widget trailer: start timed out (row {requested[1]})", xbmc.LOGDEBUG)
+                        if xbmc.getCondVisibility("Skin.HasSetting(LogHomeWidgets)"):
+                            xbmc.log(f"AuraFlix widget trailer: start timed out (row {requested[1]})", xbmc.LOGDEBUG)
                     requested = playing_file = None
                     home.clearProperty(ACTIVE)
             if not requested:
@@ -275,7 +278,8 @@ def watch():
                     )
                 home.setProperty(REQUEST, selected[1])
                 player.trace_request(window_id, selected[1], now)
-                xbmc.log(f"AuraFlix widget trailer: requested preview (row {selected[1]})", xbmc.LOGDEBUG)
+                if xbmc.getCondVisibility("Skin.HasSetting(LogHomeWidgets)"):
+                    xbmc.log(f"AuraFlix widget trailer: requested preview (row {selected[1]})", xbmc.LOGDEBUG)
                 xbmc.executebuiltin(f'PlayMedia("{selected[2]}",false,1)')
             player.sample()
             if player.wait_for_poll(monitor):

@@ -6,7 +6,9 @@
   <onload condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),2112) + String.IsEqual(Window(Home).Property(AuraFlix.HubChain.RestoreWindow),2112)">RunScript(special://skin/resources/scripts/hub_chain.py,restore,2112)</onload>
   <onload>RunScript(special://skin/resources/scripts/landscape_tags.py,hub,12112)</onload>
   <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
+  <onload>RunScript(special://skin/resources/scripts/hub_widget_loading.py,12112,x1102,category)</onload>
   <controls>
+    <include>AuraFlix_Hub_Widget_Warmup</include>
 
 
 <!--

@@ -40,8 +40,9 @@
             <onfocus condition="System.HasAddon(script.colorbox)">AlarmClock(nms1,SetProperty(NINE_manual_set,"var=main,set=$INFO[Skin.String(colorbox_main)]|var=comp,set=$INFO[Skin.String(colorbox_comp)]|var=quality,set=$INFO[Skin.String(colorbox_quality)]|var=blursize,set=$INFO[Skin.String(colorbox_blursize)]|var=bitsize,set=$INFO[Skin.String(colorbox_bitsize)]|var=pixelsize,set=$INFO[Skin.String(colorbox_pixelsize)]|var=black,set=$INFO[Skin.String(colorbox_black)]|var=white,set=$INFO[Skin.String(colorbox_white)]|var=blend,set=$INFO[Skin.String(colorbox_blend)]|var=desat,set=$INFO[Skin.String(colorbox_desat)]",home),00:05,true)</onfocus> 
 
 
-    	    <onfocus condition="!String.IsEmpty(Skin.String(StartupPlaylist))">ReplaceWindow(1113)</onfocus>
-    	    <onfocus condition="String.IsEmpty(Skin.String(StartupPlaylist))">ReplaceWindow($INFO[System.StartupWindow])</onfocus>
+    	    <onfocus condition="!Skin.HasSetting(FirstRunSetup)">ReplaceWindow(5111)</onfocus>
+            <onfocus condition="Skin.HasSetting(FirstRunSetup) + !String.IsEmpty(Skin.String(StartupPlaylist))">ReplaceWindow(1113)</onfocus>
+    	    <onfocus condition="Skin.HasSetting(FirstRunSetup) + String.IsEmpty(Skin.String(StartupPlaylist))">ReplaceWindow($INFO[System.StartupWindow])</onfocus>
 
         </control>
     </controls>

@@ -6,6 +6,7 @@
   <onunload>ClearProperty(spothubscroll,home)</onunload>
   <onload condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),3910) + String.IsEqual(Window(Home).Property(AuraFlix.HubChain.RestoreWindow),3910)">RunScript(special://skin/resources/scripts/hub_chain.py,restore,3910)</onload>
   <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
+  <onload>RunScript(special://skin/resources/scripts/hub_widget_loading.py,13910,aurahubtv,rows)</onload>
   <controls>
   <include>Global_Background</include>
     <include>AuraFlix_WidgetTrailerPreview</include>

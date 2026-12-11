@@ -4,7 +4,9 @@
   <onunload>ClearProperty(TMDBHelper.WidgetContainer,Home)</onunload>
   <onload condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),2114) + String.IsEqual(Window(Home).Property(AuraFlix.HubChain.RestoreWindow),2114)">RunScript(special://skin/resources/scripts/hub_chain.py,restore,2114)</onload>
   <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
+  <onload>RunScript(special://skin/resources/scripts/hub_widget_loading.py,12114,x1104,category)</onload>
   <controls>
+    <include>AuraFlix_Hub_Widget_Warmup</include>
       <include>Animation_Right</include>
       <include>object_menuhub_includes</include>
       <include condition="Skin.HasSetting(DisableSubMenuVert)">Home_TVHubMenu_Layout</include>

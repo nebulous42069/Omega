@@ -92,6 +92,17 @@
       <visible>[false | [true + Skin.HasSetting(DisableNetflixSubmenuBG)]] | $EXP[AuraFlixHorizontalSpotlightBackground] | $EXP[AuraFlixHomeSubmenuFocused] | [Window.IsVisible(Home) + !String.IsEmpty(Window(Home).Property(AuraFlix.HomeSubmenu.Background))]</visible>
       <include>Global_Background</include>
     </control>
+    <control type="list" id="17991">
+      <description>Background Spotlight directory</description>
+      <left>-100</left>
+      <top>-100</top>
+      <width>1</width>
+      <height>1</height>
+      <enable>false</enable>
+      <itemlayout width="1" height="1" />
+      <focusedlayout width="1" height="1" />
+      <content target="videos" browse="never" limit="20">$INFO[Window(Home).Property(AuraFlix.StartupSpotlightWarmup)]</content>
+    </control>
     <include>AuraFlix_Channel_Spotlight</include>
     <control type="group"> 
 

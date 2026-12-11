@@ -4,7 +4,9 @@
   <defaultcontrol>505</defaultcontrol>
   <onload condition="String.IsEqual(Window(Home).Property(AuraFlix.HubChain.Current),4010) + String.IsEqual(Window(Home).Property(AuraFlix.HubChain.RestoreWindow),4010)">RunScript(special://skin/resources/scripts/hub_chain.py,restore,4010)</onload>
   <onload condition="Skin.HasSetting(AuraFlix.WidgetTrailerAutoplay)">RunScript(special://skin/resources/scripts/home_widget_trailers.py)</onload>
+  <onload>RunScript(special://skin/resources/scripts/hub_widget_loading.py,14010,x1108,category)</onload>
   <controls>
+    <include>AuraFlix_Hub_Widget_Warmup</include>
       <include>Animation_Right</include>
       <include>object_menuhub_includes</include>
       <include condition="Skin.HasSetting(DisableSubMenuVert)">Home_MovieHubMenu_Layout</include>

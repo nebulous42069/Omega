@@ -1764,7 +1764,7 @@ v0.2.3
             <fanart>fanart.jpg</fanart>
         </assets>
     </extension>
-</addon><addon id="skin.auraflix" version="2.1.157" name="[B][COLOR gold]DiggzFlix[/COLOR][/B](NO MOUSE/TOUCH)" provider-name="skyfsza,inb4after,SerpentDrago,Diggz">
+</addon><addon id="skin.auraflix" version="2.1.159" name="[B][COLOR gold]DiggzFlix[/COLOR][/B](NO MOUSE/TOUCH)" provider-name="skyfsza,inb4after,SerpentDrago,Diggz">
     <requires>
         <import addon="xbmc.python" version="3.0.2" />
         <import addon="xbmc.gui" version="5.18.0" />

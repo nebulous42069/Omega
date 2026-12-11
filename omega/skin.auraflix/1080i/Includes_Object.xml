@@ -7533,6 +7533,8 @@
     <top>250</top>
   </include>
   <include name="Widget_AuraHub">
+    <param name="hubWidget" default="false" />
+    <param name="deferWidgetPath" default="false" />
     <param name="submenu" default="false" />
     <param name="genres" default="false" />
     <param name="studios" default="false" />
@@ -7577,7 +7579,7 @@
 	<include content="top" condition="Window.IsVisible(Home)">
 	   <param name="top" value="-210" />
 	</include>
-        <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+        <visible>!String.IsEmpty(Window().Property(AuraFlix.WidgetPriming.$PARAM[id])) | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
         <include content="widget_landscapewide_bg">
           <param name="id" value="$PARAM[id]" />
           <param name="height" value="516.20" />
@@ -7587,7 +7589,7 @@
       </control>
       <control type="group" id="2$PARAM[id]">
         <visible>$PARAM[visible]</visible>
-        <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+        <visible>!String.IsEmpty(Window().Property(AuraFlix.WidgetPriming.$PARAM[id])) | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
         <control type="group">
         <animation effect="slide" end="-50,0" time="0" reversible="false" condition="!Control.HasFocus(300) + $PARAM[landscapewidebg] + $PARAM[landscapewidecondition]">Conditional</animation>
         <include content="left" condition="![$PARAM[landscapewidecondition] + $PARAM[landscapewidebg]]">
@@ -7684,8 +7686,10 @@
 	<onback condition="!Container($PARAM[id]).HasPrevious + [Window.IsVisible(2111) | Window.IsVisible(2113) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117)]">ActivateWindow(Home)</onback>
         <onclick condition="!Skin.HasSetting(EnableShowInfo) + [[String.IsEqual(ListItem.DBType,episode) + !Skin.HasSetting(ShowInfo.Episodes)] | [String.IsEqual(ListItem.DBType,tvshow) + !Skin.HasSetting(ShowInfo.TV)] | [String.IsEqual(ListItem.DBType,movie) + !Skin.HasSetting(ShowInfo.Movies)]]">Action(Info)</onclick>
 
-        <visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | String.IsEmpty(Window(Home).Property(WidgetLoading))]</visible>
+        <visible>$PARAM[visible] + [!String.IsEmpty(Window().Property(AuraFlix.WidgetPriming.$PARAM[id])) | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | String.IsEmpty(Window(Home).Property(WidgetLoading))]</visible>
         <include content="Widget_Items" condition="!$PARAM[submenu]">
+          <param name="hubWidget" value="$PARAM[hubWidget]" />
+          <param name="deferWidgetPath" value="$PARAM[deferWidgetPath]" />
           <param name="id" value="$PARAM[id]" />
           <param name="target" value="$PARAM[target]" />
           <param name="content" value="$PARAM[content]" />
@@ -7788,6 +7792,8 @@
   </include>
 
   <include name="Widget_Netflixhub">
+    <param name="hubWidget" default="false" />
+    <param name="deferWidgetPath" default="false" />
     <param name="submenu" default="false" />
     <param name="genres" default="false" />
     <param name="studios" default="false" />
@@ -7812,7 +7818,7 @@
     <definition>
       <control type="group" id="2$PARAM[id]">
         <visible>$PARAM[visible]</visible>
-        <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+        <visible>!String.IsEmpty(Window().Property(AuraFlix.WidgetPriming.$PARAM[id])) | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
         <include condition="!Skin.HasSetting(DisableNetflixSmallWidget)">netflix_largewidgets_height</include>
         <include condition="Skin.HasSetting(DisableNetflixSmallWidget)">netflix_smallwidgets_top</include>
         <animation effect="slide" end="0,-40" time="0" condition="!Window.IsVisible(Home) + !$EXP[TVNetflixHubVisible] + !$EXP[MovieNetflixHubVisible]">Conditional</animation>
@@ -7849,9 +7855,11 @@
         <include condition="!$PARAM[submenu] + !Skin.HasSetting(DisableNetflixLargeWidget) | Window.IsVisible(1138) | Window.IsVisible(3910) | Window.IsVisible(3920) | Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020) | $EXP[MovieNetflixHubVisible]">Widgets_Items_menu_Big_Height</include>
         <include condition="!$PARAM[submenu] + Skin.HasSetting(DisableNetflixSmallWidget) + !Window.IsVisible(1138) + !Window.IsVisible(3910) + !Window.IsVisible(3920) + ![Window.IsVisible(2111)| Window.IsVisible(2112) | Window.IsVisible(2113) | Window.IsVisible(2114) | Window.IsVisible(2115) | Window.IsVisible(2116) | Window.IsVisible(2117) | Window.IsVisible(4010) | Window.IsVisible(4020)]">Widgets_Items_menu_Small_Height</include>
         <onclick condition="!Skin.HasSetting(EnableShowInfo) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,movie)]">Action(Info)</onclick>
-        <visible>$PARAM[visible] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | Container(300).OnNext | Container(300).OnPrevious | String.IsEmpty(Window(Home).Property(WidgetLoading))]</visible>
+        <visible>$PARAM[visible] + [!String.IsEmpty(Window().Property(AuraFlix.WidgetPriming.$PARAM[id])) | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | Container(300).OnNext | Container(300).OnPrevious | String.IsEmpty(Window(Home).Property(WidgetLoading))]</visible>
         <animation effect="slide" start="0,0" end="0,100" time="0" condition="$PARAM[submenucondition] + [$EXP[TVNetflixHubVisible] | $EXP[TVNetflixHubVisible]]">Conditional</animation>
         <include content="Widget_Items" condition="!$PARAM[submenu]">
+          <param name="hubWidget" value="$PARAM[hubWidget]" />
+          <param name="deferWidgetPath" value="$PARAM[deferWidgetPath]" />
           <param name="id" value="$PARAM[id]" />
           <param name="target" value="$PARAM[target]" />
           <param name="content" value="$PARAM[content]" />
@@ -8293,6 +8301,20 @@
         </control>
       </control>
     </definition>
+  </include>
+
+  <include name="AuraFlix_Hub_Widget_Warmup">
+    <control type="list" id="17992">
+      <description>Background hub directory</description>
+      <left>-100</left>
+      <top>-100</top>
+      <width>1</width>
+      <height>1</height>
+      <enable>false</enable>
+      <itemlayout width="1" height="1" />
+      <focusedlayout width="1" height="1" />
+      <content target="videos" browse="never" limit="$VAR[WidgetItemLimit]">$INFO[Window().Property(AuraFlix.HubWarmupPath)]</content>
+    </control>
   </include>
 
   <include name="menuhub_aura">
@@ -9872,7 +9894,7 @@
                 <align></align>
               </control>
             </focusedlayout>
-            <content sortby="lastplayed" sortorder="descending" target="pvr" limit="20">pvr://channels/tv/*</content>
+            <content sortby="lastplayed" sortorder="descending" target="pvr" limit="20">$INFO[Window(Home).Property(AuraFlix.StartupPVRPath)]</content>
           </control>
           <control type="group" id="9023">
             <visible>!Integer.IsGreater(Container(9022).NumItems,0) + !Container(9022).IsUpdating</visible>

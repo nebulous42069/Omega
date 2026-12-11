@@ -237,6 +237,9 @@
         <controls>
             <include content="Widget_AuraHub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6040]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -354,6 +357,9 @@
         <controls>
             <include content="Widget_AuraHub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -464,6 +470,9 @@
         <controls>
             <include condition="Skin.HasSetting(EnableAuraMovie1)" content="Widget_AuraHub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -495,6 +504,9 @@
             </include>
             <include condition="!Skin.HasSetting(EnableAuraMovie1)" content="Widget">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -592,6 +604,9 @@
         <controls>
             <include content="Widget">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -698,6 +713,9 @@
         <controls>
             <include condition="Skin.HasSetting(EnableAuraTV1)" content="Widget_AuraHub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -729,6 +747,9 @@
             </include>
             <include condition="!Skin.HasSetting(EnableAuraTV1)" content="Widget">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -826,6 +847,9 @@
         <controls>
             <include content="Widget">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -1331,6 +1355,9 @@
         <controls>
             <include content="Widget">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -1424,6 +1451,9 @@
         <controls>
             <include content="Widget">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -1501,6 +1531,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -1576,6 +1609,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -1651,6 +1687,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -1726,6 +1765,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -1801,6 +1843,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -1881,6 +1926,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -1962,6 +2010,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -2043,6 +2094,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -2124,6 +2178,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -2205,6 +2262,9 @@
         <controls>
             <include content="Widget_Netflixhub">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -2281,6 +2341,9 @@
         <controls>
             <include content="Widget">
                 <param name="id" value="$MATH[$PROPERTY[id] + 6050]"/>
+                <param name="hubWidget" value="true"/>
+                <param name="hubMenuIndex" value="$PROPERTY[id]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot; THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
                 <param name="sortorder" value="$PROPERTY[widgetSortorder]"/>
@@ -2555,7 +2618,7 @@
             <include content="$IF[widgetAspect=Channels Spotlight THEN Channel_Spotlight_Row ELSE Widget]">
                 <param name="id" value="$PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]"/>
                 <param name="startupMenuId" value="$PROPERTY[mainmenuid]"/>
-                <param name="deferWidgetPath" value="$IF[mainmenuid=1 | id=1 | widgetPath=noop | widgetPath=x11 | (widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot;) THEN false ELSE true]"/>
+                <param name="deferWidgetPath" value="$IF[widgetPath=noop | widgetPath=x11 | (widgetPath~&quot;$&quot; + !widgetPath~&quot;Window(Home).Property(TMDbHelper.Widgets.Reload)&quot;) THEN false ELSE true]"/>
                 <param name="target" value="$PROPERTY[widgetTarget]"/>
                 <param name="videos" value="$IF[widgetPath=plugin: THEN true ELSE false]"/>
                 <param name="sortby" value="$PROPERTY[directorySort]"/>
@@ -2587,7 +2650,7 @@
                 <param name="movement" value="$PROPERTY[widgetMovement]"/>
                 <param name="InfoSlide" value="false"/>
                 <param name="label" value="$PROPERTY[widgetName]"/>
-                <param name="visible" value="[Integer.IsGreater(Container($PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]).NumItems,0) | Container($PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]).IsUpdating | [Control.HasFocus($PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),$PROPERTY[mainmenuid]) | Skin.HasSetting(WidgetDetach)]"/>
+                <param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.$PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002])) | Integer.IsGreater(Container($PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]).NumItems,0) | Container($PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]).IsUpdating | [Control.HasFocus($PROPERTY[mainmenuid]$MATH[$PROPERTY[id] + 3002]) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),$PROPERTY[mainmenuid]) | Skin.HasSetting(WidgetDetach)]"/>
             </include>
         </controls>
     </template>

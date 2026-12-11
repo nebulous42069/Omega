@@ -126,10 +126,22 @@
 			<property name="keepHomePage">true</property>
 		</item>
 		<item id="7">
+			<label>$LOCALIZE[1036]</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/tmdbh.png</icon>
+			<onclick>ActivateWindow(FavouritesBrowser)</onclick>
+			<property name="id">$NUMBER[7]</property>
+			<property name="name">user-f354d3b3</property>
+			<property name="menu">mainmenu</property>
+			<property name="action">ActivateWindow(FavouritesBrowser)</property>
+			<property name="path">ActivateWindow(FavouritesBrowser)</property>
+			<property name="submenuVisibility">user-f354d3b3</property>
+			<property name="keepHomePage">true</property>
+		</item>
+		<item id="8">
 			<label>$LOCALIZE[5]</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/tmdbh.png</icon>
 			<onclick>ActivateWindow(Settings)</onclick>
-			<property name="id">$NUMBER[7]</property>
+			<property name="id">$NUMBER[8]</property>
 			<property name="name">user-9e25d9cf</property>
 			<property name="menu">mainmenu</property>
 			<property name="action">ActivateWindow(Settings)</property>
@@ -138,12 +150,12 @@
 			<property name="homeWidgetType">Default</property>
 			<property name="keepHomePage">true</property>
 		</item>
-		<item id="8">
+		<item id="9">
 			<label>$LOCALIZE[33060]</label>
 			<label2>Common Shortcut</label2>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/tmdbh.png</icon>
 			<onclick>ActivateWindow(shutdownmenu)</onclick>
-			<property name="id">$NUMBER[8]</property>
+			<property name="id">$NUMBER[9]</property>
 			<property name="name">power</property>
 			<property name="menu">mainmenu</property>
 			<property name="action">ActivateWindow(shutdownmenu)</property>
@@ -886,37 +898,11 @@
 			<property name="widgetLabel">Xumo Holiday HQ</property>
 		</item>
 		<item id="6">
-			<label>Chains Christmas</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/christmas.png</icon>
-			<onclick condition="Window.IsActive(1105)">Dialog.Close(1105,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.thechains/?mode=189&amp;iconimage=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ficon.png&amp;fanart=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ffanart.jpg&amp;description=Christmas+Collection&amp;url=https%3A%2F%2Fthechains24.com%2FCHRISTMAS%2FCHRISTMAS%2520LIST.txt&amp;name=Christmas+Collection&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;isr=0&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;iconimage=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ficon.png&amp;fanart=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ffanart.jpg&amp;description=Christmas+Collection&amp;url=https%3A%2F%2Fthechains24.com%2FCHRISTMAS%2FCHRISTMAS%2520LIST.txt&amp;name=Christmas+Collection&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;video_data=%7B%22title%22%3A+%22Christmas+Collection%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Christmas+Collection%22%2C+%22Tag%22%3A+%22None%22%2C+%22id%22%3A+%22+%22%7D&amp;video_data=%7B%22title%22%3A+%22Christmas+Collection%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Christmas+Collection%22%2C+%22Tag%22%3A+%22None%22%2C+%22id%22%3A+%22+%22%7D,return)</onclick>
-			<property name="id">$NUMBER[6]</property>
-			<property name="name">sub-x1105</property>
-			<property name="menu">x1105</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.thechains/?mode=189&amp;iconimage=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ficon.png&amp;fanart=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ffanart.jpg&amp;description=Christmas+Collection&amp;url=https%3A%2F%2Fthechains24.com%2FCHRISTMAS%2FCHRISTMAS%2520LIST.txt&amp;name=Christmas+Collection&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;isr=0&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;iconimage=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ficon.png&amp;fanart=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ffanart.jpg&amp;description=Christmas+Collection&amp;url=https%3A%2F%2Fthechains24.com%2FCHRISTMAS%2FCHRISTMAS%2520LIST.txt&amp;name=Christmas+Collection&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;video_data=%7B%22title%22%3A+%22Christmas+Collection%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Christmas+Collection%22%2C+%22Tag%22%3A+%22None%22%2C+%22id%22%3A+%22+%22%7D&amp;video_data=%7B%22title%22%3A+%22Christmas+Collection%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Christmas+Collection%22%2C+%22Tag%22%3A+%22None%22%2C+%22id%22%3A+%22+%22%7D,return)</property>
-			<property name="path">plugin://plugin.video.thechains/?mode=189&amp;iconimage=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ficon.png&amp;fanart=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ffanart.jpg&amp;description=Christmas+Collection&amp;url=https%3A%2F%2Fthechains24.com%2FCHRISTMAS%2FCHRISTMAS%2520LIST.txt&amp;name=Christmas+Collection&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;isr=0&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;iconimage=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ficon.png&amp;fanart=https%3A%2F%2Fthechains24.com%2F2%2FCHRISTMAS%2520ICON%2Ffanart.jpg&amp;description=Christmas+Collection&amp;url=https%3A%2F%2Fthechains24.com%2FCHRISTMAS%2FCHRISTMAS%2520LIST.txt&amp;name=Christmas+Collection&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;video_data=%7B%22title%22%3A+%22Christmas+Collection%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Christmas+Collection%22%2C+%22Tag%22%3A+%22None%22%2C+%22id%22%3A+%22+%22%7D&amp;video_data=%7B%22title%22%3A+%22Christmas+Collection%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Christmas+Collection%22%2C+%22Tag%22%3A+%22None%22%2C+%22id%22%3A+%22+%22%7D</property>
-			<property name="submenuVisibility">sub-x1105</property>
-			<property name="widgetLabel">Chains Christmas</property>
-		</item>
-		<item id="7">
-			<label>The Crew Christmas</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/christmas.png</icon>
-			<onclick condition="Window.IsActive(1105)">Dialog.Close(1105,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.thecrew/?action=movies&amp;url=xristmas,return)</onclick>
-			<property name="id">$NUMBER[7]</property>
-			<property name="name">browse-89ab6d75</property>
-			<property name="menu">x1105</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.thecrew/?action=movies&amp;url=xristmas,return)</property>
-			<property name="path">plugin://plugin.video.thecrew/?action=movies&amp;url=xristmas</property>
-			<property name="submenuVisibility">browse-89ab6d75</property>
-			<property name="widgetLabel">The Crew Christmas</property>
-		</item>
-		<item id="8">
 			<label>Christmas Videos</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/christmas.png</icon>
 			<onclick condition="Window.IsActive(1105)">Dialog.Close(1105,true)</onclick>
 			<onclick>ActivateWindow(videos,plugin://tmdbm.trailers/?kind=video&amp;mode=search_results&amp;q=christmas,return)</onclick>
-			<property name="id">$NUMBER[8]</property>
+			<property name="id">$NUMBER[6]</property>
 			<property name="name">dynamic-favourites-6</property>
 			<property name="menu">x1105</property>
 			<property name="action">ActivateWindow(videos,plugin://tmdbm.trailers/?kind=video&amp;mode=search_results&amp;q=christmas,return)</property>
@@ -924,12 +910,12 @@
 			<property name="submenuVisibility">dynamic-favourites-6</property>
 			<property name="widgetLabel">Christmas Videos</property>
 		</item>
-		<item id="9">
+		<item id="7">
 			<label>Christmas Channels</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/christmas.png</icon>
 			<onclick condition="Window.IsActive(1105)">Dialog.Close(1105,true)</onclick>
 			<onclick>ActivateWindow(videos,plugin://tmdbm.trailers/?kind=channel&amp;mode=search_results&amp;q=christmas,return)</onclick>
-			<property name="id">$NUMBER[9]</property>
+			<property name="id">$NUMBER[7]</property>
 			<property name="name">dynamic-favourites-7</property>
 			<property name="menu">x1105</property>
 			<property name="action">ActivateWindow(videos,plugin://tmdbm.trailers/?kind=channel&amp;mode=search_results&amp;q=christmas,return)</property>
@@ -937,12 +923,12 @@
 			<property name="submenuVisibility">dynamic-favourites-7</property>
 			<property name="widgetLabel">Christmas Channels</property>
 		</item>
-		<item id="10">
+		<item id="8">
 			<label>Christmas Playlists</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/christmas.png</icon>
 			<onclick condition="Window.IsActive(1105)">Dialog.Close(1105,true)</onclick>
 			<onclick>ActivateWindow(videos,plugin://tmdbm.trailers/?kind=playlist&amp;mode=search_results&amp;q=christmas,return)</onclick>
-			<property name="id">$NUMBER[10]</property>
+			<property name="id">$NUMBER[8]</property>
 			<property name="name">dynamic-favourites-8</property>
 			<property name="menu">x1105</property>
 			<property name="action">ActivateWindow(videos,plugin://tmdbm.trailers/?kind=playlist&amp;mode=search_results&amp;q=christmas,return)</property>
@@ -950,12 +936,12 @@
 			<property name="submenuVisibility">dynamic-favourites-8</property>
 			<property name="widgetLabel">Christmas Playlists</property>
 		</item>
-		<item id="11">
+		<item id="9">
 			<label>Holiday Recipie Videos</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/christmas.png</icon>
 			<onclick condition="Window.IsActive(1105)">Dialog.Close(1105,true)</onclick>
 			<onclick>ActivateWindow(videos,plugin://tmdbm.trailers/?kind=video&amp;mode=search_results&amp;q=christmas%20recipes,return)</onclick>
-			<property name="id">$NUMBER[11]</property>
+			<property name="id">$NUMBER[9]</property>
 			<property name="name">dynamic-favourites-9</property>
 			<property name="menu">x1105</property>
 			<property name="action">ActivateWindow(videos,plugin://tmdbm.trailers/?kind=video&amp;mode=search_results&amp;q=christmas%20recipes,return)</property>
@@ -963,12 +949,12 @@
 			<property name="submenuVisibility">dynamic-favourites-9</property>
 			<property name="widgetLabel">Holiday Recipie Videos</property>
 		</item>
-		<item id="12">
+		<item id="10">
 			<label>Holiday Recipie Channels</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/christmas.png</icon>
 			<onclick condition="Window.IsActive(1105)">Dialog.Close(1105,true)</onclick>
 			<onclick>ActivateWindow(videos,plugin://tmdbm.trailers/?kind=channel&amp;mode=search_results&amp;q=christmas%20recipes,return)</onclick>
-			<property name="id">$NUMBER[12]</property>
+			<property name="id">$NUMBER[10]</property>
 			<property name="name">dynamic-favourites-10</property>
 			<property name="menu">x1105</property>
 			<property name="action">ActivateWindow(videos,plugin://tmdbm.trailers/?kind=channel&amp;mode=search_results&amp;q=christmas%20recipes,return)</property>
@@ -976,12 +962,12 @@
 			<property name="submenuVisibility">dynamic-favourites-10</property>
 			<property name="widgetLabel">Holiday Recipie Channels</property>
 		</item>
-		<item id="13">
+		<item id="11">
 			<label>Holiday Recipie Playlists</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/christmas.png</icon>
 			<onclick condition="Window.IsActive(1105)">Dialog.Close(1105,true)</onclick>
 			<onclick>ActivateWindow(videos,plugin://tmdbm.trailers/?kind=playlist&amp;mode=search_results&amp;q=christmas%20recipes,return)</onclick>
-			<property name="id">$NUMBER[13]</property>
+			<property name="id">$NUMBER[11]</property>
 			<property name="name">dynamic-favourites-11</property>
 			<property name="menu">x1105</property>
 			<property name="action">ActivateWindow(videos,plugin://tmdbm.trailers/?kind=playlist&amp;mode=search_results&amp;q=christmas%20recipes,return)</property>
@@ -1744,186 +1730,120 @@
 			<property name="widgetLabel">TMDb Helper</property>
 		</item>
 		<item id="3">
-			<label>[COLOR red]Red Light[/COLOR]</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/fenlight.png</icon>
+			<label>9Movies</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/9movies.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.redlight/,return)</onclick>
+			<onclick>ActivateWindow(Videos,plugin://plugin.video.9movies/,return)</onclick>
 			<property name="id">$NUMBER[3]</property>
-			<property name="name">browse-0498a236</property>
+			<property name="name">browse-1d6a2b3b</property>
 			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.redlight/,return)</property>
-			<property name="path">plugin://plugin.video.redlight/</property>
-			<property name="submenuVisibility">browse-0498a236</property>
-			<property name="widgetPath">plugin://plugin.video.redlight/</property>
-			<property name="widgetType">movies</property>
-			<property name="widgetTarget">videos</property>
-			<property name="widgetSource">addon</property>
-			<property name="widgetLabel">[COLOR red]Red Light[/COLOR]</property>
+			<property name="action">ActivateWindow(Videos,plugin://plugin.video.9movies/,return)</property>
+			<property name="path">plugin://plugin.video.9movies/</property>
+			<property name="submenuVisibility">browse-1d6a2b3b</property>
 		</item>
 		<item id="4">
-			<label>Umbrella</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/umbrella.png</icon>
+			<label>Blacklodge</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/blacklodge.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.umbrella/,return)</onclick>
+			<onclick>ActivateWindow(Videos,plugin://plugin.video.blacklodge/,return)</onclick>
 			<property name="id">$NUMBER[4]</property>
-			<property name="name">browse-cb5da653</property>
+			<property name="name">browse-e3fae992</property>
 			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.umbrella/,return)</property>
-			<property name="path">plugin://plugin.video.umbrella/</property>
-			<property name="submenuVisibility">browse-cb5da653</property>
-			<property name="widgetPath">plugin://plugin.video.umbrella/</property>
-			<property name="widgetType">movies</property>
-			<property name="widgetTarget">videos</property>
-			<property name="widgetSource">addon</property>
-			<property name="widgetLabel">Umbrella</property>
+			<property name="action">ActivateWindow(Videos,plugin://plugin.video.blacklodge/,return)</property>
+			<property name="path">plugin://plugin.video.blacklodge/</property>
+			<property name="submenuVisibility">browse-e3fae992</property>
 		</item>
 		<item id="5">
-			<label>POV</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/pov.png</icon>
+			<label>[COLOR=white]Black and White Movies[/COLOR]</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/blacknwhite.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.pov/,return)</onclick>
+			<onclick>ActivateWindow(Videos,plugin://plugin.video.bnwmovie19/?url=Black_and_White&amp;mode=1&amp;name=%5BCOLOR%3Dwhite%5DBlack+and+White+Movies%5B%2FCOLOR%5D&amp;iconimage=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cicon.png&amp;fanart=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cfanart.jpg&amp;description=Black+and+White+movies,return)</onclick>
 			<property name="id">$NUMBER[5]</property>
-			<property name="name">browse-d299f510</property>
+			<property name="name">browse-1c6f7a7a</property>
 			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.pov/,return)</property>
-			<property name="path">plugin://plugin.video.pov/</property>
-			<property name="submenuVisibility">browse-d299f510</property>
-			<property name="widgetPath">plugin://plugin.video.pov/</property>
-			<property name="widgetType">movies</property>
-			<property name="widgetTarget">videos</property>
-			<property name="widgetSource">addon</property>
-			<property name="widgetLabel">POV</property>
+			<property name="action">ActivateWindow(Videos,plugin://plugin.video.bnwmovie19/?url=Black_and_White&amp;mode=1&amp;name=%5BCOLOR%3Dwhite%5DBlack+and+White+Movies%5B%2FCOLOR%5D&amp;iconimage=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cicon.png&amp;fanart=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cfanart.jpg&amp;description=Black+and+White+movies,return)</property>
+			<property name="path">plugin://plugin.video.bnwmovie19/?url=Black_and_White&amp;mode=1&amp;name=%5BCOLOR%3Dwhite%5DBlack+and+White+Movies%5B%2FCOLOR%5D&amp;iconimage=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cicon.png&amp;fanart=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cfanart.jpg&amp;description=Black+and+White+movies</property>
+			<property name="submenuVisibility">browse-1c6f7a7a</property>
 		</item>
 		<item id="6">
-			<label>[COLORffc9a227]Absolution[/COLOR]</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/absolution.png</icon>
+			<label>Ghost Movies</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/ghost.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.absolution/,return)</onclick>
+			<onclick>ActivateWindow(Videos,plugin://plugin.video.ghost/?mode=189&amp;iconimage=https%3A%2F%2Fthechains24.com%2FPornKing%2Fghost.png&amp;fanart=https%3A%2F%2Fthechains24.com%2FPornKing%2FBuilds%2Ffanart.jpg&amp;description=Free&amp;url=https%3A%2F%2Fthechains24.com%2FPornKing%2FNew%2520Live%2520tv%2520Ghost%2F1clicknew.xml&amp;name=Free&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;isr=0&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;iconimage=https%3A%2F%2Fthechains24.com%2FPornKing%2Fghost.png&amp;fanart=https%3A%2F%2Fthechains24.com%2FPornKing%2FBuilds%2Ffanart.jpg&amp;description=Free&amp;url=https%3A%2F%2Fthechains24.com%2FPornKing%2FNew%2520Live%2520tv%2520Ghost%2F1clicknew.xml&amp;name=Free&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;video_data=%7B%22title%22%3A+%22Free%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Free%22%2C+%22Tag%22%3A+%222%22%2C+%22id%22%3A+%22+%22%7D&amp;video_data=%7B%22title%22%3A+%22Free%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Free%22%2C+%22Tag%22%3A+%222%22%2C+%22id%22%3A+%22+%22%7D,return)</onclick>
 			<property name="id">$NUMBER[6]</property>
-			<property name="name">sub-x1110</property>
+			<property name="name">browse-bfb6a321</property>
 			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.absolution/,return)</property>
-			<property name="path">plugin://plugin.video.absolution/</property>
-			<property name="submenuVisibility">sub-x1110</property>
-			<property name="widget">browse-588b5b78</property>
-			<property name="widgetLabel">[COLORffc9a227]Absolution[/COLOR]</property>
-			<property name="widgetPath">plugin://plugin.video.absolution/</property>
-			<property name="widgetType">movies</property>
-			<property name="widgetTarget">videos</property>
-			<property name="widgetSource">addon</property>
+			<property name="action">ActivateWindow(Videos,plugin://plugin.video.ghost/?mode=189&amp;iconimage=https%3A%2F%2Fthechains24.com%2FPornKing%2Fghost.png&amp;fanart=https%3A%2F%2Fthechains24.com%2FPornKing%2FBuilds%2Ffanart.jpg&amp;description=Free&amp;url=https%3A%2F%2Fthechains24.com%2FPornKing%2FNew%2520Live%2520tv%2520Ghost%2F1clicknew.xml&amp;name=Free&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;isr=0&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;iconimage=https%3A%2F%2Fthechains24.com%2FPornKing%2Fghost.png&amp;fanart=https%3A%2F%2Fthechains24.com%2FPornKing%2FBuilds%2Ffanart.jpg&amp;description=Free&amp;url=https%3A%2F%2Fthechains24.com%2FPornKing%2FNew%2520Live%2520tv%2520Ghost%2F1clicknew.xml&amp;name=Free&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;video_data=%7B%22title%22%3A+%22Free%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Free%22%2C+%22Tag%22%3A+%222%22%2C+%22id%22%3A+%22+%22%7D&amp;video_data=%7B%22title%22%3A+%22Free%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Free%22%2C+%22Tag%22%3A+%222%22%2C+%22id%22%3A+%22+%22%7D,return)</property>
+			<property name="path">plugin://plugin.video.ghost/?mode=189&amp;iconimage=https%3A%2F%2Fthechains24.com%2FPornKing%2Fghost.png&amp;fanart=https%3A%2F%2Fthechains24.com%2FPornKing%2FBuilds%2Ffanart.jpg&amp;description=Free&amp;url=https%3A%2F%2Fthechains24.com%2FPornKing%2FNew%2520Live%2520tv%2520Ghost%2F1clicknew.xml&amp;name=Free&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;isr=0&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;iconimage=https%3A%2F%2Fthechains24.com%2FPornKing%2Fghost.png&amp;fanart=https%3A%2F%2Fthechains24.com%2FPornKing%2FBuilds%2Ffanart.jpg&amp;description=Free&amp;url=https%3A%2F%2Fthechains24.com%2FPornKing%2FNew%2520Live%2520tv%2520Ghost%2F1clicknew.xml&amp;name=Free&amp;image_master=&amp;heb_name=+&amp;last_id=&amp;dates=+&amp;data=+&amp;original_title=+&amp;id=+&amp;season=+&amp;episode=+&amp;tmdbid=+&amp;eng_name=+&amp;show_original_year=+&amp;fav_status=false&amp;all_w=%7B%7D&amp;search_db=&amp;mypass=&amp;video_data=%7B%22title%22%3A+%22Free%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Free%22%2C+%22Tag%22%3A+%222%22%2C+%22id%22%3A+%22+%22%7D&amp;video_data=%7B%22title%22%3A+%22Free%22%2C+%22mediatype%22%3A+%22movie%22%2C+%22TVshowtitle%22%3A+%22%22%2C+%22season%22%3A+0%2C+%22episode%22%3A+0%2C+%22OriginalTitle%22%3A+%22+%22%2C+%22rating%22%3A+%220%22%2C+%22plot%22%3A+%22Free%22%2C+%22Tag%22%3A+%222%22%2C+%22id%22%3A+%22+%22%7D</property>
+			<property name="submenuVisibility">browse-bfb6a321</property>
+			<property name="widgetLabel">Ghost Movies</property>
 		</item>
 		<item id="7">
-			<label>The Chains</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/chains.png</icon>
+			<label>[COLOR red]Gratis Red[/COLOR]</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/gratisred.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.thechains/,return)</onclick>
+			<onclick>ActivateWindow(Videos,plugin://plugin.video.gratisred/,return)</onclick>
 			<property name="id">$NUMBER[7]</property>
-			<property name="name">browse-3963a456</property>
+			<property name="name">browse-0737bf06</property>
 			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.thechains/,return)</property>
-			<property name="path">plugin://plugin.video.thechains/</property>
-			<property name="submenuVisibility">browse-3963a456</property>
-			<property name="widgetPath">plugin://plugin.video.thechains/</property>
-			<property name="widgetType">movies</property>
-			<property name="widgetTarget">videos</property>
-			<property name="widgetSource">addon</property>
-			<property name="widgetLabel">The Chains</property>
-			<property name="widget">browse-8bc14d16</property>
+			<property name="action">ActivateWindow(Videos,plugin://plugin.video.gratisred/,return)</property>
+			<property name="path">plugin://plugin.video.gratisred/</property>
+			<property name="submenuVisibility">browse-0737bf06</property>
 		</item>
 		<item id="8">
-			<label>[COLOR orchid]THE CREW[/COLOR]</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/crew.png</icon>
+			<label>LookMovie</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/lookmovies.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.thecrew/,return)</onclick>
+			<onclick>ActivateWindow(Videos,plugin://plugin.video.lookmovietomb/,return)</onclick>
 			<property name="id">$NUMBER[8]</property>
-			<property name="name">browse-1725fdae</property>
+			<property name="name">browse-f758c194</property>
 			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.thecrew/,return)</property>
-			<property name="path">plugin://plugin.video.thecrew/</property>
-			<property name="submenuVisibility">browse-1725fdae</property>
-			<property name="widgetPath">plugin://plugin.video.thecrew/</property>
-			<property name="widgetType">movies</property>
-			<property name="widgetTarget">videos</property>
-			<property name="widgetSource">addon</property>
-			<property name="widgetLabel">[COLOR orchid]THE CREW[/COLOR]</property>
+			<property name="action">ActivateWindow(Videos,plugin://plugin.video.lookmovietomb/,return)</property>
+			<property name="path">plugin://plugin.video.lookmovietomb/</property>
+			<property name="submenuVisibility">browse-f758c194</property>
 		</item>
 		<item id="9">
-			<label>Seren</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/seren.png</icon>
+			<label>[B][COLOR FF00CED1]TMDb [/COLOR][COLOR FFCCCCFF]Movies[/COLOR][/B]</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/tmdb.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.seren/,return)</onclick>
+			<onclick>ActivateWindow(Videos,plugin://plugin.video.tmdbmovies/,return)</onclick>
 			<property name="id">$NUMBER[9]</property>
-			<property name="name">browse-a8285a9a</property>
+			<property name="name">browse-a984c2f6</property>
 			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.seren/,return)</property>
-			<property name="path">plugin://plugin.video.seren/</property>
-			<property name="submenuVisibility">browse-a8285a9a</property>
-			<property name="widgetPath">plugin://plugin.video.seren/</property>
-			<property name="widgetType">movies</property>
-			<property name="widgetTarget">videos</property>
-			<property name="widgetSource">addon</property>
-			<property name="widgetLabel">Seren</property>
+			<property name="action">ActivateWindow(Videos,plugin://plugin.video.tmdbmovies/,return)</property>
+			<property name="path">plugin://plugin.video.tmdbmovies/</property>
+			<property name="submenuVisibility">browse-a984c2f6</property>
 		</item>
 		<item id="10">
-			<label>Prism</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/prism.png</icon>
+			<label>[COLOR orange]Twisted[/COLOR]</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/twisted.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.prism/,return)</onclick>
+			<onclick>ActivateWindow(Videos,plugin://plugin.video.twisted/,return)</onclick>
 			<property name="id">$NUMBER[10]</property>
-			<property name="name">browse-48e23f39</property>
+			<property name="name">browse-d515583e</property>
 			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.prism/,return)</property>
-			<property name="path">plugin://plugin.video.prism/</property>
-			<property name="submenuVisibility">browse-48e23f39</property>
-			<property name="widgetPath">plugin://plugin.video.prism/</property>
-			<property name="widgetType">movies</property>
-			<property name="widgetTarget">videos</property>
-			<property name="widgetSource">addon</property>
-			<property name="widgetLabel">Prism</property>
+			<property name="action">ActivateWindow(Videos,plugin://plugin.video.twisted/,return)</property>
+			<property name="path">plugin://plugin.video.twisted/</property>
+			<property name="submenuVisibility">browse-d515583e</property>
 		</item>
 		<item id="11">
-			<label>SALTS</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/salts.png</icon>
+			<label>Vidscr</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/vidscr.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.salts/,return)</onclick>
+			<onclick>ActivateWindow(Videos,plugin://plugin.video.vidscr/,return)</onclick>
 			<property name="id">$NUMBER[11]</property>
-			<property name="name">browse-0fe679ad</property>
+			<property name="name">browse-d144b523</property>
 			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.salts/,return)</property>
-			<property name="path">plugin://plugin.video.salts/</property>
-			<property name="submenuVisibility">browse-0fe679ad</property>
-			<property name="widgetLabel">SALTS</property>
+			<property name="action">ActivateWindow(Videos,plugin://plugin.video.vidscr/,return)</property>
+			<property name="path">plugin://plugin.video.vidscr/</property>
+			<property name="submenuVisibility">browse-d144b523</property>
 		</item>
 		<item id="12">
-			<label>Black Lightning</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/blacklightning.png</icon>
-			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.blacklightning/,return)</onclick>
-			<property name="id">$NUMBER[12]</property>
-			<property name="name">browse-64a09734</property>
-			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.blacklightning/,return)</property>
-			<property name="path">plugin://plugin.video.blacklightning/</property>
-			<property name="submenuVisibility">browse-64a09734</property>
-		</item>
-		<item id="13">
-			<label>PowerNation TV</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/pn.png</icon>
-			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.powernationtv/,return)</onclick>
-			<property name="id">$NUMBER[13]</property>
-			<property name="name">browse-b7c399ec</property>
-			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.powernationtv/,return)</property>
-			<property name="path">plugin://plugin.video.powernationtv/</property>
-			<property name="submenuVisibility">browse-b7c399ec</property>
-		</item>
-		<item id="14">
 			<label>Xumo TV</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/xumo.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
 			<onclick>ActivateWindow(Videos,plugin://plugin.video.xumoplay/?url=https%3A%2F%2Fplay.xumo.com%2Ftv-shows&amp;mode=18&amp;name=On+Demand+TV+Shows,return)</onclick>
-			<property name="id">$NUMBER[14]</property>
+			<property name="id">$NUMBER[12]</property>
 			<property name="name">browse-3963a456-2</property>
 			<property name="menu">x1110</property>
 			<property name="action">ActivateWindow(Videos,plugin://plugin.video.xumoplay/?url=https%3A%2F%2Fplay.xumo.com%2Ftv-shows&amp;mode=18&amp;name=On+Demand+TV+Shows,return)</property>
@@ -1931,12 +1851,12 @@
 			<property name="submenuVisibility">browse-3963a456-2</property>
 			<property name="widgetLabel">Xumo TV</property>
 		</item>
-		<item id="15">
+		<item id="13">
 			<label>Xumo Movies</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/xumo.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
 			<onclick>ActivateWindow(Videos,plugin://plugin.video.xumoplay/?url=https%3A%2F%2Fplay.xumo.com%2Ffree-movies&amp;mode=18&amp;name=On+Demand+Movies,return)</onclick>
-			<property name="id">$NUMBER[15]</property>
+			<property name="id">$NUMBER[13]</property>
 			<property name="name">browse-53370f3a</property>
 			<property name="menu">x1110</property>
 			<property name="action">ActivateWindow(Videos,plugin://plugin.video.xumoplay/?url=https%3A%2F%2Fplay.xumo.com%2Ffree-movies&amp;mode=18&amp;name=On+Demand+Movies,return)</property>
@@ -1944,12 +1864,12 @@
 			<property name="submenuVisibility">browse-53370f3a</property>
 			<property name="widgetLabel">Xumo Movies</property>
 		</item>
-		<item id="16">
+		<item id="14">
 			<label>Samsung Movies</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/samsungtv.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
 			<onclick>ActivateWindow(Videos,plugin://slyguy.samsung.tv.plus/?_=live_tv&amp;code=us&amp;group=Movies,return)</onclick>
-			<property name="id">$NUMBER[16]</property>
+			<property name="id">$NUMBER[14]</property>
 			<property name="name">browse-9c01403f</property>
 			<property name="menu">x1110</property>
 			<property name="action">ActivateWindow(Videos,plugin://slyguy.samsung.tv.plus/?_=live_tv&amp;code=us&amp;group=Movies,return)</property>
@@ -1957,48 +1877,36 @@
 			<property name="submenuVisibility">browse-9c01403f</property>
 			<property name="widgetLabel">Samsung Movies</property>
 		</item>
-		<item id="17">
-			<label>[COLOR=white]Black and White Movies[/COLOR]</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/blacknwhite.png</icon>
-			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.bnwmovie19/?url=Black_and_White&amp;mode=1&amp;name=%5BCOLOR%3Dwhite%5DBlack+and+White+Movies%5B%2FCOLOR%5D&amp;iconimage=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cicon.png&amp;fanart=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cfanart.jpg&amp;description=Black+and+White+movies,return)</onclick>
-			<property name="id">$NUMBER[17]</property>
-			<property name="name">browse-1c6f7a7a</property>
-			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(Videos,plugin://plugin.video.bnwmovie19/?url=Black_and_White&amp;mode=1&amp;name=%5BCOLOR%3Dwhite%5DBlack+and+White+Movies%5B%2FCOLOR%5D&amp;iconimage=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cicon.png&amp;fanart=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cfanart.jpg&amp;description=Black+and+White+movies,return)</property>
-			<property name="path">plugin://plugin.video.bnwmovie19/?url=Black_and_White&amp;mode=1&amp;name=%5BCOLOR%3Dwhite%5DBlack+and+White+Movies%5B%2FCOLOR%5D&amp;iconimage=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cicon.png&amp;fanart=C%3A%5CUsers%5Cjeddi%5CAppData%5CRoaming%5CKodi%5Caddons%5Cplugin.video.bnwmovie19%5Cfanart.jpg&amp;description=Black+and+White+movies</property>
-			<property name="submenuVisibility">browse-1c6f7a7a</property>
-		</item>
-		<item id="18">
-			<label>Otaku</label>
-			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/otaku.png</icon>
-			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
-			<onclick>ActivateWindow(videos,plugin://plugin.video.otaku/,return)</onclick>
-			<property name="id">$NUMBER[18]</property>
-			<property name="name">dynamic-favourites-11</property>
-			<property name="menu">x1110</property>
-			<property name="action">ActivateWindow(videos,plugin://plugin.video.otaku/,return)</property>
-			<property name="path">plugin://plugin.video.otaku/</property>
-			<property name="submenuVisibility">dynamic-favourites-11</property>
-		</item>
-		<item id="19">
+		<item id="15">
 			<label>WatchNixtoons2</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/watchnixtoons.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
 			<onclick>ActivateWindow(Videos,plugin://plugin.video.watchnixtoons2/,return)</onclick>
-			<property name="id">$NUMBER[19]</property>
+			<property name="id">$NUMBER[15]</property>
 			<property name="name">browse-8ff1ca00</property>
 			<property name="menu">x1110</property>
 			<property name="action">ActivateWindow(Videos,plugin://plugin.video.watchnixtoons2/,return)</property>
 			<property name="path">plugin://plugin.video.watchnixtoons2/</property>
 			<property name="submenuVisibility">browse-8ff1ca00</property>
 		</item>
-		<item id="20">
+		<item id="16">
+			<label>Otaku</label>
+			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/otaku.png</icon>
+			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
+			<onclick>ActivateWindow(videos,plugin://plugin.video.otaku/,return)</onclick>
+			<property name="id">$NUMBER[16]</property>
+			<property name="name">dynamic-favourites-11</property>
+			<property name="menu">x1110</property>
+			<property name="action">ActivateWindow(videos,plugin://plugin.video.otaku/,return)</property>
+			<property name="path">plugin://plugin.video.otaku/</property>
+			<property name="submenuVisibility">dynamic-favourites-11</property>
+		</item>
+		<item id="17">
 			<label>AniVerse</label>
 			<icon>special://home/addons/resource.images.skinicons.wide/resources/icons/aniverse.png</icon>
 			<onclick condition="Window.IsActive(3110)">Dialog.Close(3110,true)</onclick>
 			<onclick>RunAddon(script.aniverse)</onclick>
-			<property name="id">$NUMBER[20]</property>
+			<property name="id">$NUMBER[17]</property>
 			<property name="name">dynamic-addons-40</property>
 			<property name="menu">x1110</property>
 			<property name="action">RunAddon(script.aniverse)</property>
@@ -2006,92 +1914,7 @@
 			<property name="submenuVisibility">dynamic-addons-40</property>
 		</item>
 	</include>
-	<include name="skinshortcuts-x1111">
-		<item id="1">
-			<label>$LOCALIZE[24001]</label>
-			<icon>DefaultAddon.png</icon>
-			<onclick condition="Window.IsActive(3111)">Dialog.Close(3111,true)</onclick>
-			<onclick>ActivateWindow(AddonBrowser)</onclick>
-			<property name="id">$NUMBER[1]</property>
-			<property name="name">sub-x1111</property>
-			<property name="menu">x1111</property>
-			<property name="action">ActivateWindow(AddonBrowser)</property>
-			<property name="path">ActivateWindow(AddonBrowser)</property>
-			<property name="submenuVisibility">sub-x1111</property>
-		</item>
-		<item id="2">
-			<label>$LOCALIZE[31680]</label>
-			<icon>DefaultAddonProgram.png</icon>
-			<onclick condition="Window.IsActive(3111)">Dialog.Close(3111,true)</onclick>
-			<onclick>ActivateWindow(Programs,Addons,return)</onclick>
-			<property name="id">$NUMBER[2]</property>
-			<property name="name">shortcut-46</property>
-			<property name="menu">x1111</property>
-			<property name="action">ActivateWindow(Programs,Addons,return)</property>
-			<property name="path">Addons</property>
-			<property name="submenuVisibility">shortcut-46</property>
-		</item>
-		<item id="3">
-			<label>$LOCALIZE[31909]</label>
-			<icon>DefaultAddonVideo.png</icon>
-			<onclick condition="Window.IsActive(3111)">Dialog.Close(3111,true)</onclick>
-			<onclick>ActivateWindow(Videos,Addons,return)</onclick>
-			<property name="id">$NUMBER[3]</property>
-			<property name="name">shortcut-47</property>
-			<property name="menu">x1111</property>
-			<property name="action">ActivateWindow(Videos,Addons,return)</property>
-			<property name="path">Addons</property>
-			<property name="submenuVisibility">shortcut-47</property>
-		</item>
-		<item id="4">
-			<label>$LOCALIZE[1038]</label>
-			<icon>DefaultAddonMusic.png</icon>
-			<onclick condition="Window.IsActive(3111)">Dialog.Close(3111,true)</onclick>
-			<onclick>ActivateWindow(MusicLibrary,Addons,return)</onclick>
-			<property name="id">$NUMBER[4]</property>
-			<property name="name">shortcut-48</property>
-			<property name="menu">x1111</property>
-			<property name="action">ActivateWindow(MusicLibrary,Addons,return)</property>
-			<property name="path">Addons</property>
-			<property name="submenuVisibility">shortcut-48</property>
-		</item>
-		<item id="5">
-			<label>$LOCALIZE[1039]</label>
-			<icon>DefaultAddonPicture.png</icon>
-			<onclick condition="Window.IsActive(3111)">Dialog.Close(3111,true)</onclick>
-			<onclick>ActivateWindow(Pictures,Addons,return)</onclick>
-			<property name="id">$NUMBER[5]</property>
-			<property name="name">shortcut-49</property>
-			<property name="menu">x1111</property>
-			<property name="action">ActivateWindow(Pictures,Addons,return)</property>
-			<property name="path">Addons</property>
-			<property name="submenuVisibility">shortcut-49</property>
-		</item>
-		<item id="6">
-			<label>$LOCALIZE[10040]</label>
-			<icon>DefaultAddon.png</icon>
-			<onclick condition="Window.IsActive(3111)">Dialog.Close(3111,true)</onclick>
-			<onclick>ActivateWindow(AddonBrowser)</onclick>
-			<property name="id">$NUMBER[6]</property>
-			<property name="name">dynamic-settings-10</property>
-			<property name="menu">x1111</property>
-			<property name="action">ActivateWindow(AddonBrowser)</property>
-			<property name="path">ActivateWindow(AddonBrowser)</property>
-			<property name="submenuVisibility">dynamic-settings-10</property>
-		</item>
-		<item id="7">
-			<label>$LOCALIZE[10003]</label>
-			<icon>DefaultFolder.png</icon>
-			<onclick condition="Window.IsActive(3111)">Dialog.Close(3111,true)</onclick>
-			<onclick>ActivateWindow(FileManager)</onclick>
-			<property name="id">$NUMBER[7]</property>
-			<property name="name">dynamic-settings-11</property>
-			<property name="menu">x1111</property>
-			<property name="action">ActivateWindow(FileManager)</property>
-			<property name="path">ActivateWindow(FileManager)</property>
-			<property name="submenuVisibility">dynamic-settings-11</property>
-		</item>
-	</include>
+	<include name="skinshortcuts-x1111" />
 	<include name="skinshortcuts-x1112">
 		<item id="1">
 			<label>Diggz TV Guide Lite</label>
@@ -3589,6 +3412,9 @@
 	<include name="skinshortcuts-template-aurahubmovies">
 		<include content="Widget_AuraHub">
 			<param name="id" value="6051" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="1" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -3621,6 +3447,9 @@
 		</include>
 		<include content="Widget_AuraHub">
 			<param name="id" value="6052" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="2" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -3653,6 +3482,9 @@
 		</include>
 		<include content="Widget_AuraHub">
 			<param name="id" value="6053" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="3" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -3687,6 +3519,9 @@
 	<include name="skinshortcuts-template-x1101">
 		<include condition="Skin.HasSetting(EnableAuraMovie1)" content="Widget_AuraHub">
 			<param name="id" value="6051" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="1" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -3718,6 +3553,9 @@
 		</include>
 		<include condition="!Skin.HasSetting(EnableAuraMovie1)" content="Widget">
 			<param name="id" value="6051" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="1" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -3748,6 +3586,9 @@
 	<include name="skinshortcuts-template-x1102">
 		<include content="Widget">
 			<param name="id" value="6051" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="1" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -3776,6 +3617,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6052" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="2" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -3804,6 +3648,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6053" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="3" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -3832,6 +3679,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6054" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="4" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -3860,6 +3710,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6055" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="5" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -3888,6 +3741,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6056" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="6" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -3916,6 +3772,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6057" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="7" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -3944,6 +3803,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6058" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="8" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -3972,6 +3834,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6059" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="9" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4000,6 +3865,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6060" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="10" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4028,6 +3896,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6061" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="11" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4056,6 +3927,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6062" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="12" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4101,6 +3975,9 @@
 	<include name="skinshortcuts-template-x1108">
 		<include content="Widget">
 			<param name="id" value="6051" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="1" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4129,6 +4006,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6052" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="2" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4157,6 +4037,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6053" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="3" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4185,6 +4068,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6054" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="4" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4213,6 +4099,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6055" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="5" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4241,6 +4130,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6056" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="6" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4269,6 +4161,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6057" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="7" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4297,6 +4192,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6058" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="8" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4325,6 +4223,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6059" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="9" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4353,6 +4254,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6060" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="10" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4381,6 +4285,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6061" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="11" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4409,6 +4316,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6062" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="12" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4437,6 +4347,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6063" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="13" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4465,6 +4378,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6064" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="14" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4493,6 +4409,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6065" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="15" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4521,6 +4440,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6066" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="16" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4549,6 +4471,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6067" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="17" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4577,6 +4502,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6068" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="18" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4607,6 +4535,9 @@
 	<include name="skinshortcuts-template-x1109">
 		<include content="Widget">
 			<param name="id" value="6051" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="1" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4635,6 +4566,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6052" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="2" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4663,6 +4597,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6053" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="3" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4691,6 +4628,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6054" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="4" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4719,6 +4659,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6055" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="5" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4747,6 +4690,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6056" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="6" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4775,6 +4721,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6057" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="7" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4803,6 +4752,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6058" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="8" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4831,6 +4783,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6059" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="9" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4859,6 +4814,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6060" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="10" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4887,6 +4845,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6061" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="11" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4915,6 +4876,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6062" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="12" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4943,6 +4907,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6063" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="13" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4971,6 +4938,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6064" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="14" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -4999,6 +4969,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6065" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="15" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5027,6 +5000,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6066" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="16" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5055,6 +5031,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6067" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="17" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5083,6 +5062,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6068" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="18" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5111,6 +5093,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6069" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="19" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5156,6 +5141,9 @@
 	<include name="skinshortcuts-template-netflixhubtv">
 		<include content="Widget_Netflixhub">
 			<param name="id" value="6051" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="1" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -5183,6 +5171,9 @@
 		</include>
 		<include content="Widget_Netflixhub">
 			<param name="id" value="6052" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="2" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -5210,6 +5201,9 @@
 		</include>
 		<include content="Widget_Netflixhub">
 			<param name="id" value="6053" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="3" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -5237,6 +5231,9 @@
 		</include>
 		<include content="Widget_Netflixhub">
 			<param name="id" value="6054" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="4" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -5264,6 +5261,9 @@
 		</include>
 		<include content="Widget_Netflixhub">
 			<param name="id" value="6055" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="5" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -5291,6 +5291,9 @@
 		</include>
 		<include content="Widget_Netflixhub">
 			<param name="id" value="6056" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="6" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -5318,6 +5321,9 @@
 		</include>
 		<include content="Widget_Netflixhub">
 			<param name="id" value="6057" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="7" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="" />
 			<param name="sortorder" value="" />
@@ -5345,6 +5351,9 @@
 		</include>
 		<include content="Widget_Netflixhub">
 			<param name="id" value="6058" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="8" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="playlist" />
 			<param name="sortorder" value="" />
@@ -5372,6 +5381,9 @@
 		</include>
 		<include content="Widget_Netflixhub">
 			<param name="id" value="6059" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="9" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="playlist" />
 			<param name="sortorder" value="" />
@@ -5413,6 +5425,9 @@
 	<include name="skinshortcuts-template-hubtvnetworks">
 		<include content="Widget">
 			<param name="id" value="6051" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="1" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5437,6 +5452,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6052" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="2" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5461,6 +5479,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6053" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="3" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5485,6 +5506,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6054" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="4" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5509,6 +5533,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6055" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="5" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5533,6 +5560,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6056" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="6" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5557,6 +5587,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6057" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="7" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5581,6 +5614,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6058" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="8" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5605,6 +5641,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6059" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="9" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5629,6 +5668,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6060" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="10" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5653,6 +5695,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6061" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="11" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5677,6 +5722,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6062" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="12" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5701,6 +5749,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6063" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="13" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5725,6 +5776,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6064" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="14" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5749,6 +5803,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6065" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="15" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5773,6 +5830,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6066" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="16" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5797,6 +5857,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6067" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="17" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5821,6 +5884,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6068" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="18" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5845,6 +5911,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6069" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="19" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5869,6 +5938,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6070" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="20" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5893,6 +5965,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6071" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="21" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5917,6 +5992,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6072" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="22" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5941,6 +6019,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6073" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="23" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5965,6 +6046,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6074" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="24" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -5989,6 +6073,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6075" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="25" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6013,6 +6100,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6076" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="26" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6037,6 +6127,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6077" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="27" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6061,6 +6154,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6078" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="28" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6085,6 +6181,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6079" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="29" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6109,6 +6208,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6080" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="30" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6133,6 +6235,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6081" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="31" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6157,6 +6262,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6082" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="32" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6181,6 +6289,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6083" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="33" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6205,6 +6316,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6084" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="34" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6229,6 +6343,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6085" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="35" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6253,6 +6370,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6086" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="36" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6277,6 +6397,9 @@
 		</include>
 		<include content="Widget">
 			<param name="id" value="6087" />
+			<param name="hubWidget" value="true" />
+			<param name="hubMenuIndex" value="37" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="sortby" value="random" />
 			<param name="sortorder" value="" />
@@ -6368,7 +6491,7 @@
 		<include content="Widget">
 			<param name="id" value="13003" />
 			<param name="startupMenuId" value="1" />
-			<param name="deferWidgetPath" value="false" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="videos" value="false" />
 			<param name="sortby" value="playlist" />
@@ -6400,12 +6523,12 @@
 			<param name="movement" value="1" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="New On DiggzFlix" />
-			<param name="visible" value="[Integer.IsGreater(Container(13003).NumItems,0) | Container(13003).IsUpdating | [Control.HasFocus(13003) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),1) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.13003)) | Integer.IsGreater(Container(13003).NumItems,0) | Container(13003).IsUpdating | [Control.HasFocus(13003) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),1) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Widget">
 			<param name="id" value="23003" />
 			<param name="startupMenuId" value="2" />
-			<param name="deferWidgetPath" value="false" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="videos" value="false" />
 			<param name="sortby" value="random" />
@@ -6437,12 +6560,12 @@
 			<param name="movement" value="1" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Trending TV shows" />
-			<param name="visible" value="[Integer.IsGreater(Container(23003).NumItems,0) | Container(23003).IsUpdating | [Control.HasFocus(23003) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),2) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.23003)) | Integer.IsGreater(Container(23003).NumItems,0) | Container(23003).IsUpdating | [Control.HasFocus(23003) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),2) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Widget">
 			<param name="id" value="33003" />
 			<param name="startupMenuId" value="3" />
-			<param name="deferWidgetPath" value="false" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="videos" value="false" />
 			<param name="sortby" value="playlist" />
@@ -6474,12 +6597,12 @@
 			<param name="movement" value="1" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Your Next Episodes" />
-			<param name="visible" value="[Integer.IsGreater(Container(33003).NumItems,0) | Container(33003).IsUpdating | [Control.HasFocus(33003) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),3) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.33003)) | Integer.IsGreater(Container(33003).NumItems,0) | Container(33003).IsUpdating | [Control.HasFocus(33003) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),3) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
 			<param name="id" value="43003" />
 			<param name="startupMenuId" value="4" />
-			<param name="deferWidgetPath" value="false" />
+			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
 			<param name="videos" value="false" />
 			<param name="sortby" value="random" />
@@ -6511,7 +6634,7 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Crime TV" />
-			<param name="visible" value="[Integer.IsGreater(Container(43003).NumItems,0) | Container(43003).IsUpdating | [Control.HasFocus(43003) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43003)) | Integer.IsGreater(Container(43003).NumItems,0) | Container(43003).IsUpdating | [Control.HasFocus(43003) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
 			<param name="id" value="43004" />
@@ -6548,47 +6671,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Reality TV" />
-			<param name="visible" value="[Integer.IsGreater(Container(43004).NumItems,0) | Container(43004).IsUpdating | [Control.HasFocus(43004) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43004)) | Integer.IsGreater(Container(43004).NumItems,0) | Container(43004).IsUpdating | [Control.HasFocus(43004) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
 			<param name="id" value="43005" />
-			<param name="startupMenuId" value="4" />
-			<param name="deferWidgetPath" value="true" />
-			<param name="target" value="videos" />
-			<param name="videos" value="false" />
-			<param name="sortby" value="random" />
-			<param name="sortorder" value="" />
-			<param name="content" value="plugin://plugin.video.xumoplay?mode=3&amp;url=https%3A%2F%2Fvalencia-app-mds.xumo.com%2Fv2%2F&amp;name=Movies&amp;nextpage=True" />
-			<param name="widgetContent" value="plugin://plugin.video.xumoplay?mode=3&amp;url=https%3A%2F%2Fvalencia-app-mds.xumo.com%2Fv2%2F&amp;name=Movies" />
-			<param name="widgetAspect" value="Channels Spotlight" />
-			<param name="channelSpotlightArtwork" value="true" />
-			<param name="aspect" value="Channels Spotlight" />
-			<param name="postercondition" value="false" />
-			<param name="landscapecondition" value="false" />
-			<param name="landscapewidecondition" value="false" />
-			<param name="landscapewidepostercondition" value="false" />
-			<param name="landscapenetflixcondition" value="false" />
-			<param name="landscapepanelcondition" value="false" />
-			<param name="landscapedetailscondition" value="false" />
-			<param name="posterdetailscondition" value="false" />
-			<param name="widgetlivecondition" value="false" />
-			<param name="categorycondition" value="false" />
-			<param name="squarelabelcondition" value="false" />
-			<param name="genrecondition" value="false" />
-			<param name="submenucondition" value="false" />
-			<param name="squarecondition" value="false" />
-			<param name="controltype" value="fixedlist" />
-			<param name="Showcase" value="false" />
-			<param name="Showcasehide" value="false" />
-			<param name="landscapewidebg" value="false" />
-			<param name="mylist1" value="false" />
-			<param name="movement" value="5" />
-			<param name="InfoSlide" value="false" />
-			<param name="label" value="Movies" />
-			<param name="visible" value="[Integer.IsGreater(Container(43005).NumItems,0) | Container(43005).IsUpdating | [Control.HasFocus(43005) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
-		</include>
-		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43006" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6622,10 +6708,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Horror &amp; Sci-Fi" />
-			<param name="visible" value="[Integer.IsGreater(Container(43006).NumItems,0) | Container(43006).IsUpdating | [Control.HasFocus(43006) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43005)) | Integer.IsGreater(Container(43005).NumItems,0) | Container(43005).IsUpdating | [Control.HasFocus(43005) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43007" />
+			<param name="id" value="43006" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6659,47 +6745,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Westerns &amp; Country" />
-			<param name="visible" value="[Integer.IsGreater(Container(43007).NumItems,0) | Container(43007).IsUpdating | [Control.HasFocus(43007) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43006)) | Integer.IsGreater(Container(43006).NumItems,0) | Container(43006).IsUpdating | [Control.HasFocus(43006) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43008" />
-			<param name="startupMenuId" value="4" />
-			<param name="deferWidgetPath" value="true" />
-			<param name="target" value="videos" />
-			<param name="videos" value="false" />
-			<param name="sortby" value="random" />
-			<param name="sortorder" value="" />
-			<param name="content" value="plugin://plugin.video.xumoplay?mode=3&amp;url=https%3A%2F%2Fvalencia-app-mds.xumo.com%2Fv2%2F&amp;name=Holiday+HQ&amp;nextpage=True" />
-			<param name="widgetContent" value="plugin://plugin.video.xumoplay?mode=3&amp;url=https%3A%2F%2Fvalencia-app-mds.xumo.com%2Fv2%2F&amp;name=Holiday+HQ" />
-			<param name="widgetAspect" value="Channels Spotlight" />
-			<param name="channelSpotlightArtwork" value="true" />
-			<param name="aspect" value="Channels Spotlight" />
-			<param name="postercondition" value="false" />
-			<param name="landscapecondition" value="false" />
-			<param name="landscapewidecondition" value="false" />
-			<param name="landscapewidepostercondition" value="false" />
-			<param name="landscapenetflixcondition" value="false" />
-			<param name="landscapepanelcondition" value="false" />
-			<param name="landscapedetailscondition" value="false" />
-			<param name="posterdetailscondition" value="false" />
-			<param name="widgetlivecondition" value="false" />
-			<param name="categorycondition" value="false" />
-			<param name="squarelabelcondition" value="false" />
-			<param name="genrecondition" value="false" />
-			<param name="submenucondition" value="false" />
-			<param name="squarecondition" value="false" />
-			<param name="controltype" value="fixedlist" />
-			<param name="Showcase" value="false" />
-			<param name="Showcasehide" value="false" />
-			<param name="landscapewidebg" value="false" />
-			<param name="mylist1" value="false" />
-			<param name="movement" value="5" />
-			<param name="InfoSlide" value="false" />
-			<param name="label" value="Holiday HQ" />
-			<param name="visible" value="[Integer.IsGreater(Container(43008).NumItems,0) | Container(43008).IsUpdating | [Control.HasFocus(43008) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
-		</include>
-		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43009" />
+			<param name="id" value="43007" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6733,10 +6782,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Food" />
-			<param name="visible" value="[Integer.IsGreater(Container(43009).NumItems,0) | Container(43009).IsUpdating | [Control.HasFocus(43009) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43007)) | Integer.IsGreater(Container(43007).NumItems,0) | Container(43007).IsUpdating | [Control.HasFocus(43007) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43010" />
+			<param name="id" value="43008" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6770,10 +6819,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Comedy" />
-			<param name="visible" value="[Integer.IsGreater(Container(43010).NumItems,0) | Container(43010).IsUpdating | [Control.HasFocus(43010) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43008)) | Integer.IsGreater(Container(43008).NumItems,0) | Container(43008).IsUpdating | [Control.HasFocus(43008) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43011" />
+			<param name="id" value="43009" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6807,10 +6856,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Action &amp; Drama" />
-			<param name="visible" value="[Integer.IsGreater(Container(43011).NumItems,0) | Container(43011).IsUpdating | [Control.HasFocus(43011) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43009)) | Integer.IsGreater(Container(43009).NumItems,0) | Container(43009).IsUpdating | [Control.HasFocus(43009) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43012" />
+			<param name="id" value="43010" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6844,10 +6893,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Automotive" />
-			<param name="visible" value="[Integer.IsGreater(Container(43012).NumItems,0) | Container(43012).IsUpdating | [Control.HasFocus(43012) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43010)) | Integer.IsGreater(Container(43010).NumItems,0) | Container(43010).IsUpdating | [Control.HasFocus(43010) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43013" />
+			<param name="id" value="43011" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6881,10 +6930,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Classic TV" />
-			<param name="visible" value="[Integer.IsGreater(Container(43013).NumItems,0) | Container(43013).IsUpdating | [Control.HasFocus(43013) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43011)) | Integer.IsGreater(Container(43011).NumItems,0) | Container(43011).IsUpdating | [Control.HasFocus(43011) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43014" />
+			<param name="id" value="43012" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6918,10 +6967,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Daytime TV" />
-			<param name="visible" value="[Integer.IsGreater(Container(43014).NumItems,0) | Container(43014).IsUpdating | [Control.HasFocus(43014) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43012)) | Integer.IsGreater(Container(43012).NumItems,0) | Container(43012).IsUpdating | [Control.HasFocus(43012) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43015" />
+			<param name="id" value="43013" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6955,10 +7004,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Animals &amp; Nature" />
-			<param name="visible" value="[Integer.IsGreater(Container(43015).NumItems,0) | Container(43015).IsUpdating | [Control.HasFocus(43015) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43013)) | Integer.IsGreater(Container(43013).NumItems,0) | Container(43013).IsUpdating | [Control.HasFocus(43013) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43016" />
+			<param name="id" value="43014" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -6992,10 +7041,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Game Shows" />
-			<param name="visible" value="[Integer.IsGreater(Container(43016).NumItems,0) | Container(43016).IsUpdating | [Control.HasFocus(43016) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43014)) | Integer.IsGreater(Container(43014).NumItems,0) | Container(43014).IsUpdating | [Control.HasFocus(43014) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43017" />
+			<param name="id" value="43015" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -7029,47 +7078,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="History &amp; Learning" />
-			<param name="visible" value="[Integer.IsGreater(Container(43017).NumItems,0) | Container(43017).IsUpdating | [Control.HasFocus(43017) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43015)) | Integer.IsGreater(Container(43015).NumItems,0) | Container(43015).IsUpdating | [Control.HasFocus(43015) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43018" />
-			<param name="startupMenuId" value="4" />
-			<param name="deferWidgetPath" value="true" />
-			<param name="target" value="videos" />
-			<param name="videos" value="false" />
-			<param name="sortby" value="random" />
-			<param name="sortorder" value="" />
-			<param name="content" value="plugin://plugin.video.xumoplay?mode=3&amp;url=https%3A%2F%2Fvalencia-app-mds.xumo.com%2Fv2%2F&amp;name=Kids&amp;nextpage=True" />
-			<param name="widgetContent" value="plugin://plugin.video.xumoplay?mode=3&amp;url=https%3A%2F%2Fvalencia-app-mds.xumo.com%2Fv2%2F&amp;name=Kids" />
-			<param name="widgetAspect" value="Channels Spotlight" />
-			<param name="channelSpotlightArtwork" value="true" />
-			<param name="aspect" value="Channels Spotlight" />
-			<param name="postercondition" value="false" />
-			<param name="landscapecondition" value="false" />
-			<param name="landscapewidecondition" value="false" />
-			<param name="landscapewidepostercondition" value="false" />
-			<param name="landscapenetflixcondition" value="false" />
-			<param name="landscapepanelcondition" value="false" />
-			<param name="landscapedetailscondition" value="false" />
-			<param name="posterdetailscondition" value="false" />
-			<param name="widgetlivecondition" value="false" />
-			<param name="categorycondition" value="false" />
-			<param name="squarelabelcondition" value="false" />
-			<param name="genrecondition" value="false" />
-			<param name="submenucondition" value="false" />
-			<param name="squarecondition" value="false" />
-			<param name="controltype" value="fixedlist" />
-			<param name="Showcase" value="false" />
-			<param name="Showcasehide" value="false" />
-			<param name="landscapewidebg" value="false" />
-			<param name="mylist1" value="false" />
-			<param name="movement" value="5" />
-			<param name="InfoSlide" value="false" />
-			<param name="label" value="Kids" />
-			<param name="visible" value="[Integer.IsGreater(Container(43018).NumItems,0) | Container(43018).IsUpdating | [Control.HasFocus(43018) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
-		</include>
-		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43019" />
+			<param name="id" value="43016" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -7103,10 +7115,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Home &amp; Design" />
-			<param name="visible" value="[Integer.IsGreater(Container(43019).NumItems,0) | Container(43019).IsUpdating | [Control.HasFocus(43019) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43016)) | Integer.IsGreater(Container(43016).NumItems,0) | Container(43016).IsUpdating | [Control.HasFocus(43016) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43020" />
+			<param name="id" value="43017" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -7140,10 +7152,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Travel &amp; Lifestyle" />
-			<param name="visible" value="[Integer.IsGreater(Container(43020).NumItems,0) | Container(43020).IsUpdating | [Control.HasFocus(43020) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43017)) | Integer.IsGreater(Container(43017).NumItems,0) | Container(43017).IsUpdating | [Control.HasFocus(43017) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43021" />
+			<param name="id" value="43018" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -7177,10 +7189,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Combat Sports" />
-			<param name="visible" value="[Integer.IsGreater(Container(43021).NumItems,0) | Container(43021).IsUpdating | [Control.HasFocus(43021) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43018)) | Integer.IsGreater(Container(43018).NumItems,0) | Container(43018).IsUpdating | [Control.HasFocus(43018) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43022" />
+			<param name="id" value="43019" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -7214,10 +7226,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="News" />
-			<param name="visible" value="[Integer.IsGreater(Container(43022).NumItems,0) | Container(43022).IsUpdating | [Control.HasFocus(43022) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43019)) | Integer.IsGreater(Container(43019).NumItems,0) | Container(43019).IsUpdating | [Control.HasFocus(43019) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43023" />
+			<param name="id" value="43020" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -7251,10 +7263,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Latino" />
-			<param name="visible" value="[Integer.IsGreater(Container(43023).NumItems,0) | Container(43023).IsUpdating | [Control.HasFocus(43023) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43020)) | Integer.IsGreater(Container(43020).NumItems,0) | Container(43020).IsUpdating | [Control.HasFocus(43020) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43024" />
+			<param name="id" value="43021" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -7288,10 +7300,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Sports" />
-			<param name="visible" value="[Integer.IsGreater(Container(43024).NumItems,0) | Container(43024).IsUpdating | [Control.HasFocus(43024) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43021)) | Integer.IsGreater(Container(43021).NumItems,0) | Container(43021).IsUpdating | [Control.HasFocus(43021) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43025" />
+			<param name="id" value="43022" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -7325,10 +7337,10 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Local News" />
-			<param name="visible" value="[Integer.IsGreater(Container(43025).NumItems,0) | Container(43025).IsUpdating | [Control.HasFocus(43025) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43022)) | Integer.IsGreater(Container(43022).NumItems,0) | Container(43022).IsUpdating | [Control.HasFocus(43022) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43026" />
+			<param name="id" value="43023" />
 			<param name="startupMenuId" value="4" />
 			<param name="deferWidgetPath" value="true" />
 			<param name="target" value="videos" />
@@ -7362,44 +7374,7 @@
 			<param name="movement" value="5" />
 			<param name="InfoSlide" value="false" />
 			<param name="label" value="Pop Culture" />
-			<param name="visible" value="[Integer.IsGreater(Container(43026).NumItems,0) | Container(43026).IsUpdating | [Control.HasFocus(43026) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
-		</include>
-		<include content="Channel_Spotlight_Row">
-			<param name="id" value="43027" />
-			<param name="startupMenuId" value="4" />
-			<param name="deferWidgetPath" value="true" />
-			<param name="target" value="videos" />
-			<param name="videos" value="false" />
-			<param name="sortby" value="random" />
-			<param name="sortorder" value="" />
-			<param name="content" value="plugin://plugin.video.xumoplay?mode=3&amp;url=https%3A%2F%2Fvalencia-app-mds.xumo.com%2Fv2%2F&amp;name=Faith+%26+Family&amp;nextpage=True" />
-			<param name="widgetContent" value="plugin://plugin.video.xumoplay?mode=3&amp;url=https%3A%2F%2Fvalencia-app-mds.xumo.com%2Fv2%2F&amp;name=Faith+%26+Family" />
-			<param name="widgetAspect" value="Channels Spotlight" />
-			<param name="channelSpotlightArtwork" value="true" />
-			<param name="aspect" value="Channels Spotlight" />
-			<param name="postercondition" value="false" />
-			<param name="landscapecondition" value="false" />
-			<param name="landscapewidecondition" value="false" />
-			<param name="landscapewidepostercondition" value="false" />
-			<param name="landscapenetflixcondition" value="false" />
-			<param name="landscapepanelcondition" value="false" />
-			<param name="landscapedetailscondition" value="false" />
-			<param name="posterdetailscondition" value="false" />
-			<param name="widgetlivecondition" value="false" />
-			<param name="categorycondition" value="false" />
-			<param name="squarelabelcondition" value="false" />
-			<param name="genrecondition" value="false" />
-			<param name="submenucondition" value="false" />
-			<param name="squarecondition" value="false" />
-			<param name="controltype" value="fixedlist" />
-			<param name="Showcase" value="false" />
-			<param name="Showcasehide" value="false" />
-			<param name="landscapewidebg" value="false" />
-			<param name="mylist1" value="false" />
-			<param name="movement" value="5" />
-			<param name="InfoSlide" value="false" />
-			<param name="label" value="Faith &amp; Family" />
-			<param name="visible" value="[Integer.IsGreater(Container(43027).NumItems,0) | Container(43027).IsUpdating | [Control.HasFocus(43027) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
+			<param name="visible" value="[!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetPriming.43023)) | Integer.IsGreater(Container(43023).NumItems,0) | Container(43023).IsUpdating | [Control.HasFocus(43023) + [!String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerRequest)) | !String.IsEmpty(Window(Home).Property(AuraFlix.WidgetTrailerActive))]]] + [String.IsEqual(Container(17002).ListItem.Property(id),4) | Skin.HasSetting(WidgetDetach)]" />
 		</include>
 	</include>
 </includes>
